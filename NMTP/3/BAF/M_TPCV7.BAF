@@ -1,0 +1,2207 @@
+//////死亡监测
+//////最终任务监测
+IF
+GlobalGT("M_TPPS13","GLOBAL",2)
+Global("M_TPPS13N","GLOBAL",3)
+THEN
+RESPONSE #100
+DisplayStringHead(LastSeenBy(MYSELF),@102)
+SETGlobal("M_TPPS13","GLOBAL",0)
+SETGlobal("M_TPPNPB","GLOBAL",0)
+SETGlobal("M_TPPA","GLOBAL",0)
+SETGlobal("M_TPNPA","GLOBAL",0)
+SETGlobal("M_TPP3B","GLOBAL",0)
+SETGlobal("M_TPNP3B","GLOBAL",0)
+SETGlobal("M_TPD20B","GLOBAL",0)
+SETGlobal("M_TPP3V3","GLOBAL",0)
+SETGlobal("M_TPPS13N","GLOBAL",0)
+SETGlobal("M_TPIS3","GLOBAL",0)
+SETGlobal("M_TPPNPL","GLOBAL",0)
+ActionOverride(LastSeenBy(MYSELF),Wait(1))
+DestroySelf()
+END
+//////特殊保护
+//现时段已表演过
+IF
+Global("M_TPPS13","GLOBAL",0)
+Global("M_TPIS0","GLOBAL",1)
+GlobalTimerNotExpired("M_TPTR03","GLOBAL")
+OR(12)
+Time(0)
+Time(1)
+Time(2)
+Time(3)
+Time(4)
+Time(5)
+Time(18)
+Time(19)
+Time(20)
+Time(21)
+Time(22)
+Time(23)
+THEN
+RESPONSE #100
+SETGlobal("M_TPIS3","GLOBAL",0)
+DestroySelf()
+END
+IF
+Global("M_TPPS13","GLOBAL",0)
+Global("M_TPIS0","GLOBAL",2)
+GlobalTimerNotExpired("M_TPTR03","GLOBAL")
+OR(6)
+Time(6)
+Time(7)
+Time(8)
+Time(9)
+Time(10)
+Time(11)
+THEN
+RESPONSE #100
+SETGlobal("M_TPIS3","GLOBAL",0)
+DestroySelf()
+END
+IF
+Global("M_TPPS13","GLOBAL",0)
+Global("M_TPIS0","GLOBAL",3)
+GlobalTimerNotExpired("M_TPTR03","GLOBAL")
+OR(6)
+Time(12)
+Time(13)
+Time(14)
+Time(15)
+Time(16)
+Time(17)
+THEN
+RESPONSE #100
+SETGlobal("M_TPIS3","GLOBAL",0)
+DestroySelf()
+END
+//无观众
+IF
+NumCreature([NEUTRAL.HUMANOID],0)
+THEN
+RESPONSE #100
+DisplayStringHead(LastSeenBy(MYSELF),@101)
+SETGlobal("M_TPIS3","GLOBAL",0)
+DestroySelf()
+END
+//已经有其他表演
+IF
+!Global("M_TPPS13","GLOBAL",0)
+Global("M_TPPS13","LOCALS",0)
+THEN
+RESPONSE #100
+DestroySelf()
+END
+//表演者离开
+IF
+GlobalGT("M_TPPS13","GLOBAL",1)
+Global("M_TPPS13","LOCALS",1)
+!See(LastSeenBy(MYSELF))
+THEN
+RESPONSE #100
+DisplayStringHead(LastSeenBy(MYSELF),@101)
+SETGlobal("M_TPPS13","GLOBAL",0)
+SETGlobal("M_TPPNPB","GLOBAL",0)
+SETGlobal("M_TPPA","GLOBAL",0)
+SETGlobal("M_TPNPA","GLOBAL",0)
+SETGlobal("M_TPP3B","GLOBAL",0)
+SETGlobal("M_TPNP3B","GLOBAL",0)
+SETGlobal("M_TPD20B","GLOBAL",0)
+SETGlobal("M_TPP3V3","GLOBAL",0)
+SETGlobal("M_TPPS13N","GLOBAL",0)
+SETGlobal("M_TPIS3","GLOBAL",0)
+SETGlobal("M_TPPNPL","GLOBAL",0)
+DestroySelf()
+END
+IF
+Global("M_TPPS13","GLOBAL",1)
+Global("M_TPPS13","LOCALS",1)
+Global("M_TPIS3","GLOBAL",1)
+!See([PC.0.0.BARD_ALL])
+THEN
+RESPONSE #100
+DisplayStringHead([PC.0.0.BARD_ALL],@101)
+SETGlobal("M_TPPS13","GLOBAL",0)
+SETGlobal("M_TPPNPB","GLOBAL",0)
+SETGlobal("M_TPPA","GLOBAL",0)
+SETGlobal("M_TPNPA","GLOBAL",0)
+SETGlobal("M_TPP3B","GLOBAL",0)
+SETGlobal("M_TPNP3B","GLOBAL",0)
+SETGlobal("M_TPD20B","GLOBAL",0)
+SETGlobal("M_TPP3V3","GLOBAL",0)
+SETGlobal("M_TPPS13N","GLOBAL",0)
+SETGlobal("M_TPIS3","GLOBAL",0)
+SETGlobal("M_TPPNPL","GLOBAL",0)
+DestroySelf()
+END
+IF
+Global("M_TPPS13","GLOBAL",1)
+Global("M_TPPS13","LOCALS",1)
+Global("M_TPIS3","GLOBAL",2)
+!See([PC.0.0.THIEF_ALL])
+THEN
+RESPONSE #100
+DisplayStringHead([PC.0.0.THIEF_ALL],@101)
+SETGlobal("M_TPPS13","GLOBAL",0)
+SETGlobal("M_TPPNPB","GLOBAL",0)
+SETGlobal("M_TPPA","GLOBAL",0)
+SETGlobal("M_TPNPA","GLOBAL",0)
+SETGlobal("M_TPP3B","GLOBAL",0)
+SETGlobal("M_TPNP3B","GLOBAL",0)
+SETGlobal("M_TPD20B","GLOBAL",0)
+SETGlobal("M_TPP3V3","GLOBAL",0)
+SETGlobal("M_TPPS13N","GLOBAL",0)
+SETGlobal("M_TPIS3","GLOBAL",0)
+SETGlobal("M_TPPNPL","GLOBAL",0)
+DestroySelf()
+END
+IF
+Global("M_TPPS13","GLOBAL",1)
+Global("M_TPPS13","LOCALS",1)
+Global("M_TPIS3","GLOBAL",3)
+!See([PC.0.0.MONK])
+THEN
+RESPONSE #100
+DisplayStringHead([PC.0.0.MONK],@101)
+SETGlobal("M_TPPS13","GLOBAL",0)
+SETGlobal("M_TPPNPB","GLOBAL",0)
+SETGlobal("M_TPPA","GLOBAL",0)
+SETGlobal("M_TPNPA","GLOBAL",0)
+SETGlobal("M_TPP3B","GLOBAL",0)
+SETGlobal("M_TPNP3B","GLOBAL",0)
+SETGlobal("M_TPD20B","GLOBAL",0)
+SETGlobal("M_TPP3V3","GLOBAL",0)
+SETGlobal("M_TPPS13N","GLOBAL",0)
+SETGlobal("M_TPIS3","GLOBAL",0)
+SETGlobal("M_TPPNPL","GLOBAL",0)
+DestroySelf()
+END
+//////变量互动监测
+//////一般任务监测
+//声望兑换
+IF
+GlobalGT("M_TPIS2","GLOBAL",1500)
+OR(2)
+Reputation(PLAYER1,1)
+Reputation(PLAYER1,14)
+THEN
+RESPONSE #100
+DisplayStringHead(LastSeenBy(MYSELF),@103)
+IncrementGlobal("M_TPIS2","GLOBAL",-1500)
+END
+IF
+GlobalGT("M_TPIS2","GLOBAL",1200)
+OR(2)
+Reputation(PLAYER1,2)
+Reputation(PLAYER1,13)
+THEN
+RESPONSE #100
+DisplayStringHead(LastSeenBy(MYSELF),@103)
+IncrementGlobal("M_TPIS2","GLOBAL",-1200)
+END
+IF
+GlobalGT("M_TPIS2","GLOBAL",1000)
+OR(2)
+Reputation(PLAYER1,3)
+Reputation(PLAYER1,4)
+THEN
+RESPONSE #100
+DisplayStringHead(LastSeenBy(MYSELF),@103)
+IncrementGlobal("M_TPIS2","GLOBAL",-1000)
+END
+IF
+GlobalGT("M_TPIS2","GLOBAL",500)
+OR(2)
+Reputation(PLAYER1,5)
+Reputation(PLAYER1,10)
+THEN
+RESPONSE #100
+DisplayStringHead(LastSeenBy(MYSELF),@103)
+IncrementGlobal("M_TPIS2","GLOBAL",-500)
+END
+IF
+GlobalGT("M_TPIS2","GLOBAL",400)
+OR(2)
+Reputation(PLAYER1,6)
+Reputation(PLAYER1,9)
+THEN
+RESPONSE #100
+DisplayStringHead(LastSeenBy(MYSELF),@103)
+IncrementGlobal("M_TPIS2","GLOBAL",-400)
+END
+IF
+GlobalGT("M_TPIS2","GLOBAL",200)
+Reputation(PLAYER1,7)
+THEN
+RESPONSE #100
+DisplayStringHead(LastSeenBy(MYSELF),@103)
+IncrementGlobal("M_TPIS2","GLOBAL",-200)
+END
+IF
+GlobalGT("M_TPIS2","GLOBAL",300)
+Reputation(PLAYER1,8)
+THEN
+RESPONSE #100
+DisplayStringHead(LastSeenBy(MYSELF),@103)
+IncrementGlobal("M_TPIS2","GLOBAL",-300)
+END
+IF
+GlobalGT("M_TPIS2","GLOBAL",700)
+Reputation(PLAYER1,11)
+THEN
+RESPONSE #100
+DisplayStringHead(LastSeenBy(MYSELF),@103)
+IncrementGlobal("M_TPIS2","GLOBAL",-700)
+END
+IF
+GlobalGT("M_TPIS2","GLOBAL",900)
+Reputation(PLAYER1,12)
+THEN
+RESPONSE #100
+DisplayStringHead(LastSeenBy(MYSELF),@103)
+IncrementGlobal("M_TPIS2","GLOBAL",-900)
+END
+IF
+GlobalGT("M_TPIS2","GLOBAL",2000)
+Reputation(PLAYER1,15)
+THEN
+RESPONSE #100
+DisplayStringHead(LastSeenBy(MYSELF),@103)
+IncrementGlobal("M_TPIS2","GLOBAL",-2000)
+END
+IF
+GlobalGT("M_TPIS2","GLOBAL",2500)
+Reputation(PLAYER1,16)
+THEN
+RESPONSE #100
+DisplayStringHead(LastSeenBy(MYSELF),@103)
+IncrementGlobal("M_TPIS2","GLOBAL",-2500)
+END
+IF
+GlobalGT("M_TPIS2","GLOBAL",5000)
+Reputation(PLAYER1,17)
+THEN
+RESPONSE #100
+DisplayStringHead(LastSeenBy(MYSELF),@103)
+IncrementGlobal("M_TPIS2","GLOBAL",-5000)
+END
+//////技能效果监测-技能鉴定结果
+//字幕
+//BARD_ALL
+IF
+Global("M_TPIS3","GLOBAL",1)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+GlobalGT("M_TPPS13","GLOBAL",2)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+DisplayStringHead(LastTalkedToBy(Myself),@66)
+DisplayStringHead(LastTalkedToBy(Myself),@200)
+ActionOverride(LastTalkedToBy(Myself),ForceSpellRES("M_TPPS13",Myself))
+PlaySound("M_TPME00")
+Continue()
+END
+IF
+Global("M_TPIS3","GLOBAL",1)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+GlobalGT("M_TPPS13","GLOBAL",2)
+Global("M_TPP3V3","GLOBAL",2)
+THEN
+RESPONSE #100
+DisplayStringHead(LastTalkedToBy(Myself),@66)
+DisplayStringHead(LastTalkedToBy(Myself),@300)
+PlaySound("M_TPME01")
+Continue()
+END
+//THIEF_ALL
+IF
+Global("M_TPIS3","GLOBAL",2)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+GlobalGT("M_TPPS13","GLOBAL",2)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+DisplayStringHead(LastTalkedToBy(Myself),@66)
+DisplayStringHead(LastTalkedToBy(Myself),@200)
+ActionOverride(LastTalkedToBy(Myself),ForceSpellRES("M_TPPS13",Myself))
+ActionOverride(LastTalkedToBy(Myself),Swing())
+Continue()
+END
+IF
+Global("M_TPIS3","GLOBAL",2)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+GlobalGT("M_TPPS13","GLOBAL",2)
+Global("M_TPP3V3","GLOBAL",2)
+THEN
+RESPONSE #100
+DisplayStringHead(LastTalkedToBy(Myself),@66)
+DisplayStringHead(LastTalkedToBy(Myself),@300)
+ActionOverride(LastTalkedToBy(Myself),Recoil())
+Continue()
+END
+//MONK
+IF
+Global("M_TPIS3","GLOBAL",3)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+GlobalGT("M_TPPS13","GLOBAL",2)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+DisplayStringHead(LastTalkedToBy(Myself),@66)
+DisplayStringHead(LastTalkedToBy(Myself),@200)
+ActionOverride(LastTalkedToBy(Myself),ForceSpellRES("M_TPPS13",Myself))
+ActionOverride(LastTalkedToBy(Myself),Swing())
+Continue()
+END
+IF
+Global("M_TPIS3","GLOBAL",3)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+GlobalGT("M_TPPS13","GLOBAL",2)
+Global("M_TPP3V3","GLOBAL",2)
+THEN
+RESPONSE #100
+DisplayStringHead(LastTalkedToBy(Myself),@66)
+DisplayStringHead(LastTalkedToBy(Myself),@300)
+ActionOverride(LastTalkedToBy(Myself),PlayDead(15))
+Continue()
+END
+//S13 5
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],0)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",5)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead([NEUTRAL.HUMANOID],@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead([NEUTRAL.HUMANOID],@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead([NEUTRAL.HUMANOID],@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead([NEUTRAL.HUMANOID],@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead([NEUTRAL.HUMANOID],@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead([NEUTRAL.HUMANOID],@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],1)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",5)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],2)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",5)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],3)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",5)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],4)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",5)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],5)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",5)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],6)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",5)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],7)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",5)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],8)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",5)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],9)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",5)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+//8
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],0)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",6)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(8)
+DisplayStringHead([NEUTRAL.HUMANOID],@507)
+IncrementGlobal("M_TPIS1","GLOBAL",8)
+IncrementGlobal("M_TPIS2","GLOBAL",8)
+Continue()
+RESPONSE #100
+GiveGoldForce(7)
+DisplayStringHead([NEUTRAL.HUMANOID],@506)
+IncrementGlobal("M_TPIS1","GLOBAL",7)
+IncrementGlobal("M_TPIS2","GLOBAL",7)
+Continue()
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead([NEUTRAL.HUMANOID],@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead([NEUTRAL.HUMANOID],@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead([NEUTRAL.HUMANOID],@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead([NEUTRAL.HUMANOID],@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead([NEUTRAL.HUMANOID],@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead([NEUTRAL.HUMANOID],@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],1)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",6)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(8)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@507)
+IncrementGlobal("M_TPIS1","GLOBAL",8)
+IncrementGlobal("M_TPIS2","GLOBAL",8)
+Continue()
+RESPONSE #100
+GiveGoldForce(7)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@506)
+IncrementGlobal("M_TPIS1","GLOBAL",7)
+IncrementGlobal("M_TPIS2","GLOBAL",7)
+Continue()
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],2)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",6)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(8)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@507)
+IncrementGlobal("M_TPIS1","GLOBAL",8)
+IncrementGlobal("M_TPIS2","GLOBAL",8)
+Continue()
+RESPONSE #100
+GiveGoldForce(7)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@506)
+IncrementGlobal("M_TPIS1","GLOBAL",7)
+IncrementGlobal("M_TPIS2","GLOBAL",7)
+Continue()
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],3)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",6)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(8)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@507)
+IncrementGlobal("M_TPIS1","GLOBAL",8)
+IncrementGlobal("M_TPIS2","GLOBAL",8)
+Continue()
+RESPONSE #100
+GiveGoldForce(7)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@506)
+IncrementGlobal("M_TPIS1","GLOBAL",7)
+IncrementGlobal("M_TPIS2","GLOBAL",7)
+Continue()
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],4)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",6)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(8)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@507)
+IncrementGlobal("M_TPIS1","GLOBAL",8)
+IncrementGlobal("M_TPIS2","GLOBAL",8)
+Continue()
+RESPONSE #100
+GiveGoldForce(7)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@506)
+IncrementGlobal("M_TPIS1","GLOBAL",7)
+IncrementGlobal("M_TPIS2","GLOBAL",7)
+Continue()
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],5)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",6)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(8)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@507)
+IncrementGlobal("M_TPIS1","GLOBAL",8)
+IncrementGlobal("M_TPIS2","GLOBAL",8)
+Continue()
+RESPONSE #100
+GiveGoldForce(7)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@506)
+IncrementGlobal("M_TPIS1","GLOBAL",7)
+IncrementGlobal("M_TPIS2","GLOBAL",7)
+Continue()
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],6)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",6)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(8)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@507)
+IncrementGlobal("M_TPIS1","GLOBAL",8)
+IncrementGlobal("M_TPIS2","GLOBAL",8)
+Continue()
+RESPONSE #100
+GiveGoldForce(7)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@506)
+IncrementGlobal("M_TPIS1","GLOBAL",7)
+IncrementGlobal("M_TPIS2","GLOBAL",7)
+Continue()
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],7)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",6)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(8)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@507)
+IncrementGlobal("M_TPIS1","GLOBAL",8)
+IncrementGlobal("M_TPIS2","GLOBAL",8)
+Continue()
+RESPONSE #100
+GiveGoldForce(7)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@506)
+IncrementGlobal("M_TPIS1","GLOBAL",7)
+IncrementGlobal("M_TPIS2","GLOBAL",7)
+Continue()
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],8)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",6)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(8)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@507)
+IncrementGlobal("M_TPIS1","GLOBAL",8)
+IncrementGlobal("M_TPIS2","GLOBAL",8)
+Continue()
+RESPONSE #100
+GiveGoldForce(7)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@506)
+IncrementGlobal("M_TPIS1","GLOBAL",7)
+IncrementGlobal("M_TPIS2","GLOBAL",7)
+Continue()
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],9)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",6)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(8)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@507)
+IncrementGlobal("M_TPIS1","GLOBAL",8)
+IncrementGlobal("M_TPIS2","GLOBAL",8)
+Continue()
+RESPONSE #100
+GiveGoldForce(7)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@506)
+IncrementGlobal("M_TPIS1","GLOBAL",7)
+IncrementGlobal("M_TPIS2","GLOBAL",7)
+Continue()
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+//S13 5
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],0)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",7)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(10)
+DisplayStringHead([NEUTRAL.HUMANOID],@509)
+IncrementGlobal("M_TPIS1","GLOBAL",10)
+IncrementGlobal("M_TPIS2","GLOBAL",10)
+Continue()
+RESPONSE #100
+GiveGoldForce(9)
+DisplayStringHead([NEUTRAL.HUMANOID],@508)
+IncrementGlobal("M_TPIS1","GLOBAL",9)
+IncrementGlobal("M_TPIS2","GLOBAL",9)
+Continue()
+RESPONSE #100
+GiveGoldForce(8)
+DisplayStringHead([NEUTRAL.HUMANOID],@507)
+IncrementGlobal("M_TPIS1","GLOBAL",8)
+IncrementGlobal("M_TPIS2","GLOBAL",8)
+Continue()
+RESPONSE #100
+GiveGoldForce(7)
+DisplayStringHead([NEUTRAL.HUMANOID],@506)
+IncrementGlobal("M_TPIS1","GLOBAL",7)
+IncrementGlobal("M_TPIS2","GLOBAL",7)
+Continue()
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead([NEUTRAL.HUMANOID],@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead([NEUTRAL.HUMANOID],@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead([NEUTRAL.HUMANOID],@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead([NEUTRAL.HUMANOID],@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead([NEUTRAL.HUMANOID],@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead([NEUTRAL.HUMANOID],@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],1)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",7)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(10)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@509)
+IncrementGlobal("M_TPIS1","GLOBAL",10)
+IncrementGlobal("M_TPIS2","GLOBAL",10)
+Continue()
+RESPONSE #100
+GiveGoldForce(9)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@508)
+IncrementGlobal("M_TPIS1","GLOBAL",9)
+IncrementGlobal("M_TPIS2","GLOBAL",9)
+Continue()
+RESPONSE #100
+GiveGoldForce(8)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@507)
+IncrementGlobal("M_TPIS1","GLOBAL",8)
+IncrementGlobal("M_TPIS2","GLOBAL",8)
+Continue()
+RESPONSE #100
+GiveGoldForce(7)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@506)
+IncrementGlobal("M_TPIS1","GLOBAL",7)
+IncrementGlobal("M_TPIS2","GLOBAL",7)
+Continue()
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(SecondNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],2)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",7)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(10)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@509)
+IncrementGlobal("M_TPIS1","GLOBAL",10)
+IncrementGlobal("M_TPIS2","GLOBAL",10)
+Continue()
+RESPONSE #100
+GiveGoldForce(9)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@508)
+IncrementGlobal("M_TPIS1","GLOBAL",9)
+IncrementGlobal("M_TPIS2","GLOBAL",9)
+Continue()
+RESPONSE #100
+GiveGoldForce(8)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@507)
+IncrementGlobal("M_TPIS1","GLOBAL",8)
+IncrementGlobal("M_TPIS2","GLOBAL",8)
+Continue()
+RESPONSE #100
+GiveGoldForce(7)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@506)
+IncrementGlobal("M_TPIS1","GLOBAL",7)
+IncrementGlobal("M_TPIS2","GLOBAL",7)
+Continue()
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(ThirdNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],3)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",7)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(10)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@509)
+IncrementGlobal("M_TPIS1","GLOBAL",10)
+IncrementGlobal("M_TPIS2","GLOBAL",10)
+Continue()
+RESPONSE #100
+GiveGoldForce(9)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@508)
+IncrementGlobal("M_TPIS1","GLOBAL",9)
+IncrementGlobal("M_TPIS2","GLOBAL",9)
+Continue()
+RESPONSE #100
+GiveGoldForce(8)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@507)
+IncrementGlobal("M_TPIS1","GLOBAL",8)
+IncrementGlobal("M_TPIS2","GLOBAL",8)
+Continue()
+RESPONSE #100
+GiveGoldForce(7)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@506)
+IncrementGlobal("M_TPIS1","GLOBAL",7)
+IncrementGlobal("M_TPIS2","GLOBAL",7)
+Continue()
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(FourthNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],4)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",7)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(10)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@509)
+IncrementGlobal("M_TPIS1","GLOBAL",10)
+IncrementGlobal("M_TPIS2","GLOBAL",10)
+Continue()
+RESPONSE #100
+GiveGoldForce(9)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@508)
+IncrementGlobal("M_TPIS1","GLOBAL",9)
+IncrementGlobal("M_TPIS2","GLOBAL",9)
+Continue()
+RESPONSE #100
+GiveGoldForce(8)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@507)
+IncrementGlobal("M_TPIS1","GLOBAL",8)
+IncrementGlobal("M_TPIS2","GLOBAL",8)
+Continue()
+RESPONSE #100
+GiveGoldForce(7)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@506)
+IncrementGlobal("M_TPIS1","GLOBAL",7)
+IncrementGlobal("M_TPIS2","GLOBAL",7)
+Continue()
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(FifthNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],5)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",7)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(10)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@509)
+IncrementGlobal("M_TPIS1","GLOBAL",10)
+IncrementGlobal("M_TPIS2","GLOBAL",10)
+Continue()
+RESPONSE #100
+GiveGoldForce(9)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@508)
+IncrementGlobal("M_TPIS1","GLOBAL",9)
+IncrementGlobal("M_TPIS2","GLOBAL",9)
+Continue()
+RESPONSE #100
+GiveGoldForce(8)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@507)
+IncrementGlobal("M_TPIS1","GLOBAL",8)
+IncrementGlobal("M_TPIS2","GLOBAL",8)
+Continue()
+RESPONSE #100
+GiveGoldForce(7)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@506)
+IncrementGlobal("M_TPIS1","GLOBAL",7)
+IncrementGlobal("M_TPIS2","GLOBAL",7)
+Continue()
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(SixthNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],6)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",7)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(10)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@509)
+IncrementGlobal("M_TPIS1","GLOBAL",10)
+IncrementGlobal("M_TPIS2","GLOBAL",10)
+Continue()
+RESPONSE #100
+GiveGoldForce(9)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@508)
+IncrementGlobal("M_TPIS1","GLOBAL",9)
+IncrementGlobal("M_TPIS2","GLOBAL",9)
+Continue()
+RESPONSE #100
+GiveGoldForce(8)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@507)
+IncrementGlobal("M_TPIS1","GLOBAL",8)
+IncrementGlobal("M_TPIS2","GLOBAL",8)
+Continue()
+RESPONSE #100
+GiveGoldForce(7)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@506)
+IncrementGlobal("M_TPIS1","GLOBAL",7)
+IncrementGlobal("M_TPIS2","GLOBAL",7)
+Continue()
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(SeventhNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],7)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",7)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(10)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@509)
+IncrementGlobal("M_TPIS1","GLOBAL",10)
+IncrementGlobal("M_TPIS2","GLOBAL",10)
+Continue()
+RESPONSE #100
+GiveGoldForce(9)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@508)
+IncrementGlobal("M_TPIS1","GLOBAL",9)
+IncrementGlobal("M_TPIS2","GLOBAL",9)
+Continue()
+RESPONSE #100
+GiveGoldForce(8)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@507)
+IncrementGlobal("M_TPIS1","GLOBAL",8)
+IncrementGlobal("M_TPIS2","GLOBAL",8)
+Continue()
+RESPONSE #100
+GiveGoldForce(7)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@506)
+IncrementGlobal("M_TPIS1","GLOBAL",7)
+IncrementGlobal("M_TPIS2","GLOBAL",7)
+Continue()
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(EighthNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],8)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",7)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(10)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@509)
+IncrementGlobal("M_TPIS1","GLOBAL",10)
+IncrementGlobal("M_TPIS2","GLOBAL",10)
+Continue()
+RESPONSE #100
+GiveGoldForce(9)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@508)
+IncrementGlobal("M_TPIS1","GLOBAL",9)
+IncrementGlobal("M_TPIS2","GLOBAL",9)
+Continue()
+RESPONSE #100
+GiveGoldForce(8)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@507)
+IncrementGlobal("M_TPIS1","GLOBAL",8)
+IncrementGlobal("M_TPIS2","GLOBAL",8)
+Continue()
+RESPONSE #100
+GiveGoldForce(7)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@506)
+IncrementGlobal("M_TPIS1","GLOBAL",7)
+IncrementGlobal("M_TPIS2","GLOBAL",7)
+Continue()
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(NinthNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],9)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS13","GLOBAL",7)
+Global("M_TPP3V3","GLOBAL",4)
+THEN
+RESPONSE #100
+GiveGoldForce(10)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@509)
+IncrementGlobal("M_TPIS1","GLOBAL",10)
+IncrementGlobal("M_TPIS2","GLOBAL",10)
+Continue()
+RESPONSE #100
+GiveGoldForce(9)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@508)
+IncrementGlobal("M_TPIS1","GLOBAL",9)
+IncrementGlobal("M_TPIS2","GLOBAL",9)
+Continue()
+RESPONSE #100
+GiveGoldForce(8)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@507)
+IncrementGlobal("M_TPIS1","GLOBAL",8)
+IncrementGlobal("M_TPIS2","GLOBAL",8)
+Continue()
+RESPONSE #100
+GiveGoldForce(7)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@506)
+IncrementGlobal("M_TPIS1","GLOBAL",7)
+IncrementGlobal("M_TPIS2","GLOBAL",7)
+Continue()
+RESPONSE #100
+GiveGoldForce(6)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@505)
+IncrementGlobal("M_TPIS1","GLOBAL",6)
+IncrementGlobal("M_TPIS2","GLOBAL",6)
+Continue()
+RESPONSE #100
+GiveGoldForce(5)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@504)
+IncrementGlobal("M_TPIS1","GLOBAL",5)
+IncrementGlobal("M_TPIS2","GLOBAL",5)
+Continue()
+RESPONSE #100
+GiveGoldForce(4)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@503)
+IncrementGlobal("M_TPIS1","GLOBAL",4)
+IncrementGlobal("M_TPIS2","GLOBAL",4)
+Continue()
+RESPONSE #100
+GiveGoldForce(3)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@502)
+IncrementGlobal("M_TPIS1","GLOBAL",3)
+IncrementGlobal("M_TPIS2","GLOBAL",3)
+Continue()
+RESPONSE #100
+GiveGoldForce(2)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@501)
+IncrementGlobal("M_TPIS1","GLOBAL",2)
+IncrementGlobal("M_TPIS2","GLOBAL",2)
+Continue()
+RESPONSE #100
+GiveGoldForce(1)
+DisplayStringHead(TenthNearest([NEUTRAL.HUMANOID]),@500)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+//
+IF
+NumCreatureGT([NEUTRAL.HUMANOID],0)
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+GlobalGT("M_TPPS13","GLOBAL",2)
+Global("M_TPP3V3","GLOBAL",2)
+THEN
+RESPONSE #100
+GiveGoldForce(1)
+IncrementGlobal("M_TPNPA","GLOBAL",2)
+DisplayStringHead([NEUTRAL.HUMANOID],@499)
+IncrementGlobal("M_TPIS1","GLOBAL",1)
+IncrementGlobal("M_TPIS2","GLOBAL",1)
+Continue()
+END
+//脚本完成技能计算
+IF
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPVNP","LOCALS",1)
+ActionOverride(LastTalkedToBy(Myself),ChangeAIScript("M_TPPC",SPECIFICS))
+SETGlobal("M_TPD14B","GLOBAL",2)
+SETGlobal("M_TPPNPB","GLOBAL",0)
+SETGlobal("M_TPPA","GLOBAL",0)
+SETGlobal("M_TPP3B","GLOBAL",1)
+SETGlobal("M_TPNP3B","GLOBAL",1)
+SETGlobal("M_TPD20B","GLOBAL",1)
+SETGlobal("M_TPP3V3","GLOBAL",1)
+IncrementGlobal("M_TPPS13N","GLOBAL",1)
+END
+//////对话自动激活前的监测-生物判断
+//PC1
+IF
+OR(2)
+!Global("M_TPIS0","GLOBAL",1)
+GlobalTimerExpired("M_TPTR03","GLOBAL")
+Global("M_TPPNPB","GLOBAL",0)
+Global("M_TPPS13","GLOBAL",0)
+NumCreatureGT([NEUTRAL.HUMANOID],0)
+OR(12)
+Time(0)
+Time(1)
+Time(2)
+Time(3)
+Time(4)
+Time(5)
+Time(18)
+Time(19)
+Time(20)
+Time(21)
+Time(22)
+Time(23)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPS13","LOCALS",1)
+SETGlobal("M_TPIS0","GLOBAL",1)
+SetGlobalTimer("M_TPTR03","GLOBAL",3600)
+SETGlobal("M_TPPS13","GLOBAL",1)
+CreateCreature("M_TPCV4",[-1.-1],0)
+END
+IF
+OR(2)
+!Global("M_TPIS0","GLOBAL",2)
+GlobalTimerExpired("M_TPTR03","GLOBAL")
+Global("M_TPPNPB","GLOBAL",0)
+Global("M_TPPS13","GLOBAL",0)
+NumCreatureGT([NEUTRAL.HUMANOID],0)
+OR(6)
+Time(6)
+Time(7)
+Time(8)
+Time(9)
+Time(10)
+Time(11)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPS13","LOCALS",1)
+SETGlobal("M_TPIS0","GLOBAL",2)
+SetGlobalTimer("M_TPTR03","GLOBAL",5400)
+SETGlobal("M_TPPS13","GLOBAL",1)
+CreateCreature("M_TPCV4",[-1.-1],0)
+END
+IF
+OR(2)
+!Global("M_TPIS0","GLOBAL",3)
+GlobalTimerExpired("M_TPTR03","GLOBAL")
+Global("M_TPPNPB","GLOBAL",0)
+Global("M_TPPS13","GLOBAL",0)
+NumCreatureGT([NEUTRAL.HUMANOID],0)
+OR(6)
+Time(12)
+Time(13)
+Time(14)
+Time(15)
+Time(16)
+Time(17)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPS13","LOCALS",1)
+SETGlobal("M_TPIS0","GLOBAL",3)
+SetGlobalTimer("M_TPTR03","GLOBAL",5400)
+SETGlobal("M_TPPS13","GLOBAL",1)
+CreateCreature("M_TPCV4",[-1.-1],0)
+END
+//////对话自动激活脚本
+IF
+ActionListEmpty()
+!ActuallyInCombat()
+!See(NearestEnemyOf(Myself))
+Global("M_TPPS13","GLOBAL",1)
+Global("M_TPPS13","LOCALS",1)
+Global("M_TPIS3","GLOBAL",1)
+See([PC.0.0.BARD_ALL])
+THEN
+RESPONSE #100
+SETGlobal("M_TPPS13","GLOBAL",2)
+ChangeAIScript("M_TPPVNP",SPECIFICS)
+StartDialogueNoSet(LastSeenBy(MYSELF))
+END
+IF
+ActionListEmpty()
+!ActuallyInCombat()
+!See(NearestEnemyOf(Myself))
+Global("M_TPPS13","GLOBAL",1)
+Global("M_TPPS13","LOCALS",1)
+Global("M_TPIS3","GLOBAL",2)
+See([PC.0.0.THIEF_ALL])
+THEN
+RESPONSE #100
+SETGlobal("M_TPPS13","GLOBAL",2)
+ChangeAIScript("M_TPPVNP",SPECIFICS)
+StartDialogueNoSet(LastSeenBy(MYSELF))
+END
+IF
+ActionListEmpty()
+!ActuallyInCombat()
+!See(NearestEnemyOf(Myself))
+Global("M_TPPS13","GLOBAL",1)
+Global("M_TPPS13","LOCALS",1)
+Global("M_TPIS3","GLOBAL",3)
+See([PC.0.0.MONK])
+THEN
+RESPONSE #100
+SETGlobal("M_TPPS13","GLOBAL",2)
+ChangeAIScript("M_TPPVNP",SPECIFICS)
+StartDialogueNoSet(LastSeenBy(MYSELF))
+END

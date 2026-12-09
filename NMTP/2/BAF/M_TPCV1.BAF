@@ -1,0 +1,18 @@
+//SPECIFIC
+IF
+OR(2)
+Global("M_TPIB2","GLOBAL",2)
+Global("M_TPIB2","GLOBAL",3)
+THEN
+RESPONSE #100
+DestroySelf()
+END
+//±çÂÛ
+IF
+ActionListEmpty()
+Global("M_TPDIB1","GLOBAL",1)
+THEN
+RESPONSE #100
+SETGlobal("M_TPDIB1","GLOBAL",2)
+StartDialogueNoSet([PC])
+END

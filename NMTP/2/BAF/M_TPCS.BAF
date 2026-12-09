@@ -1,0 +1,1211 @@
+//离开
+IF
+Class(MYSELF,INNOCENT)
+OR(3)
+See(NearestEnemyOf(Myself))
+HitBy([EVILCUTOFF],CRUSHING)
+AttackedBy([EVILCUTOFF],DEFAULT)
+THEN
+RESPONSE #100
+DisplayStringHead(Myself,@1000)
+EscapeArea()
+END
+IF
+Class(MYSELF,INNOCENT)
+Global("M_TPLSB","GLOBAL",0)
+THEN
+RESPONSE #100
+EscapeArea()
+END
+//插话
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationGT(PLAYER1,15)
+GlobalGT("Chapter","GLOBAL",10)
+THEN
+RESPONSE #14
+WAIT(7)
+DisplayStringHead(Myself,@1)
+RESPONSE #14
+WAIT(7)
+DisplayStringHead(Myself,@2)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@4)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@5)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@7)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@8)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@10)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@11)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@13)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@14)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@16)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@17)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@19)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@20)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@22)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@23)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@25)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@26)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@28)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@29)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationGT(PLAYER1,15)
+GlobalGT("Chapter","GLOBAL",7)
+THEN
+RESPONSE #18
+WAIT(7)
+DisplayStringHead(Myself,@4)
+RESPONSE #18
+WAIT(7)
+DisplayStringHead(Myself,@5)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@7)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@8)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@10)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@11)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@13)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@14)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@16)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@17)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@19)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@20)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@22)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@23)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@25)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@26)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@28)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@29)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationGT(PLAYER1,15)
+GlobalGT("Chapter","GLOBAL",4)
+GlobalGT("EndOfBG1","GLOBAL",0)
+THEN
+RESPONSE #22
+WAIT(7)
+DisplayStringHead(Myself,@7)
+RESPONSE #22
+WAIT(7)
+DisplayStringHead(Myself,@8)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@10)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@11)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@13)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@14)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@16)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@17)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@19)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@20)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@22)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@23)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@25)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@26)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@28)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@29)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationGT(PLAYER1,15)
+GlobalGT("EndOfBG1","GLOBAL",0)
+Global("loganjob2","GLOBAL",2)
+Global("feudplot","GLOBAL",2)
+RandomNum(3,1)
+THEN
+RESPONSE #30
+WAIT(7)
+DisplayStringHead(Myself,@10)
+RESPONSE #30
+WAIT(7)
+DisplayStringHead(Myself,@11)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@19)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@20)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@22)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@23)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@25)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@26)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@28)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@29)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationGT(PLAYER1,15)
+GlobalGT("EndOfBG1","GLOBAL",0)
+Global("FreeSlaves","GLOBAL",1)
+Global("HendakReleased","AR0406",4)
+RandomNum(3,2)
+THEN
+RESPONSE #30
+WAIT(7)
+DisplayStringHead(Myself,@13)
+RESPONSE #30
+WAIT(7)
+DisplayStringHead(Myself,@14)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@19)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@20)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@22)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@23)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@25)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@26)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@28)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@29)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationGT(PLAYER1,15)
+GlobalGT("EndOfBG1","GLOBAL",0)
+Dead("Kalah")
+RandomNum(3,3)
+THEN
+RESPONSE #30
+WAIT(7)
+DisplayStringHead(Myself,@16)
+RESPONSE #30
+WAIT(7)
+DisplayStringHead(Myself,@17)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@19)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@20)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@22)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@23)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@25)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@26)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@28)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@29)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationGT(PLAYER1,15)
+GlobalGT("EndOfBG1","GLOBAL",0)
+THEN
+RESPONSE #32
+WAIT(7)
+DisplayStringHead(Myself,@19)
+RESPONSE #32
+WAIT(7)
+DisplayStringHead(Myself,@20)
+RESPONSE #6
+WAIT(7)
+DisplayStringHead(Myself,@22)
+RESPONSE #6
+WAIT(7)
+DisplayStringHead(Myself,@23)
+RESPONSE #6
+WAIT(7)
+DisplayStringHead(Myself,@25)
+RESPONSE #6
+WAIT(7)
+DisplayStringHead(Myself,@26)
+RESPONSE #6
+WAIT(7)
+DisplayStringHead(Myself,@28)
+RESPONSE #6
+WAIT(7)
+DisplayStringHead(Myself,@29)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationGT(PLAYER1,15)
+Global("EndOfBG1","GLOBAL",0)
+GlobalGT("Chapter","GLOBAL",3)
+THEN
+RESPONSE #36
+WAIT(7)
+DisplayStringHead(Myself,@22)
+RESPONSE #36
+WAIT(7)
+DisplayStringHead(Myself,@23)
+RESPONSE #7
+WAIT(7)
+DisplayStringHead(Myself,@25)
+RESPONSE #7
+WAIT(7)
+DisplayStringHead(Myself,@26)
+RESPONSE #7
+WAIT(7)
+DisplayStringHead(Myself,@28)
+RESPONSE #7
+WAIT(7)
+DisplayStringHead(Myself,@29)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationGT(PLAYER1,15)
+Global("EndOfBG1","GLOBAL",0)
+GlobalGT("Chapter","GLOBAL",2)
+THEN
+RESPONSE #40
+WAIT(7)
+DisplayStringHead(Myself,@25)
+RESPONSE #40
+WAIT(7)
+DisplayStringHead(Myself,@26)
+RESPONSE #10
+WAIT(7)
+DisplayStringHead(Myself,@28)
+RESPONSE #10
+WAIT(7)
+DisplayStringHead(Myself,@29)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationGT(PLAYER1,15)
+Global("EndOfBG1","GLOBAL",0)
+THEN
+RESPONSE #50
+WAIT(7)
+DisplayStringHead(Myself,@28)
+RESPONSE #50
+WAIT(7)
+DisplayStringHead(Myself,@29)
+END
+//中立
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationLT(PLAYER1,16)
+ReputationGT(PLAYER1,5)
+GlobalGT("Chapter","GLOBAL",10)
+THEN
+RESPONSE #14
+WAIT(7)
+DisplayStringHead(Myself,@31)
+RESPONSE #14
+WAIT(7)
+DisplayStringHead(Myself,@32)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@34)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@35)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@37)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@38)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@40)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@41)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@43)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@44)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@46)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@47)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@49)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@50)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@52)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@53)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@55)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@56)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@58)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@59)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationLT(PLAYER1,16)
+ReputationGT(PLAYER1,5)
+GlobalGT("Chapter","GLOBAL",7)
+THEN
+RESPONSE #18
+WAIT(7)
+DisplayStringHead(Myself,@34)
+RESPONSE #18
+WAIT(7)
+DisplayStringHead(Myself,@35)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@37)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@38)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@40)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@41)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@43)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@44)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@46)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@47)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@49)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@50)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@52)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@53)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@55)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@56)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@58)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@59)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationLT(PLAYER1,16)
+ReputationGT(PLAYER1,5)
+GlobalGT("Chapter","GLOBAL",4)
+GlobalGT("EndOfBG1","GLOBAL",0)
+THEN
+RESPONSE #22
+WAIT(7)
+DisplayStringHead(Myself,@37)
+RESPONSE #22
+WAIT(7)
+DisplayStringHead(Myself,@38)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@40)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@41)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@43)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@44)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@46)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@47)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@49)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@50)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@52)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@53)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@55)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@56)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@58)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@59)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationLT(PLAYER1,16)
+ReputationGT(PLAYER1,5)
+GlobalGT("EndOfBG1","GLOBAL",0)
+Global("loganjob2","GLOBAL",2)
+Global("feudplot","GLOBAL",2)
+RandomNum(3,1)
+THEN
+RESPONSE #30
+WAIT(7)
+DisplayStringHead(Myself,@40)
+RESPONSE #30
+WAIT(7)
+DisplayStringHead(Myself,@41)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@49)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@50)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@52)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@53)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@55)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@56)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@58)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@59)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationLT(PLAYER1,16)
+ReputationGT(PLAYER1,5)
+GlobalGT("EndOfBG1","GLOBAL",0)
+Global("FreeSlaves","GLOBAL",1)
+Global("HendakReleased","AR0406",4)
+RandomNum(3,2)
+THEN
+RESPONSE #30
+WAIT(7)
+DisplayStringHead(Myself,@43)
+RESPONSE #30
+WAIT(7)
+DisplayStringHead(Myself,@44)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@49)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@50)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@52)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@53)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@55)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@56)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@58)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@59)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationLT(PLAYER1,16)
+ReputationGT(PLAYER1,5)
+GlobalGT("EndOfBG1","GLOBAL",0)
+Dead("Kalah")
+RandomNum(3,3)
+THEN
+RESPONSE #30
+WAIT(7)
+DisplayStringHead(Myself,@46)
+RESPONSE #30
+WAIT(7)
+DisplayStringHead(Myself,@47)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@49)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@50)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@52)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@53)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@55)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@56)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@58)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@59)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationLT(PLAYER1,16)
+ReputationGT(PLAYER1,5)
+GlobalGT("EndOfBG1","GLOBAL",0)
+THEN
+RESPONSE #32
+WAIT(7)
+DisplayStringHead(Myself,@49)
+RESPONSE #32
+WAIT(7)
+DisplayStringHead(Myself,@50)
+RESPONSE #6
+WAIT(7)
+DisplayStringHead(Myself,@52)
+RESPONSE #6
+WAIT(7)
+DisplayStringHead(Myself,@53)
+RESPONSE #6
+WAIT(7)
+DisplayStringHead(Myself,@55)
+RESPONSE #6
+WAIT(7)
+DisplayStringHead(Myself,@56)
+RESPONSE #6
+WAIT(7)
+DisplayStringHead(Myself,@58)
+RESPONSE #6
+WAIT(7)
+DisplayStringHead(Myself,@59)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationLT(PLAYER1,16)
+ReputationGT(PLAYER1,5)
+Global("EndOfBG1","GLOBAL",0)
+GlobalGT("Chapter","GLOBAL",3)
+THEN
+RESPONSE #36
+WAIT(7)
+DisplayStringHead(Myself,@52)
+RESPONSE #36
+WAIT(7)
+DisplayStringHead(Myself,@53)
+RESPONSE #7
+WAIT(7)
+DisplayStringHead(Myself,@55)
+RESPONSE #7
+WAIT(7)
+DisplayStringHead(Myself,@56)
+RESPONSE #7
+WAIT(7)
+DisplayStringHead(Myself,@58)
+RESPONSE #7
+WAIT(7)
+DisplayStringHead(Myself,@59)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationLT(PLAYER1,16)
+ReputationGT(PLAYER1,5)
+Global("EndOfBG1","GLOBAL",0)
+GlobalGT("Chapter","GLOBAL",2)
+THEN
+RESPONSE #40
+WAIT(7)
+DisplayStringHead(Myself,@55)
+RESPONSE #40
+WAIT(7)
+DisplayStringHead(Myself,@56)
+RESPONSE #10
+WAIT(7)
+DisplayStringHead(Myself,@58)
+RESPONSE #10
+WAIT(7)
+DisplayStringHead(Myself,@59)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationLT(PLAYER1,16)
+ReputationGT(PLAYER1,5)
+Global("EndOfBG1","GLOBAL",0)
+THEN
+RESPONSE #50
+WAIT(7)
+DisplayStringHead(Myself,@58)
+RESPONSE #50
+WAIT(7)
+DisplayStringHead(Myself,@59)
+END
+//邪恶
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationLT(PLAYER1,6)
+GlobalGT("Chapter","GLOBAL",10)
+THEN
+RESPONSE #14
+WAIT(7)
+DisplayStringHead(Myself,@61)
+RESPONSE #14
+WAIT(7)
+DisplayStringHead(Myself,@62)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@64)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@65)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@67)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@68)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@70)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@71)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@73)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@74)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@76)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@77)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@79)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@80)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@82)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@83)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@85)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@86)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@88)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@89)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationLT(PLAYER1,6)
+GlobalGT("Chapter","GLOBAL",7)
+THEN
+RESPONSE #18
+WAIT(7)
+DisplayStringHead(Myself,@64)
+RESPONSE #18
+WAIT(7)
+DisplayStringHead(Myself,@65)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@67)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@68)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@70)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@71)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@73)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@74)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@76)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@77)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@79)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@80)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@82)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@83)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@85)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@86)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@88)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@89)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationLT(PLAYER1,6)
+GlobalGT("Chapter","GLOBAL",4)
+GlobalGT("EndOfBG1","GLOBAL",0)
+THEN
+RESPONSE #22
+WAIT(7)
+DisplayStringHead(Myself,@67)
+RESPONSE #22
+WAIT(7)
+DisplayStringHead(Myself,@68)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@70)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@71)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@73)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@74)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@76)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@77)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@79)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@80)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@82)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@83)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@85)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@86)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@88)
+RESPONSE #4
+WAIT(3)
+DisplayStringHead(Myself,@89)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationLT(PLAYER1,6)
+GlobalGT("EndOfBG1","GLOBAL",0)
+Global("loganjob2","GLOBAL",2)
+Global("feudplot","GLOBAL",2)
+RandomNum(3,1)
+THEN
+RESPONSE #30
+WAIT(7)
+DisplayStringHead(Myself,@70)
+RESPONSE #30
+WAIT(7)
+DisplayStringHead(Myself,@71)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@79)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@80)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@82)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@83)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@85)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@86)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@88)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@89)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationLT(PLAYER1,6)
+GlobalGT("EndOfBG1","GLOBAL",0)
+Global("FreeSlaves","GLOBAL",1)
+Global("HendakReleased","AR0406",4)
+RandomNum(3,2)
+THEN
+RESPONSE #30
+WAIT(7)
+DisplayStringHead(Myself,@73)
+RESPONSE #30
+WAIT(7)
+DisplayStringHead(Myself,@74)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@79)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@80)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@82)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@83)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@85)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@86)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@88)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@89)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationLT(PLAYER1,6)
+GlobalGT("EndOfBG1","GLOBAL",0)
+Dead("Kalah")
+RandomNum(3,3)
+THEN
+RESPONSE #30
+WAIT(7)
+DisplayStringHead(Myself,@76)
+RESPONSE #30
+WAIT(7)
+DisplayStringHead(Myself,@77)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@79)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@80)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@82)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@83)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@85)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@86)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@88)
+RESPONSE #5
+WAIT(7)
+DisplayStringHead(Myself,@89)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationLT(PLAYER1,6)
+GlobalGT("EndOfBG1","GLOBAL",0)
+THEN
+RESPONSE #32
+WAIT(7)
+DisplayStringHead(Myself,@79)
+RESPONSE #32
+WAIT(7)
+DisplayStringHead(Myself,@80)
+RESPONSE #6
+WAIT(7)
+DisplayStringHead(Myself,@82)
+RESPONSE #6
+WAIT(7)
+DisplayStringHead(Myself,@83)
+RESPONSE #6
+WAIT(7)
+DisplayStringHead(Myself,@85)
+RESPONSE #6
+WAIT(7)
+DisplayStringHead(Myself,@86)
+RESPONSE #6
+WAIT(7)
+DisplayStringHead(Myself,@88)
+RESPONSE #6
+WAIT(7)
+DisplayStringHead(Myself,@89)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationLT(PLAYER1,6)
+Global("EndOfBG1","GLOBAL",0)
+GlobalGT("Chapter","GLOBAL",3)
+THEN
+RESPONSE #36
+WAIT(7)
+DisplayStringHead(Myself,@82)
+RESPONSE #36
+WAIT(7)
+DisplayStringHead(Myself,@83)
+RESPONSE #7
+WAIT(7)
+DisplayStringHead(Myself,@85)
+RESPONSE #7
+WAIT(7)
+DisplayStringHead(Myself,@86)
+RESPONSE #7
+WAIT(7)
+DisplayStringHead(Myself,@88)
+RESPONSE #7
+WAIT(7)
+DisplayStringHead(Myself,@89)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationLT(PLAYER1,6)
+Global("EndOfBG1","GLOBAL",0)
+GlobalGT("Chapter","GLOBAL",2)
+THEN
+RESPONSE #40
+WAIT(7)
+DisplayStringHead(Myself,@85)
+RESPONSE #40
+WAIT(7)
+DisplayStringHead(Myself,@86)
+RESPONSE #10
+WAIT(7)
+DisplayStringHead(Myself,@88)
+RESPONSE #10
+WAIT(7)
+DisplayStringHead(Myself,@89)
+END
+IF
+!Global("M_TPLSB","GLOBAL",0)
+!GlobalTimerExpired("M_TPTDW","GLOBAL")
+ReputationLT(PLAYER1,6)
+Global("EndOfBG1","GLOBAL",0)
+THEN
+RESPONSE #50
+WAIT(7)
+DisplayStringHead(Myself,@88)
+RESPONSE #50
+WAIT(7)
+DisplayStringHead(Myself,@89)
+END

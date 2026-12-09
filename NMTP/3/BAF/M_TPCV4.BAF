@@ -1,0 +1,64 @@
+//消失保护
+IF
+Global("M_TPPNPB","GLOBAL",0)
+Global("M_TPPS13","GLOBAL",0)
+THEN
+RESPONSE #100
+SETGlobal("M_TPIO0","GLOBAL",0)
+DestroySelf()
+END
+//SPECIFIC
+//诗人
+IF
+Global("M_TPPNPB","GLOBAL",0)
+Global("M_TPPS13","GLOBAL",1)
+Global("M_TPPS13","LOCALS",0)
+Global("M_TPIS3","GLOBAL",1)
+See([PC.0.0.BARD_ALL])
+THEN
+RESPONSE #100
+SETGlobal("M_TPPS13","LOCALS",1)
+END
+//THIEF
+IF
+Global("M_TPPNPB","GLOBAL",0)
+Global("M_TPPS13","GLOBAL",1)
+Global("M_TPPS13","LOCALS",0)
+Global("M_TPIS3","GLOBAL",2)
+See([PC.0.0.THIEF_ALL])
+THEN
+RESPONSE #100
+SETGlobal("M_TPPS13","LOCALS",1)
+END
+//MONK
+IF
+Global("M_TPPNPB","GLOBAL",0)
+Global("M_TPPS13","GLOBAL",1)
+Global("M_TPPS13","LOCALS",0)
+Global("M_TPIS3","GLOBAL",3)
+See([PC.0.0.MONK])
+THEN
+RESPONSE #100
+SETGlobal("M_TPPS13","LOCALS",1)
+END
+//归零
+IF
+Global("M_TPIO0","GLOBAL",1)
+Global("M_TPPNPB","GLOBAL",0)
+THEN
+RESPONSE #100
+SETGlobal("M_TPIO0","GLOBAL",0)
+END
+//调整
+IF
+GlobalGT("M_TPPS13","GLOBAL",2)
+Global("M_TPPNPB","GLOBAL",1)
+Global("M_TPP3","GLOBAL",0)
+Global("M_TPPS13","LOCALS",1)
+Global("M_TPIO0","GLOBAL",0)
+HasItemEquiped("M_TPIO0",LastSeenBy(MYSELF))
+THEN
+RESPONSE #100
+IncrementGlobal("M_TPPA","GLOBAL",2)
+SETGlobal("M_TPIO0","GLOBAL",1)
+END

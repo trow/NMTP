@@ -1,0 +1,10 @@
+IF
+ActionListEmpty()
+!ActuallyInCombat()
+THEN
+  RESPONSE #100
+SETGlobal("M_TPLSB","GLOBAL",0)
+ApplySpellRES("M_rNPCE1",Myself)
+WAIT(3)
+StartDialogNoSet([PC])
+END

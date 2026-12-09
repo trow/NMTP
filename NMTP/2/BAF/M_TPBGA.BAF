@@ -1,0 +1,36 @@
+IF
+GlobalGT("M_TPLSB","GLOBAL",4)
+Global("M_TPACB","GLOBAL",0)
+GlobalGT("M_TPCAJ","GLOBAL",0)
+!Exists("M_TPCAJ")
+!Exists("M_TPCVW")
+GlobalTimerExpired("M_TPTDW","GLOBAL")
+THEN
+RESPONSE #100
+
+SETGlobal("M_TPDLJW","GLOBAL",0)
+SETGlobal("M_TPLSB","GLOBAL",0)
+SETGlobal("M_TPCJR","GLOBAL",0)
+SETGlobal("M_TPACL","GLOBAL",1)
+IncrementGlobal("M_TPACC","GLOBAL",1)
+ReputationInc(-6)
+EraseJournalEntry(@100)
+AddJournalEntry(@230,QUEST_DONE)
+END
+IF
+Global("M_TPACB","GLOBAL",1)
+GlobalGT("M_TPCAJ","GLOBAL",0)
+!Exists("M_TPCAJ")
+!Exists("M_TPCVW")
+GlobalTimerExpired("M_TPTDW","GLOBAL")
+THEN
+RESPONSE #100
+
+SETGlobal("M_TPDLJW","GLOBAL",0)
+SETGlobal("M_TPLSB","GLOBAL",0)
+SETGlobal("M_TPCJR","GLOBAL",0)
+SETGlobal("M_TPACL","GLOBAL",1)
+SETGlobal("M_TPACB","GLOBAL",0)
+EraseJournalEntry(@220)
+AddJournalEntry(@231,QUEST_DONE)
+END

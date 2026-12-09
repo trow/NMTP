@@ -1,0 +1,9 @@
+////½Å±¾Ìæ»»
+IF
+Global("M_TPSF10","GLOBAL",2)
+GlobalGT("M_TPPS16","GLOBAL",0)
+THEN
+RESPONSE #100
+SETGlobal("M_TPSF10","GLOBAL",3)
+ChangeAIScript("M_TPPS16",SPECIFICS)
+END

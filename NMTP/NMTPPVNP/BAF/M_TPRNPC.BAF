@@ -1,0 +1,8 @@
+IF
+OR(2)
+Global("M_TPPVNP","LOCALS",1)
+Global("M_TPPVNP","LOCALS",2)
+THEN
+  RESPONSE #100
+ChangeAIScript("M_TPPVNP",SPECIFICS)
+END

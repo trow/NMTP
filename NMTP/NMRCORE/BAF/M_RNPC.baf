@@ -1,0 +1,7088 @@
+IF
+  OR(3)
+    !GlobalTimerNotExpired("m_rNPCCt","locals")
+    AttackedBy([ANYONE],DEFAULT)
+    HitBy([ANYONE],CRUSHING)
+  OR(3)
+    ActuallyInCombat()
+    See(NearestEnemyOf(Myself))
+    !InMyArea(Protagonist)
+THEN
+  RESPONSE #100
+    ChangeAIScript("M_RNPCC",SPECIFICS)
+    SetGlobalTimer("m_rNPCCt","locals",ONE_ROUND)
+END
+////
+IF
+  !Allegiance(Myself,PC)
+  Global("M_RCPCG","LOCALS",0)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCPCG","LOCALS",1)
+END
+
+IF
+  Allegiance(Myself,PC)
+  Global("M_RCPCG","LOCALS",0)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCPCG","LOCALS",1) 
+    ApplySpellRES("M_rnpcAA",Myself)  
+END
+////
+
+IF
+Race(Myself,HUMAN)
+Race(Protagonist,HUMAN)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR1S","LOCALS",0)
+Global("M_RR1G","LOCALS",0)
+Global("M_RR1N","LOCALS",0)
+Global("M_RR1H","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR1S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA50",Myself)
+END
+IF
+!Race(Protagonist,HUMAN)
+Global("M_RR1S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR1S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR50",Myself)
+END
+IF
+Race(Myself,HUMAN)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR1S","LOCALS",0)
+Global("M_RR1G","LOCALS",0)
+Global("M_RR1N","LOCALS",0)
+Global("M_RR1H","LOCALS",0)
+OR(7)
+Race(Protagonist,ELF)
+Race(Protagonist,HALF_ELF)
+Race(Protagonist,DWARF)
+Race(Protagonist,HALFLING)
+Race(Protagonist,GNOME)
+Race(Protagonist,SOLAR)
+Race(Protagonist,PLANATAR)
+THEN
+RESPONSE #100
+SETGlobal("M_RR1G","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+Global("M_RR1G","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,ELF)
+!Race(Protagonist,HALF_ELF)
+!Race(Protagonist,DWARF)
+!Race(Protagonist,HALFLING)
+!Race(Protagonist,GNOME)
+!Race(Protagonist,SOLAR)
+!Race(Protagonist,PLANATAR)
+THEN
+RESPONSE #100
+SETGlobal("M_RR1G","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,HUMAN)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR1S","LOCALS",0)
+Global("M_RR1G","LOCALS",0)
+Global("M_RR1N","LOCALS",0)
+Global("M_RR1H","LOCALS",0)
+OR(17)
+Race(Protagonist,HALFORC)
+Race(Protagonist,BEAR)
+Race(Protagonist,WRAITH)
+Race(Protagonist,GOLEM)
+Race(Protagonist,ELEMENTAL)
+Race(Protagonist,DRAGON)
+Race(Protagonist,GENIE)
+Race(Protagonist,TIEFLING)
+Race(Protagonist,YUANTI)
+Race(Protagonist,DOG)
+Race(Protagonist,FAIRY)
+Race(Protagonist,CAT)
+Race(Protagonist,ELEMENTAL)
+Race(Protagonist,GENIE)
+Race(Protagonist,RABBIT)
+Race(Protagonist,ANTISOLAR)
+Race(Protagonist,DARKPLANATAR)
+THEN
+RESPONSE #100
+SETGlobal("M_RR1N","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA40",Myself)
+END
+IF
+Global("M_RR1N","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,HALFORC)
+!Race(Protagonist,BEAR)
+!Race(Protagonist,WRAITH)
+!Race(Protagonist,GOLEM)
+!Race(Protagonist,ELEMENTAL)
+!Race(Protagonist,DRAGON)
+!Race(Protagonist,GENIE)
+!Race(Protagonist,TIEFLING)
+!Race(Protagonist,YUANTI)
+!Race(Protagonist,DOG)
+!Race(Protagonist,FAIRY)
+!Race(Protagonist,CAT)
+!Race(Protagonist,ELEMENTAL)
+!Race(Protagonist,GENIE)
+!Race(Protagonist,RABBIT)
+!Race(Protagonist,ANTISOLAR)
+!Race(Protagonist,DARKPLANATAR)
+THEN
+RESPONSE #100
+SETGlobal("M_RR1N","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR40",Myself)
+END
+IF
+Race(Myself,HUMAN)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR1H","LOCALS",0)
+Global("M_RR1S","LOCALS",0)
+Global("M_RR1G","LOCALS",0)
+Global("M_RR1N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR1H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RR1H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+OR(25)
+Race(Protagonist,HUMAN)
+Race(Protagonist,ELF)
+Race(Protagonist,HALF_ELF)
+Race(Protagonist,DWARF)
+Race(Protagonist,HALFLING)
+Race(Protagonist,GNOME)
+Race(Protagonist,SOLAR)
+Race(Protagonist,PLANATAR)
+Race(Protagonist,HALFORC)
+Race(Protagonist,BEAR)
+Race(Protagonist,WRAITH)
+Race(Protagonist,GOLEM)
+Race(Protagonist,ELEMENTAL)
+Race(Protagonist,DRAGON)
+Race(Protagonist,GENIE)
+Race(Protagonist,TIEFLING)
+Race(Protagonist,YUANTI)
+Race(Protagonist,DOG)
+Race(Protagonist,FAIRY)
+Race(Protagonist,CAT)
+Race(Protagonist,ELEMENTAL)
+Race(Protagonist,GENIE)
+Race(Protagonist,RABBIT)
+Race(Protagonist,ANTISOLAR)
+Race(Protagonist,DARKPLANATAR)
+THEN
+RESPONSE #100
+SETGlobal("M_RR1H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,ELF)
+Race(Protagonist,ELF)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR2H","LOCALS",0)
+Global("M_RR2S","LOCALS",0)
+Global("M_RR2G","LOCALS",0)
+Global("M_RR2N","LOCALS",0)
+Global("M_RR2E","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR2S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA55",Myself)
+END
+IF
+!Race(Protagonist,ELF)
+Global("M_RR2S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR2S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR55",Myself)
+END
+IF
+Race(Myself,ELF)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR2H","LOCALS",0)
+Global("M_RR2S","LOCALS",0)
+Global("M_RR2G","LOCALS",0)
+Global("M_RR2N","LOCALS",0)
+Global("M_RR2E","LOCALS",0)
+OR(3)
+Race(Protagonist,HALF_ELF)
+Race(Protagonist,SOLAR)
+Race(Protagonist,PLANATAR)
+THEN
+RESPONSE #100
+SETGlobal("M_RR2G","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+Global("M_RR2G","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,HALF_ELF)
+!Race(Protagonist,SOLAR)
+!Race(Protagonist,PLANATAR)
+THEN
+RESPONSE #100
+SETGlobal("M_RR2G","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,ELF)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR2H","LOCALS",0)
+Global("M_RR2S","LOCALS",0)
+Global("M_RR2G","LOCALS",0)
+Global("M_RR2N","LOCALS",0)
+Global("M_RR2E","LOCALS",0)
+OR(6)
+Race(Protagonist,HALFLING)
+Race(Protagonist,GNOME)
+Race(Protagonist,HUMAN)
+Race(Protagonist,FAIRY)
+Race(Protagonist,GENIE)
+Race(Protagonist,DWARF)
+THEN
+RESPONSE #100
+SETGlobal("M_RR2N","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA40",Myself)
+END
+IF
+Global("M_RR2N","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,HALFLING)
+!Race(Protagonist,GNOME)
+!Race(Protagonist,HUMAN)
+!Race(Protagonist,FAIRY)
+!Race(Protagonist,GENIE)
+!Race(Protagonist,DWARF)
+THEN
+RESPONSE #100
+SETGlobal("M_RR2N","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR40",Myself)
+END
+IF
+Race(Myself,ELF)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR2H","LOCALS",0)
+Global("M_RR2S","LOCALS",0)
+Global("M_RR2G","LOCALS",0)
+Global("M_RR2N","LOCALS",0)
+Global("M_RR2E","LOCALS",0)
+Race(Protagonist,ORC)
+THEN
+RESPONSE #100
+SETGlobal("M_RR2E","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+END
+IF
+Global("M_RR2E","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,ORC)
+THEN
+RESPONSE #100
+SETGlobal("M_RR2E","LOCALS",0) 
+SETGlobal("M_RRACEG","LOCALS",0)
+END
+IF
+Race(Myself,ELF)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR2H","LOCALS",0)
+Global("M_RR2S","LOCALS",0)
+Global("M_RR2G","LOCALS",0)
+Global("M_RR2N","LOCALS",0)
+Global("M_RR2E","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR2H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RR2H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+OR(10)
+Race(Protagonist,ELF)
+Race(Protagonist,HALF_ELF)
+Race(Protagonist,SOLAR)
+Race(Protagonist,PLANATAR)
+Race(Protagonist,HALFLING)
+Race(Protagonist,GNOME)
+Race(Protagonist,HUMAN)
+Race(Protagonist,FAIRY)
+Race(Protagonist,GENIE)
+Race(Protagonist,DWARF)
+THEN
+RESPONSE #100
+SETGlobal("M_RR2H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,HALF_ELF)
+Race(Protagonist,HALF_ELF)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR3H","LOCALS",0)
+Global("M_RR3S","LOCALS",0)
+Global("M_RR3G","LOCALS",0)
+Global("M_RR3N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR3S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA50",Myself)
+END
+IF
+!Race(Protagonist,HALF_ELF)
+Global("M_RR3S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR3S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR50",Myself)
+END
+IF
+Race(Myself,HALF_ELF)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR3H","LOCALS",0)
+Global("M_RR3S","LOCALS",0)
+Global("M_RR3G","LOCALS",0)
+Global("M_RR3N","LOCALS",0)
+OR(7)
+Race(Protagonist,ELF)
+Race(Protagonist,HUMAN)
+Race(Protagonist,DWARF)
+Race(Protagonist,HALFLING)
+Race(Protagonist,GNOME)
+Race(Protagonist,SOLAR)
+Race(Protagonist,PLANATAR)
+THEN
+RESPONSE #100
+SETGlobal("M_RR3G","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+Global("M_RR3G","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,ELF)
+!Race(Protagonist,HUMAN)
+!Race(Protagonist,DWARF)
+!Race(Protagonist,HALFLING)
+!Race(Protagonist,GNOME)
+!Race(Protagonist,SOLAR)
+!Race(Protagonist,PLANATAR)
+THEN
+RESPONSE #100
+SETGlobal("M_RR3G","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,HALF_ELF)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR3H","LOCALS",0)
+Global("M_RR3S","LOCALS",0)
+Global("M_RR3G","LOCALS",0)
+Global("M_RR3N","LOCALS",0)
+OR(15)
+Race(Protagonist,BEAR)
+Race(Protagonist,WRAITH)
+Race(Protagonist,GOLEM)
+Race(Protagonist,ELEMENTAL)
+Race(Protagonist,DRAGON)
+Race(Protagonist,GENIE)
+Race(Protagonist,YUANTI)
+Race(Protagonist,DOG)
+Race(Protagonist,FAIRY)
+Race(Protagonist,CAT)
+Race(Protagonist,ELEMENTAL)
+Race(Protagonist,GENIE)
+Race(Protagonist,RABBIT)
+Race(Protagonist,ANTISOLAR)
+Race(Protagonist,DARKPLANATAR)
+THEN
+RESPONSE #100
+SETGlobal("M_RR3N","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA40",Myself)
+END
+IF
+Global("M_RR3N","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,BEAR)
+!Race(Protagonist,WRAITH)
+!Race(Protagonist,GOLEM)
+!Race(Protagonist,ELEMENTAL)
+!Race(Protagonist,DRAGON)
+!Race(Protagonist,GENIE)
+!Race(Protagonist,YUANTI)
+!Race(Protagonist,DOG)
+!Race(Protagonist,FAIRY)
+!Race(Protagonist,CAT)
+!Race(Protagonist,ELEMENTAL)
+!Race(Protagonist,GENIE)
+!Race(Protagonist,RABBIT)
+!Race(Protagonist,ANTISOLAR)
+!Race(Protagonist,DARKPLANATAR)
+THEN
+RESPONSE #100
+SETGlobal("M_RR3N","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR40",Myself)
+END
+IF
+Race(Myself,HALF_ELF)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR3H","LOCALS",0)
+Global("M_RR3S","LOCALS",0)
+Global("M_RR3G","LOCALS",0)
+Global("M_RR3N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR3H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RR3H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+OR(23)
+Race(Protagonist,HALF_ELF)
+Race(Protagonist,ELF)
+Race(Protagonist,HUMAN)
+Race(Protagonist,DWARF)
+Race(Protagonist,HALFLING)
+Race(Protagonist,GNOME)
+Race(Protagonist,SOLAR)
+Race(Protagonist,PLANATAR)
+Race(Protagonist,BEAR)
+Race(Protagonist,WRAITH)
+Race(Protagonist,GOLEM)
+Race(Protagonist,ELEMENTAL)
+Race(Protagonist,DRAGON)
+Race(Protagonist,GENIE)
+Race(Protagonist,YUANTI)
+Race(Protagonist,DOG)
+Race(Protagonist,FAIRY)
+Race(Protagonist,CAT)
+Race(Protagonist,ELEMENTAL)
+Race(Protagonist,GENIE)
+Race(Protagonist,RABBIT)
+Race(Protagonist,ANTISOLAR)
+Race(Protagonist,DARKPLANATAR)
+THEN
+RESPONSE #100
+SETGlobal("M_RR3H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,DWARF)
+Race(Protagonist,DWARF)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR4H","LOCALS",0)
+Global("M_RR4S","LOCALS",0)
+Global("M_RR4G","LOCALS",0)
+Global("M_RR4N","LOCALS",0)
+Global("M_RR4E","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR4S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA55",Myself)
+END
+IF
+!Race(Protagonist,DWARF)
+Global("M_RR4S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR4S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR55",Myself)
+END
+IF
+Race(Myself,DWARF)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR4H","LOCALS",0)
+Global("M_RR4S","LOCALS",0)
+Global("M_RR4G","LOCALS",0)
+Global("M_RR4N","LOCALS",0)
+Global("M_RR4E","LOCALS",0)
+Race(Protagonist,GNOME)
+THEN
+RESPONSE #100
+SETGlobal("M_RR4G","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA50",Myself)
+END
+IF
+Global("M_RR4G","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,GNOME)
+THEN
+RESPONSE #100
+SETGlobal("M_RR4G","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR50",Myself)
+END
+IF
+Race(Myself,DWARF)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR4H","LOCALS",0)
+Global("M_RR4S","LOCALS",0)
+Global("M_RR4G","LOCALS",0)
+Global("M_RR4N","LOCALS",0)
+Global("M_RR4E","LOCALS",0)
+OR(7)
+Race(Protagonist,HUMAN)
+Race(Protagonist,ELF)
+Race(Protagonist,HALF_ELF)
+Race(Protagonist,HALFLING)
+Race(Protagonist,SOLAR)
+Race(Protagonist,PLANATAR)
+Race(Protagonist,HALFORC)
+THEN
+RESPONSE #100
+SETGlobal("M_RR4N","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA40",Myself)
+END
+IF
+Global("M_RR4N","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,HUMAN)
+!Race(Protagonist,ELF)
+!Race(Protagonist,HALF_ELF)
+!Race(Protagonist,HALFLING)
+!Race(Protagonist,SOLAR)
+!Race(Protagonist,PLANATAR)
+!Race(Protagonist,HALFORC)
+THEN
+RESPONSE #100
+SETGlobal("M_RR4N","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR40",Myself)
+END
+IF
+Race(Myself,DWARF)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR4H","LOCALS",0)
+Global("M_RR4S","LOCALS",0)
+Global("M_RR4G","LOCALS",0)
+Global("M_RR4N","LOCALS",0)
+Global("M_RR4E","LOCALS",0)
+Race(Protagonist,ORC)
+THEN
+RESPONSE #100
+SETGlobal("M_RR4E","LOCALS",1) 
+SETGlobal("M_RRACEG","LOCALS",1)
+END
+IF
+Global("M_RR4E","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,ORC)
+THEN
+RESPONSE #100
+SETGlobal("M_RR4E","LOCALS",0) 
+SETGlobal("M_RRACEG","LOCALS",0)
+END
+IF
+Race(Myself,DWARF)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR4H","LOCALS",0)
+Global("M_RR4S","LOCALS",0)
+Global("M_RR4G","LOCALS",0)
+Global("M_RR4N","LOCALS",0)
+Global("M_RR4E","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR4H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RR4H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+OR(9)
+Race(Protagonist,DWARF)
+Race(Protagonist,GNOME)
+Race(Protagonist,HUMAN)
+Race(Protagonist,ELF)
+Race(Protagonist,HALF_ELF)
+Race(Protagonist,HALFLING)
+Race(Protagonist,SOLAR)
+Race(Protagonist,PLANATAR)
+Race(Protagonist,HALFORC)
+THEN
+RESPONSE #100
+SETGlobal("M_RR4H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,HALFLING)
+Race(Protagonist,HALFLING)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR5N","LOCALS",0)
+Global("M_RR5S","LOCALS",0)
+Global("M_RR5G","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR5S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA50",Myself)
+END
+IF
+!Race(Protagonist,HALFLING)
+Global("M_RR5S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR5S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR50",Myself)
+END
+IF
+Race(Myself,HALFLING)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR5N","LOCALS",0)
+Global("M_RR5S","LOCALS",0)
+Global("M_RR5G","LOCALS",0)
+OR(6)
+Race(Protagonist,ELF)
+Race(Protagonist,HALF_ELF)
+Race(Protagonist,DWARF)
+Race(Protagonist,GNOME)
+Race(Protagonist,SOLAR)
+Race(Protagonist,PLANATAR)
+THEN
+RESPONSE #100
+SETGlobal("M_RR5G","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA50",Myself)
+END
+IF
+Global("M_RR5G","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,ELF)
+!Race(Protagonist,HALF_ELF)
+!Race(Protagonist,DWARF)
+!Race(Protagonist,GNOME)
+!Race(Protagonist,SOLAR)
+!Race(Protagonist,PLANATAR)
+THEN
+RESPONSE #100
+SETGlobal("M_RR5G","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR50",Myself)
+END
+IF
+Race(Myself,HALFLING)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR5N","LOCALS",0)
+Global("M_RR5S","LOCALS",0)
+Global("M_RR5G","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR5N","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA40",Myself)
+END
+IF
+Global("M_RR5N","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+OR(7)
+Race(Protagonist,HALFLING)
+Race(Protagonist,ELF)
+Race(Protagonist,HALF_ELF)
+Race(Protagonist,DWARF)
+Race(Protagonist,GNOME)
+Race(Protagonist,SOLAR)
+Race(Protagonist,PLANATAR)
+THEN
+RESPONSE #100
+SETGlobal("M_RR5N","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR40",Myself)
+END
+IF
+Race(Myself,GNOME)
+Race(Protagonist,GNOME)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR6H","LOCALS",0)
+Global("M_RR6S","LOCALS",0)
+Global("M_RR6G","LOCALS",0)
+Global("M_RR6N","LOCALS",0)
+Global("M_RR6E","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA50",Myself)
+END
+IF
+!Race(Protagonist,GNOME)
+Global("M_RR6S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR50",Myself)
+END
+IF
+Race(Myself,GNOME)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR6H","LOCALS",0)
+Global("M_RR6S","LOCALS",0)
+Global("M_RR6G","LOCALS",0)
+Global("M_RR6N","LOCALS",0)
+Global("M_RR6E","LOCALS",0)
+OR(2)
+Race(Protagonist,DWARF)
+Race(Protagonist,HALFLING)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6G","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA50",Myself)
+END
+IF
+Global("M_RR6G","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,DWARF)
+!Race(Protagonist,HALFLING)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6G","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR50",Myself)
+END
+IF
+Race(Myself,GNOME)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR6H","LOCALS",0)
+Global("M_RR6S","LOCALS",0)
+Global("M_RR6G","LOCALS",0)
+Global("M_RR6N","LOCALS",0)
+Global("M_RR6E","LOCALS",0)
+OR(5)
+Race(Protagonist,ELF)
+Race(Protagonist,HALF_ELF)
+Race(Protagonist,SOLAR)
+Race(Protagonist,PLANATAR)
+Race(Protagonist,HALFORC)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6N","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA40",Myself)
+END
+IF
+Global("M_RR6N","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,ELF)
+!Race(Protagonist,HALF_ELF)
+!Race(Protagonist,SOLAR)
+!Race(Protagonist,PLANATAR)
+!Race(Protagonist,HALFORC)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6N","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR40",Myself)
+END
+IF
+Race(Myself,GNOME)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR6H","LOCALS",0)
+Global("M_RR6S","LOCALS",0)
+Global("M_RR6G","LOCALS",0)
+Global("M_RR6N","LOCALS",0)
+Global("M_RR6E","LOCALS",0)
+OR(2)
+Race(Protagonist,GIBBERLING)
+Race(Protagonist,GIANT)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6E","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+END
+IF
+Global("M_RR6E","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,GIBBERLING)
+!Race(Protagonist,GIANT)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6E","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+END
+IF
+Race(Myself,GNOME)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR6H","LOCALS",0)
+Global("M_RR6S","LOCALS",0)
+Global("M_RR6G","LOCALS",0)
+Global("M_RR6N","LOCALS",0)
+Global("M_RR6E","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RR6H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+OR(8)
+Race(Protagonist,GNOME)
+Race(Protagonist,DWARF)
+Race(Protagonist,HALFLING)
+Race(Protagonist,ELF)
+Race(Protagonist,HALF_ELF)
+Race(Protagonist,SOLAR)
+Race(Protagonist,PLANATAR)
+Race(Protagonist,HALFORC)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,HALFORC)
+Race(Protagonist,HALFORC)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR7H","LOCALS",0)
+Global("M_RR7S","LOCALS",0)
+Global("M_RR7N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,HALFORC)
+Global("M_RR7S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,HALFORC)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR7H","LOCALS",0)
+Global("M_RR7S","LOCALS",0)
+Global("M_RR7N","LOCALS",0)
+OR(2)
+Race(Protagonist,HUMAN)
+Race(Protagonist,ORC)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7N","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RR7N","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,HUMAN)
+!Race(Protagonist,ORC)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7N","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,HALFORC)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR7H","LOCALS",0)
+Global("M_RR7S","LOCALS",0)
+Global("M_RR7N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR7N","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+OR(3)
+Race(Protagonist,HALFORC)
+Race(Protagonist,HUMAN)
+Race(Protagonist,ORC)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,ANKHEG)
+Race(Protagonist,ANKHEG)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR65S","LOCALS",0)
+Global("M_RR65H","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR65S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,ANKHEG)
+Global("M_RR65S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR65S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,ANKHEG)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR65S","LOCALS",0)
+Global("M_RR65H","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR65H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR65H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,ANKHEG)
+THEN
+RESPONSE #100
+SETGlobal("M_RR65H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,BASILISK)
+Race(Protagonist,BASILISK)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR66S","LOCALS",0)
+Global("M_RR66H","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR66S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,BASILISK)
+Global("M_RR66S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR66S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,BASILISK)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR66S","LOCALS",0)
+Global("M_RR66H","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR66H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR66H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,BASILISK)
+THEN
+RESPONSE #100
+SETGlobal("M_RR66H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,BEAR)
+Race(Protagonist,BEAR)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR67S","LOCALS",0)
+Global("M_RR67N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR67S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA50",Myself)
+END
+IF
+!Race(Protagonist,BEAR)
+Global("M_RR67S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR67S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR50",Myself)
+END
+IF
+Race(Myself,BEAR)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR67S","LOCALS",0)
+Global("M_RR67N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR67N","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA40",Myself)
+END
+IF
+Global("M_RR67N","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,BEAR)
+THEN
+RESPONSE #100
+SETGlobal("M_RR67N","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR40",Myself)
+END
+IF
+Race(Myself,CARRIONCRAWLER)
+Race(Protagonist,CARRIONCRAWLER)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR68S","LOCALS",0)
+Global("M_RR68H","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR68S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,CARRIONCRAWLER)
+Global("M_RR68S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR68S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,CARRIONCRAWLER)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR68S","LOCALS",0)
+Global("M_RR68H","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR68H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR68H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,CARRIONCRAWLER)
+THEN
+RESPONSE #100
+SETGlobal("M_RR68H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,DOG)
+Race(Protagonist,DOG)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR69S","LOCALS",0)
+Global("M_RR69N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR69S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA50",Myself)
+END
+IF
+!Race(Protagonist,DOG)
+Global("M_RR69S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR69S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR50",Myself)
+END
+IF
+Race(Myself,DOG)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR69S","LOCALS",0)
+Global("M_RR69N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR69N","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA40",Myself)
+END
+IF
+Global("M_RR69N","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,DOG)
+THEN
+RESPONSE #100
+SETGlobal("M_RR69N","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR40",Myself)
+END
+IF
+Race(Myself,DOPPLEGANGER)
+Race(Protagonist,DOPPLEGANGER)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR6AS","LOCALS",0)
+Global("M_RR6AN","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6AS","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,DOPPLEGANGER)
+Global("M_RR6AS","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6AS","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,DOPPLEGANGER)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR6AS","LOCALS",0)
+Global("M_RR6AN","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6AN","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RR6AN","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,DOPPLEGANGER)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6AN","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,ETTERCAP)
+Race(Protagonist,ETTERCAP)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR6BS","LOCALS",0)
+Global("M_RR6BN","LOCALS",0)
+Global("M_RR6BH","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6BS","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,ETTERCAP)
+Global("M_RR6BS","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6BS","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,ETTERCAP)
+Race(Protagonist,SPIDER)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR6BS","LOCALS",0)
+Global("M_RR6BN","LOCALS",0)
+Global("M_RR6BH","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6BN","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+!Race(Protagonist,SPIDER)
+Global("M_RR6BN","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6BN","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,ETTERCAP)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR6BS","LOCALS",0)
+Global("M_RR6BN","LOCALS",0)
+Global("M_RR6BH","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6BH","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR6BH","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+OR(2)
+Race(Protagonist,SPIDER)
+Race(Protagonist,ETTERCAP)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6BH","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,GHOUL)
+Race(Protagonist,GHOUL)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR6CS","LOCALS",0)
+Global("M_RR6CH","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6CS","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,GHOUL)
+Global("M_RR6CS","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6CS","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,GHOUL)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR6CS","LOCALS",0)
+Global("M_RR6CH","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6CH","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR6CH","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,GHOUL)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6CH","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,GIBBERLING)
+Race(Protagonist,GIBBERLING)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR6DS","LOCALS",0)
+Global("M_RR6DH","LOCALS",0)
+Global("M_RR6DN","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6DS","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,GIBBERLING)
+Global("M_RR6DS","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6DS","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,GIBBERLING)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR6DS","LOCALS",0)
+Global("M_RR6DH","LOCALS",0)
+Global("M_RR6DN","LOCALS",0)
+OR(2)
+Race(Protagonist,HOBGOBLIN)
+Race(Protagonist,WOLF)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6DN","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RR6DN","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,HOBGOBLIN)
+!Race(Protagonist,WOLF)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6DN","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,GIBBERLING)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR6DS","LOCALS",0)
+Global("M_RR6DH","LOCALS",0)
+Global("M_RR6DN","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6DH","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR6DH","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+OR(3)
+Race(Protagonist,GIBBERLING)
+Race(Protagonist,HOBGOBLIN)
+Race(Protagonist,WOLF)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6DH","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,GNOLL)
+Race(Protagonist,GNOLL)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR6ES","LOCALS",0)
+Global("M_RR6EH","LOCALS",0)
+Global("M_RR6EN","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6ES","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,GNOLL)
+Global("M_RR6ES","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6ES","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,GNOLL)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR6ES","LOCALS",0)
+Global("M_RR6EH","LOCALS",0)
+Global("M_RR6EN","LOCALS",0)
+OR(4)
+Race(Protagonist,HOBGOBLIN)
+Race(Protagonist,OGRE)
+Race(Protagonist,ORC)
+Race(Protagonist,TROLL)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6EN","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RR6EN","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,HOBGOBLIN)
+!Race(Protagonist,OGRE)
+!Race(Protagonist,ORC)
+!Race(Protagonist,TROLL)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6EN","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,GNOLL)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR6ES","LOCALS",0)
+Global("M_RR6EH","LOCALS",0)
+Global("M_RR6EN","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6EH","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR6EH","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+OR(5)
+Race(Protagonist,HOBGOBLIN)
+Race(Protagonist,OGRE)
+Race(Protagonist,ORC)
+Race(Protagonist,TROLL)
+Race(Protagonist,GNOLL)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6EH","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,HOBGOBLIN)
+Race(Protagonist,HOBGOBLIN)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR6FS","LOCALS",0)
+Global("M_RR6FH","LOCALS",0)
+Global("M_RR6FN","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6FS","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,HOBGOBLIN)
+Global("M_RR6FS","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6FS","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,HOBGOBLIN)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR6FS","LOCALS",0)
+Global("M_RR6FH","LOCALS",0)
+Global("M_RR6FN","LOCALS",0)
+OR(2)
+Race(Protagonist,GIBBERLING)
+Race(Protagonist,ORC)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6FN","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RR6FN","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,GIBBERLING)
+!Race(Protagonist,ORC)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6FN","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,HOBGOBLIN)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR6FS","LOCALS",0)
+Global("M_RR6FH","LOCALS",0)
+Global("M_RR6FN","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6FH","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR6FH","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+OR(3)
+Race(Protagonist,HOBGOBLIN)
+Race(Protagonist,GIBBERLING)
+Race(Protagonist,ORC)
+THEN
+RESPONSE #100
+SETGlobal("M_RR6FH","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,KOBOLD)
+Race(Protagonist,KOBOLD)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR70S","LOCALS",0)
+Global("M_RR70H","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR70S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,KOBOLD)
+Global("M_RR70S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR70S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,KOBOLD)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR70S","LOCALS",0)
+Global("M_RR70H","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR70H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR70H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,KOBOLD)
+THEN
+RESPONSE #100
+SETGlobal("M_RR70H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,OGRE)
+Race(Protagonist,OGRE)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR71S","LOCALS",0)
+Global("M_RR71H","LOCALS",0)
+Global("M_RR71N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR71S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,OGRE)
+Global("M_RR71S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR71S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,OGRE)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR71S","LOCALS",0)
+Global("M_RR71H","LOCALS",0)
+Global("M_RR71N","LOCALS",0)
+OR(2)
+Race(Protagonist,TROLL)
+Race(Protagonist,GIANT)
+THEN
+RESPONSE #100
+SETGlobal("M_RR71N","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RR71N","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,TROLL)
+!Race(Protagonist,GIANT)
+THEN
+RESPONSE #100
+SETGlobal("M_RR71N","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,OGRE)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR71S","LOCALS",0)
+Global("M_RR71H","LOCALS",0)
+Global("M_RR71N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR71H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR71H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+OR(3)
+Race(Protagonist,OGRE)
+Race(Protagonist,TROLL)
+Race(Protagonist,GIANT)
+THEN
+RESPONSE #100
+SETGlobal("M_RR71H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,SKELETON)
+Race(Protagonist,SKELETON)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR73S","LOCALS",0)
+Global("M_RR73H","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR73S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,SKELETON)
+Global("M_RR73S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR73S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,SKELETON)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR73S","LOCALS",0)
+Global("M_RR73H","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR73H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR73H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,SKELETON)
+THEN
+RESPONSE #100
+SETGlobal("M_RR73H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,SPIDER)
+Race(Protagonist,SPIDER)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR74S","LOCALS",0)
+Global("M_RR74H","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR74S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,SPIDER)
+Global("M_RR74S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR74S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,SPIDER)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR74S","LOCALS",0)
+Global("M_RR74H","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR74H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR74H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,SPIDER)
+THEN
+RESPONSE #100
+SETGlobal("M_RR74H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,WOLF)
+Race(Protagonist,WOLF)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR75S","LOCALS",0)
+Global("M_RR75H","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR75S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,WOLF)
+Global("M_RR75S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR75S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,WOLF)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR75S","LOCALS",0)
+Global("M_RR75H","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR75H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR75H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,WOLF)
+THEN
+RESPONSE #100
+SETGlobal("M_RR75H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,WYVERN)
+Race(Protagonist,WYVERN)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR76S","LOCALS",0)
+Global("M_RR76H","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR76S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,WYVERN)
+Global("M_RR76S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR76S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,WYVERN)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR76S","LOCALS",0)
+Global("M_RR76H","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR76H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR76H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,WYVERN)
+THEN
+RESPONSE #100
+SETGlobal("M_RR76H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,SLIME)
+Race(Protagonist,SLIME)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR77S","LOCALS",0)
+Global("M_RR77H","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR77S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,SLIME)
+Global("M_RR77S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR77S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,SLIME)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR77S","LOCALS",0)
+Global("M_RR77H","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR77H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR77H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,SLIME)
+THEN
+RESPONSE #100
+SETGlobal("M_RR77H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,FAIRY)
+Race(Protagonist,FAIRY)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR78H","LOCALS",0)
+Global("M_RR78S","LOCALS",0)
+Global("M_RR78G","LOCALS",0)
+Global("M_RR78N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR78S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA50",Myself)
+END
+IF
+!Race(Protagonist,FAIRY)
+Global("M_RR78S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR78S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR50",Myself)
+END
+IF
+Race(Myself,FAIRY)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR78H","LOCALS",0)
+Global("M_RR78S","LOCALS",0)
+Global("M_RR78G","LOCALS",0)
+Global("M_RR78N","LOCALS",0)
+OR(3)
+Race(Protagonist,ELF)
+Race(Protagonist,SOLAR)
+Race(Protagonist,PLANATAR)
+THEN
+RESPONSE #100
+SETGlobal("M_RR78G","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+Global("M_RR78G","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,ELF)
+!Race(Protagonist,SOLAR)
+!Race(Protagonist,PLANATAR)
+THEN
+RESPONSE #100
+SETGlobal("M_RR78G","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,FAIRY)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR78H","LOCALS",0)
+Global("M_RR78S","LOCALS",0)
+Global("M_RR78G","LOCALS",0)
+Global("M_RR78N","LOCALS",0)
+OR(6)
+Race(Protagonist,HALFLING)
+Race(Protagonist,GNOME)
+Race(Protagonist,HUMAN)
+Race(Protagonist,HALF_ELF)
+Race(Protagonist,GENIE)
+Race(Protagonist,DWARF)
+THEN
+RESPONSE #100
+SETGlobal("M_RR78N","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA40",Myself)
+END
+IF
+Global("M_RR78N","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,HALFLING)
+!Race(Protagonist,GNOME)
+!Race(Protagonist,HUMAN)
+!Race(Protagonist,HALF_ELF)
+!Race(Protagonist,GENIE)
+!Race(Protagonist,DWARF)
+THEN
+RESPONSE #100
+SETGlobal("M_RR78N","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR40",Myself)
+END
+IF
+Race(Myself,FAIRY)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR78H","LOCALS",0)
+Global("M_RR78S","LOCALS",0)
+Global("M_RR78G","LOCALS",0)
+Global("M_RR78N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR78H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RR78H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+OR(10)
+Race(Protagonist,FAIRY)
+Race(Protagonist,HALF_ELF)
+Race(Protagonist,SOLAR)
+Race(Protagonist,PLANATAR)
+Race(Protagonist,HALFLING)
+Race(Protagonist,GNOME)
+Race(Protagonist,HUMAN)
+Race(Protagonist,ELF)
+Race(Protagonist,GENIE)
+Race(Protagonist,DWARF)
+THEN
+RESPONSE #100
+SETGlobal("M_RR78H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Class(Myself,TANARI)
+Class(Protagonist,TANARI)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RCLA0H","LOCALS",0)
+Global("M_RCLA0S","LOCALS",0)
+Global("M_RCLA0E","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RCLA0S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Class(Protagonist,TANARI)
+Global("M_RCLA0S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RCLA0S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Class(Myself,TANARI)
+Class(Protagonist,IMP)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RCLA0H","LOCALS",0)
+Global("M_RCLA0S","LOCALS",0)
+Global("M_RCLA0E","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RCLA0E","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+END
+IF
+Global("M_RCLA0E","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Class(Protagonist,IMP)
+THEN
+RESPONSE #100
+SETGlobal("M_RCLA0E","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+END
+IF
+Class(Myself,TANARI)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RCLA0H","LOCALS",0)
+Global("M_RCLA0S","LOCALS",0)
+Global("M_RCLA0E","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RCLA0H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RCLA0H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+OR(2)
+Class(Protagonist,TANARI)
+Class(Protagonist,IMP)
+THEN
+RESPONSE #100
+SETGlobal("M_RCLA0H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Class(Myself,IMP)
+Class(Protagonist,IMP)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RCLB3H","LOCALS",0)
+Global("M_RCLB3S","LOCALS",0)
+Global("M_RCLB3E","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RCLB3S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Class(Protagonist,IMP)
+Global("M_RCLB3S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RCLB3S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Class(Myself,IMP)
+Class(Protagonist,TANARI)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RCLB3H","LOCALS",0)
+Global("M_RCLB3S","LOCALS",0)
+Global("M_RCLB3E","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RCLB3E","LOCALS",1) 
+SETGlobal("M_RRACEG","LOCALS",1)
+END
+IF
+Global("M_RCLB3E","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Class(Protagonist,TANARI)
+THEN
+RESPONSE #100
+SETGlobal("M_RCLB3E","LOCALS",0) 
+SETGlobal("M_RRACEG","LOCALS",0)
+END
+IF
+Class(Myself,IMP)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RCLB3H","LOCALS",0)
+Global("M_RCLB3S","LOCALS",0)
+Global("M_RCLB3E","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RCLB3H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RCLB3H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+OR(2)
+Class(Protagonist,TANARI)
+Class(Protagonist,IMP)
+THEN
+RESPONSE #100
+SETGlobal("M_RCLB3H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,DEMONIC)
+Race(Protagonist,DEMONIC)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR79H","LOCALS",0)
+Global("M_RR79S","LOCALS",0)
+Global("M_RCLA0H","LOCALS",0)
+Global("M_RCLA0S","LOCALS",0)
+Global("M_RCLA0E","LOCALS",0)
+Global("M_RCLB3H","LOCALS",0)
+Global("M_RCLB3S","LOCALS",0)
+Global("M_RCLB3E","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR79S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,DEMONIC)
+Global("M_RR79S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR79S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,DEMONIC)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR79H","LOCALS",0)
+Global("M_RR79S","LOCALS",0)
+Global("M_RCLA0H","LOCALS",0)
+Global("M_RCLA0S","LOCALS",0)
+Global("M_RCLA0E","LOCALS",0)
+Global("M_RCLB3H","LOCALS",0)
+Global("M_RCLB3S","LOCALS",0)
+Global("M_RCLB3E","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR79H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR79H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,DEMONIC)
+THEN
+RESPONSE #100
+SETGlobal("M_RR79H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Class(Myself,WEREWOLF)
+Class(Protagonist,WEREWOLF)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RCL9DH","LOCALS",0)
+Global("M_RCL9DS","LOCALS",0)
+Global("M_RCL9DE","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RCL9DS","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Class(Protagonist,WEREWOLF)
+Global("M_RCL9DS","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RCL9DS","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Class(Myself,WEREWOLF)
+OR(2)
+Race(Protagonist,VAMPIRE)
+Race(Protagonist,VAMPYRE)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RCL9DH","LOCALS",0)
+Global("M_RCL9DS","LOCALS",0)
+Global("M_RCL9DE","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RCL9DE","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+END
+IF
+Global("M_RCL9DE","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,VAMPIRE)
+!Race(Protagonist,VAMPYRE)
+THEN
+RESPONSE #100
+SETGlobal("M_RCL9DE","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+END
+IF
+Class(Myself,WEREWOLF)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RCL9DH","LOCALS",0)
+Global("M_RCL9DS","LOCALS",0)
+Global("M_RCL9DE","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RCL9DH","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RCL9DH","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+OR(3)
+Class(Myself,WEREWOLF)
+Race(Protagonist,VAMPIRE)
+Race(Protagonist,VAMPYRE)
+THEN
+RESPONSE #100
+SETGlobal("M_RCL9DH","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,LYCANTHROPE)
+Race(Protagonist,LYCANTHROPE)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR7AH","LOCALS",0)
+Global("M_RR7AS","LOCALS",0)
+Global("M_RCL9DH","LOCALS",0)
+Global("M_RCL9DS","LOCALS",0)
+Global("M_RCL9DE","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7AS","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,LYCANTHROPE)
+Global("M_RR7AS","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7AS","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,LYCANTHROPE)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR7AH","LOCALS",0)
+Global("M_RR7AS","LOCALS",0)
+Global("M_RCL9DH","LOCALS",0)
+Global("M_RCL9DS","LOCALS",0)
+Global("M_RCL9DE","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7AH","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR7AH","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,LYCANTHROPE)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7AH","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,BEHOLDER)
+Race(Protagonist,BEHOLDER)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR7BH","LOCALS",0)
+Global("M_RR7BS","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7BS","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,BEHOLDER)
+Global("M_RR7BS","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7BS","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,BEHOLDER)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR7BH","LOCALS",0)
+Global("M_RR7BS","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7BH","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR7BH","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,BEHOLDER)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7BH","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,MIND_FLAYER)
+Race(Protagonist,MIND_FLAYER)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR7CH","LOCALS",0)
+Global("M_RR7CS","LOCALS",0)
+Global("M_RR7CE","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7CS","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,MIND_FLAYER)
+Global("M_RR7CS","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7CS","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,MIND_FLAYER)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR7CH","LOCALS",0)
+Global("M_RR7CS","LOCALS",0)
+Global("M_RR7CE","LOCALS",0)
+Race(Protagonist,GITHYANKI)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7CH","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+END
+IF
+Global("M_RR7CH","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,GITHYANKI)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7CH","LOCALS",0)
+END
+IF
+Race(Myself,MIND_FLAYER)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR7CH","LOCALS",0)
+Global("M_RR7CS","LOCALS",0)
+Global("M_RR7CE","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7CH","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR7CH","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+OR(2)
+Race(Protagonist,GITHYANKI)
+Race(Protagonist,MIND_FLAYER)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7CH","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+OR(2)
+Race(Myself,VAMPIRE)
+Race(Myself,VAMPYRE)
+OR(2)
+Race(Protagonist,VAMPIRE)
+Race(Protagonist,VAMPYRE)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR7DH","LOCALS",0)
+Global("M_RR7DS","LOCALS",0)
+Global("M_RR7DE","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7DS","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,VAMPIRE)
+!Race(Protagonist,VAMPYRE)
+Global("M_RR7DS","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7DS","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+OR(2)
+Race(Myself,VAMPIRE)
+Race(Myself,VAMPYRE)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR7DH","LOCALS",0)
+Global("M_RR7DS","LOCALS",0)
+Global("M_RR7DE","LOCALS",0)
+Class(Protagonist,WEREWOLF)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7DE","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+END
+IF
+Global("M_RR7DE","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Class(Protagonist,WEREWOLF)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7DE","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+END
+IF
+OR(2)
+Race(Myself,VAMPIRE)
+Race(Myself,VAMPYRE)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR7DH","LOCALS",0)
+Global("M_RR7DS","LOCALS",0)
+Global("M_RR7DE","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7DH","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR7DH","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+OR(3)
+Race(Protagonist,VAMPIRE)
+Race(Protagonist,VAMPYRE)
+Class(Protagonist,WEREWOLF)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7DH","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,OTYUGH)
+Race(Protagonist,OTYUGH)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR7FH","LOCALS",0)
+Global("M_RR7FS","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7FS","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,OTYUGH)
+Global("M_RR7FS","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7FS","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,OTYUGH)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR7FH","LOCALS",0)
+Global("M_RR7FS","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7FH","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR7FH","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,OTYUGH)
+THEN
+RESPONSE #100
+SETGlobal("M_RR7FH","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,RAKSHASA)
+Race(Protagonist,RAKSHASA)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR80H","LOCALS",0)
+Global("M_RR80S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR80S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,RAKSHASA)
+Global("M_RR80S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR80S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,RAKSHASA)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR80H","LOCALS",0)
+Global("M_RR80S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR80H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR80H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,RAKSHASA)
+THEN
+RESPONSE #100
+SETGlobal("M_RR80H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,TROLL)
+Race(Protagonist,TROLL)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR81H","LOCALS",0)
+Global("M_RR81S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR81S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,TROLL)
+Global("M_RR81S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR81S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,TROLL)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR81H","LOCALS",0)
+Global("M_RR81S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR81H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR81H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,TROLL)
+THEN
+RESPONSE #100
+SETGlobal("M_RR81H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,UMBERHULK)
+Race(Protagonist,UMBERHULK)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR82H","LOCALS",0)
+Global("M_RR82S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR82S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,UMBERHULK)
+Global("M_RR82S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR82S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,UMBERHULK)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR82H","LOCALS",0)
+Global("M_RR82S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR82H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR82H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,UMBERHULK)
+THEN
+RESPONSE #100
+SETGlobal("M_RR82H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,SAHUAGIN)
+Race(Protagonist,SAHUAGIN)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR83H","LOCALS",0)
+Global("M_RR83S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR83S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,SAHUAGIN)
+Global("M_RR83S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR83S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,SAHUAGIN)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR83H","LOCALS",0)
+Global("M_RR83S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR83H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR83H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,SAHUAGIN)
+THEN
+RESPONSE #100
+SETGlobal("M_RR83H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,SHADOW)
+Race(Protagonist,SHADOW)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR84H","LOCALS",0)
+Global("M_RR84S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR84S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,SHADOW)
+Global("M_RR84S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR84S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,SHADOW)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR84H","LOCALS",0)
+Global("M_RR84S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR84H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR84H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,SHADOW)
+THEN
+RESPONSE #100
+SETGlobal("M_RR84H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,SPECTRE)
+Race(Protagonist,SPECTRE)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR85H","LOCALS",0)
+Global("M_RR85S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR85S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,SPECTRE)
+Global("M_RR85S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR85S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,SPECTRE)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR85H","LOCALS",0)
+Global("M_RR85S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR85H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR85H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,SPECTRE)
+THEN
+RESPONSE #100
+SETGlobal("M_RR85H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,WRAITH)
+Race(Protagonist,WRAITH)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR86N","LOCALS",0)
+Global("M_RR86S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR86S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,WRAITH)
+Global("M_RR86S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR86S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,WRAITH)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR86N","LOCALS",0)
+Global("M_RR86S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR86N","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RR86N","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,WRAITH)
+THEN
+RESPONSE #100
+SETGlobal("M_RR86N","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,KUO-TOA)
+Race(Protagonist,KUO-TOA)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR87H","LOCALS",0)
+Global("M_RR87S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR87S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,KUO-TOA)
+Global("M_RR87S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR87S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,KUO-TOA)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR87H","LOCALS",0)
+Global("M_RR87S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR87H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RR87H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,KUO-TOA)
+THEN
+RESPONSE #100
+SETGlobal("M_RR87H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,MIST)
+Race(Protagonist,MIST)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR88H","LOCALS",0)
+Global("M_RR88S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR88S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,MIST)
+Global("M_RR88S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR88S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,MIST)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR88H","LOCALS",0)
+Global("M_RR88S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR88H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RR88H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,MIST)
+THEN
+RESPONSE #100
+SETGlobal("M_RR88H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,CAT)
+Race(Protagonist,CAT)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR89N","LOCALS",0)
+Global("M_RR89S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR89S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA50",Myself)
+END
+IF
+!Race(Protagonist,CAT)
+Global("M_RR89S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR89S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR50",Myself)
+END
+IF
+Race(Myself,CAT)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR89N","LOCALS",0)
+Global("M_RR89S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR89N","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA40",Myself)
+END
+IF
+Global("M_RR89N","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,CAT)
+THEN
+RESPONSE #100
+SETGlobal("M_RR89N","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR40",Myself)
+END
+IF
+Race(Myself,DUERGAR)
+Race(Protagonist,DUERGAR)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR8AH","LOCALS",0)
+Global("M_RR8AS","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8AS","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,DUERGAR)
+Global("M_RR8AS","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8AS","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,DUERGAR)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR8AH","LOCALS",0)
+Global("M_RR8AS","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8AH","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR8AH","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,DUERGAR)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8AH","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,MEPHIT)
+Race(Protagonist,MEPHIT)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR8BH","LOCALS",0)
+Global("M_RR8BS","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8BS","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,MEPHIT)
+Global("M_RR8BS","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8BS","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,MEPHIT)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR8BH","LOCALS",0)
+Global("M_RR8BS","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8BH","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR8BH","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,MEPHIT)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8BH","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,MIMIC)
+Race(Protagonist,MIMIC)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR8CH","LOCALS",0)
+Global("M_RR8CS","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8CS","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,MIMIC)
+Global("M_RR8CS","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8CS","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,MIMIC)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR8CH","LOCALS",0)
+Global("M_RR8CS","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8CH","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR8CH","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,MIMIC)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8CH","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,IMP)
+Race(Protagonist,IMP)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR8DH","LOCALS",0)
+Global("M_RR8DS","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8DS","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,IMP)
+Global("M_RR8DS","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8DS","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,IMP)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR8DH","LOCALS",0)
+Global("M_RR8DS","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8DH","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR8DH","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,IMP)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8DH","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,GIANT)
+Race(Protagonist,GIANT)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR8EH","LOCALS",0)
+Global("M_RR8ES","LOCALS",0)
+Global("M_RR8EN","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8ES","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,GIANT)
+Global("M_RR8ES","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8ES","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,GIANT)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR8EH","LOCALS",0)
+Global("M_RR8ES","LOCALS",0)
+Global("M_RR8EN","LOCALS",0)
+OR(2)
+Race(Protagonist,OGRE)
+Race(Protagonist,ORC)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8EN","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RR8EN","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,OGRE)
+!Race(Protagonist,ORC)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8EN","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,GIANT)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR8EH","LOCALS",0)
+Global("M_RR8ES","LOCALS",0)
+Global("M_RR8EN","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8EH","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR8EH","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+OR(3)
+Race(Protagonist,OGRE)
+Race(Protagonist,ORC)
+Race(Protagonist,GIANT)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8EH","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,ORC)
+Race(Protagonist,ORC)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR8FH","LOCALS",0)
+Global("M_RR8FS","LOCALS",0)
+Global("M_RR8FG","LOCALS",0)
+Global("M_RR8FN","LOCALS",0)
+Global("M_RR8FE","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8FS","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,ORC)
+Global("M_RR8FS","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8FS","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,ORC)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR8FH","LOCALS",0)
+Global("M_RR8FS","LOCALS",0)
+Global("M_RR8FG","LOCALS",0)
+Global("M_RR8FN","LOCALS",0)
+Global("M_RR8FE","LOCALS",0)
+Race(Protagonist,HALFORC)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8FG","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA40",Myself)
+END
+IF
+Global("M_RR8FG","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,HALFORC)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8FG","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR40",Myself)
+END
+IF
+Race(Myself,ORC)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR8FH","LOCALS",0)
+Global("M_RR8FS","LOCALS",0)
+Global("M_RR8FG","LOCALS",0)
+Global("M_RR8FN","LOCALS",0)
+Global("M_RR8FE","LOCALS",0)
+OR(2)
+Race(Protagonist,OGRE)
+Race(Protagonist,GIANT)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8FN","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RR8FN","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,OGRE)
+!Race(Protagonist,GIANT)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8FN","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,ORC)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR8FH","LOCALS",0)
+Global("M_RR8FS","LOCALS",0)
+Global("M_RR8FG","LOCALS",0)
+Global("M_RR8FN","LOCALS",0)
+Global("M_RR8FE","LOCALS",0)
+OR(2)
+Race(Protagonist,ELF)
+Race(Protagonist,DWARF)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8FE","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+END
+IF
+Global("M_RR8FE","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Race(Protagonist,ELF)
+!Race(Protagonist,DWARF)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8FE","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+END
+IF
+Race(Myself,ORC)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR8FH","LOCALS",0)
+Global("M_RR8FS","LOCALS",0)
+Global("M_RR8FG","LOCALS",0)
+Global("M_RR8FN","LOCALS",0)
+Global("M_RR8FE","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8FH","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR8FH","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+OR(4)
+Race(Protagonist,HALFORC)
+Race(Protagonist,OGRE)
+Race(Protagonist,ORC)
+Race(Protagonist,GIANT)
+THEN
+RESPONSE #100
+SETGlobal("M_RR8FH","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,GOLEM)
+Race(Protagonist,GOLEM)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR90S","LOCALS",0)
+Global("M_RR90N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR90S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,GOLEM)
+Global("M_RR90S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR90S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,GOLEM)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR90S","LOCALS",0)
+Global("M_RR90N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR90N","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RR90N","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,GOLEM)
+THEN
+RESPONSE #100
+SETGlobal("M_RR90N","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,ELEMENTAL)
+Race(Protagonist,ELEMENTAL)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR91S","LOCALS",0)
+Global("M_RR91N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR91S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,ELEMENTAL)
+Global("M_RR91S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR91S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,ELEMENTAL)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR91S","LOCALS",0)
+Global("M_RR91N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR91N","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RR91N","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,ELEMENTAL)
+THEN
+RESPONSE #100
+SETGlobal("M_RR91N","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,DRAGON)
+Race(Protagonist,DRAGON)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR92S","LOCALS",0)
+Global("M_RR92N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR92S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,DRAGON)
+Global("M_RR92S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR92S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,DRAGON)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR92S","LOCALS",0)
+Global("M_RR92N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR92N","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RR92N","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,DRAGON)
+THEN
+RESPONSE #100
+SETGlobal("M_RR92N","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,GENIE)
+Race(Protagonist,GENIE)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR93S","LOCALS",0)
+Global("M_RR93N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR93S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,GENIE)
+Global("M_RR93S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR93S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,GENIE)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR93S","LOCALS",0)
+Global("M_RR93N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR93N","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RR93N","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,GENIE)
+THEN
+RESPONSE #100
+SETGlobal("M_RR93N","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,ZOMBIE)
+Race(Protagonist,ZOMBIE)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR94H","LOCALS",0)
+Global("M_RR94S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR94S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,ZOMBIE)
+Global("M_RR94S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR94S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,ZOMBIE)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR94H","LOCALS",0)
+Global("M_RR94S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR94H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR94H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,ZOMBIE)
+THEN
+RESPONSE #100
+SETGlobal("M_RR94H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,STATUE)
+Race(Protagonist,STATUE)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR95H","LOCALS",0)
+Global("M_RR95S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR95S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,STATUE)
+Global("M_RR95S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR95S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,STATUE)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR95H","LOCALS",0)
+Global("M_RR95S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR95H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR95H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,STATUE)
+THEN
+RESPONSE #100
+SETGlobal("M_RR95H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,LICH)
+Race(Protagonist,LICH)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR96H","LOCALS",0)
+Global("M_RR96S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR96S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,LICH)
+Global("M_RR96S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR96S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,LICH)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR96H","LOCALS",0)
+Global("M_RR96S","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR96H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR96H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,LICH)
+THEN
+RESPONSE #100
+SETGlobal("M_RR96H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,RABBIT)
+Race(Protagonist,RABBIT)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR97S","LOCALS",0)
+Global("M_RR97N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR97S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA50",Myself)
+END
+IF
+!Race(Protagonist,RABBIT)
+Global("M_RR97S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR97S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR50",Myself)
+END
+IF
+Race(Myself,RABBIT)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR97S","LOCALS",0)
+Global("M_RR97N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR97N","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA40",Myself)
+END
+IF
+Global("M_RR97N","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,RABBIT)
+THEN
+RESPONSE #100
+SETGlobal("M_RR97N","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR40",Myself)
+END
+IF
+Race(Myself,GITHYANKI)
+Race(Protagonist,GITHYANKI)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR98H","LOCALS",0)
+Global("M_RR98S","LOCALS",0)
+Global("M_RR98E","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR98S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,GITHYANKI)
+Global("M_RR98S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR98S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,GITHYANKI)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR98H","LOCALS",0)
+Global("M_RR98S","LOCALS",0)
+Global("M_RR98E","LOCALS",0)
+Class(Protagonist,MIND_FLAYER)
+THEN
+RESPONSE #100
+SETGlobal("M_RR98E","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+END
+IF
+Global("M_RR98H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+!Class(Protagonist,MIND_FLAYER)
+THEN
+RESPONSE #100
+SETGlobal("M_RR98E","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+END
+IF
+Race(Myself,GITHYANKI)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR98H","LOCALS",0)
+Global("M_RR98S","LOCALS",0)
+Global("M_RR98E","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR98H","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR98H","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+OR(2)
+Race(Protagonist,GITHYANKI)
+Class(Protagonist,MIND_FLAYER)
+THEN
+RESPONSE #100
+SETGlobal("M_RR98H","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,TIEFLING)
+Race(Protagonist,TIEFLING)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR99S","LOCALS",0)
+Global("M_RR99N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR99S","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,TIEFLING)
+Global("M_RR99S","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR99S","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,TIEFLING)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR99S","LOCALS",0)
+Global("M_RR99N","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR99N","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RR99N","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,TIEFLING)
+THEN
+RESPONSE #100
+SETGlobal("M_RR99N","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,YUANTI)
+Race(Protagonist,YUANTI)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR9AS","LOCALS",0)
+Global("M_RR9AN","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9AS","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA50",Myself)
+END
+IF
+!Race(Protagonist,YUANTI)
+Global("M_RR9AS","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9AS","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR50",Myself)
+END
+IF
+Race(Myself,YUANTI)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR9AS","LOCALS",0)
+Global("M_RR9AN","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9AN","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA35",Myself)
+END
+IF
+Global("M_RR9AN","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,YUANTI)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9AN","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR35",Myself)
+END
+IF
+Race(Myself,DEMILICH)
+Race(Protagonist,DEMILICH)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR9BH","LOCALS",0)
+Global("M_RR9BS","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9BS","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,DEMILICH)
+Global("M_RR9BS","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9BS","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,DEMILICH)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR9BH","LOCALS",0)
+Global("M_RR9BS","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9BH","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR9BH","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,DEMILICH)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9BH","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,SOLAR)
+Race(Protagonist,SOLAR)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR9CS","LOCALS",0)
+Global("M_RR9CN","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9CS","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA55",Myself)
+END
+IF
+!Race(Protagonist,SOLAR)
+Global("M_RR9CS","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9CS","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR55",Myself)
+END
+IF
+Race(Myself,SOLAR)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR9CS","LOCALS",0)
+Global("M_RR9CN","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9CN","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+Global("M_RR9CN","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,SOLAR)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9CN","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,ANTISOLAR)
+Race(Protagonist,ANTISOLAR)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR9DH","LOCALS",0)
+Global("M_RR9DS","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9DS","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,ANTISOLAR)
+Global("M_RR9DS","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9DS","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,ANTISOLAR)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR9DH","LOCALS",0)
+Global("M_RR9DS","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9DH","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR9DH","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,ANTISOLAR)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9DH","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Race(Myself,PLANATAR)
+Race(Protagonist,PLANATAR)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR9ES","LOCALS",0)
+Global("M_RR9EN","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9ES","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA55",Myself)
+END
+IF
+!Race(Protagonist,PLANATAR)
+Global("M_RR9ES","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9ES","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR55",Myself)
+END
+IF
+Race(Myself,PLANATAR)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR9ES","LOCALS",0)
+Global("M_RR9EN","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9EN","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+Global("M_RR9EN","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,PLANATAR)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9EN","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,DARKPLANATAR)
+Race(Protagonist,DARKPLANATAR)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR9FH","LOCALS",0)
+Global("M_RR9FS","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9FS","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA45",Myself)
+END
+IF
+!Race(Protagonist,DARKPLANATAR)
+Global("M_RR9FS","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9FS","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR45",Myself)
+END
+IF
+Race(Myself,DARKPLANATAR)
+Global("M_RRACEG","LOCALS",0)
+Global("M_RR9FH","LOCALS",0)
+Global("M_RR9FS","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9FH","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA30",Myself)
+END
+IF
+Global("M_RR9FH","LOCALS",1)
+GlobalGT("M_RNPC","LOCALS",15)
+GlobalLT("M_RNPC","LOCALS",70)
+Race(Protagonist,DARKPLANATAR)
+THEN
+RESPONSE #100
+SETGlobal("M_RR9FH","LOCALS",0)
+SETGlobal("M_RRACEG","LOCALS",0)
+ApplySpellRES("M_rnpR30",Myself)
+END
+IF
+Global("M_RRACEG","LOCALS",0)
+Global("M_RRFFS","LOCALS",0)
+THEN
+RESPONSE #100
+SETGlobal("M_RRFFS","LOCALS",1)
+SETGlobal("M_RRACEG","LOCALS",1)
+ApplySpellRES("M_rnpA40",Myself)
+END
+////
+IF
+  !CheckStat(Protagonist,1,CHR)
+  Global("M_RCHR1","LOCALS",1)
+THEN
+  RESPONSE #100
+  SETGlobal("M_RCHR1","LOCALS",0)
+    ApplySpellRES("M_rnpcAA",Myself)  
+END
+
+IF
+  !CheckStat(Protagonist,2,CHR)
+  Global("M_RCHR2","LOCALS",1)
+THEN
+  RESPONSE #100
+  SETGlobal("M_RCHR2","LOCALS",0)
+    ApplySpellRES("M_rnpcA9",Myself)  
+END
+
+IF
+  !CheckStat(Protagonist,3,CHR)
+  Global("M_RCHR3","LOCALS",1)
+THEN
+  RESPONSE #100
+  SETGlobal("M_RCHR3","LOCALS",0)
+    ApplySpellRES("M_rnpcA8",Myself)  
+END
+
+IF
+  !CheckStat(Protagonist,4,CHR)
+  Global("M_RCHR4","LOCALS",1)
+THEN
+  RESPONSE #100
+  SETGlobal("M_RCHR4","LOCALS",0)
+    ApplySpellRES("M_rnpcA7",Myself)  
+END
+
+IF
+  !CheckStat(Protagonist,5,CHR)
+  Global("M_RCHR5","LOCALS",1)
+THEN
+  RESPONSE #100
+  SETGlobal("M_RCHR","LOCALS",0)
+    ApplySpellRES("M_rnpcA6",Myself)  
+END
+
+IF
+  !CheckStat(Protagonist,6,CHR)
+  Global("M_RCHR6","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR6","LOCALS",0) 
+    ApplySpellRES("M_rnpcA5",Myself)  
+END
+
+IF
+  !CheckStat(Protagonist,7,CHR)
+  Global("M_RCHR7","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR7","LOCALS",0) 
+    ApplySpellRES("M_rnpcA4",Myself)  
+END
+
+IF
+  !CheckStat(Protagonist,8,CHR)
+  Global("M_RCHR8","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR8","LOCALS",0) 
+    ApplySpellRES("M_rnpcA2",Myself)  
+END
+
+IF
+  !CheckStat(Protagonist,9,CHR)
+  Global("M_RCHR9","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR9","LOCALS",0) 
+    ApplySpellRES("M_rnpcA1",Myself)  
+END
+
+IF
+  !CheckStat(Protagonist,13,CHR)
+  Global("M_RCHR13","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR13","LOCALS",0) 
+    ApplySpellRES("M_rnpcR1",Myself)  
+END
+
+IF
+  !CheckStat(Protagonist,14,CHR)
+  Global("M_RCHR14","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR14","LOCALS",0) 
+    ApplySpellRES("M_rnpcR2",Myself)  
+END
+
+IF
+  !CheckStat(Protagonist,15,CHR)
+  Global("M_RCHR15","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR15","LOCALS",0) 
+    ApplySpellRES("M_rnpcR3",Myself)  
+END
+
+IF
+  !CheckStat(Protagonist,16,CHR)
+  Global("M_RCHR16","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR16","LOCALS",0) 
+    ApplySpellRES("M_rnpcR4",Myself)  
+END
+
+IF
+  !CheckStat(Protagonist,17,CHR)
+  Global("M_RCHR17","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR17","LOCALS",0) 
+    ApplySpellRES("M_rnpcR4",Myself)  
+END
+
+IF
+  !CheckStat(Protagonist,18,CHR)
+  Global("M_RCHR18","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR18","LOCALS",0) 
+    ApplySpellRES("M_rnpcR5",Myself)  
+END
+
+IF
+  !CheckStat(Protagonist,19,CHR)
+  Global("M_RCHR19","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR19","LOCALS",0) 
+    ApplySpellRES("M_rnpcR8",Myself)  
+END
+
+IF
+  !CheckStat(Protagonist,20,CHR)
+  Global("M_RCHR20","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR20","LOCALS",0) 
+    ApplySpellRES("M_rnpcR9",Myself)  
+END
+
+IF
+  !CheckStat(Protagonist,21,CHR)
+  Global("M_RCHR21","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR21","LOCALS",0) 
+    ApplySpellRES("M_rnpcRA",Myself)  
+END
+
+IF
+  !CheckStat(Protagonist,22,CHR)
+  Global("M_RCHR22","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR22","LOCALS",0) 
+    ApplySpellRES("M_rnpcRB",Myself)  
+END
+
+IF
+  !CheckStat(Protagonist,23,CHR)
+  Global("M_RCHR23","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR23","LOCALS",0) 
+    ApplySpellRES("M_rnpcRC",Myself)  
+END
+
+IF
+  !CheckStat(Protagonist,24,CHR)
+  Global("M_RCHR24","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR24","LOCALS",0) 
+    ApplySpellRES("M_rnpcRD",Myself)  
+END
+
+IF
+  !CheckStat(Protagonist,25,CHR)
+  Global("M_RCHR25","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR25","LOCALS",0) 
+    ApplySpellRES("M_rnpcRE",Myself)  
+END
+
+IF
+  CheckStat(Protagonist,1,CHR)
+  !Global("M_RCHR1","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR1","LOCALS",1)  
+    ApplySpellRES("M_rnpcRA",Myself)  
+    Continue()
+END
+
+IF
+  CheckStat(Protagonist,2,CHR)
+  !Global("M_RCHR2","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR2","LOCALS",1)  
+    ApplySpellRES("M_rnpcR9",Myself)  
+    Continue()
+END
+
+IF
+  CheckStat(Protagonist,3,CHR)
+  !Global("M_RCHR3","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR3","LOCALS",1)  
+    ApplySpellRES("M_rnpcR8",Myself)  
+    Continue()
+END
+
+IF
+  CheckStat(Protagonist,4,CHR)
+  !Global("M_RCHR4","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR4","LOCALS",1)  
+    ApplySpellRES("M_rnpcR7",Myself)  
+    Continue()
+END
+
+IF
+  CheckStat(Protagonist,5,CHR)
+  !Global("M_RCHR5","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR5","LOCALS",1)  
+    ApplySpellRES("M_rnpcR6",Myself)  
+    Continue()
+END
+
+IF
+  CheckStat(Protagonist,6,CHR)
+  !Global("M_RCHR6","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR6","LOCALS",1)  
+    ApplySpellRES("M_rnpcR5",Myself)  
+    Continue()
+END
+
+IF
+  CheckStat(Protagonist,7,CHR)
+  !Global("M_RCHR7","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR7","LOCALS",1)  
+    ApplySpellRES("M_rnpcR4",Myself)  
+    Continue()
+END
+
+IF
+  CheckStat(Protagonist,8,CHR)
+  !Global("M_RCHR8","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR8","LOCALS",1)  
+    ApplySpellRES("M_rnpcR2",Myself)  
+    Continue()
+END
+
+IF
+  CheckStat(Protagonist,9,CHR)
+  !Global("M_RCHR9","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR9","LOCALS",1)  
+    ApplySpellRES("M_rnpcR1",Myself)  
+    Continue()
+END
+
+IF
+  CheckStat(Protagonist,13,CHR)
+  !Global("M_RCHR13","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR13","LOCALS",1)  
+    ApplySpellRES("M_rnpcA1",Myself)  
+    Continue()
+END
+
+IF
+  CheckStat(Protagonist,14,CHR)
+  !Global("M_RCHR14","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR14","LOCALS",1)  
+    ApplySpellRES("M_rnpcA2",Myself)  
+    Continue()
+END
+
+IF
+  CheckStat(Protagonist,15,CHR)
+  !Global("M_RCHR15","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR15","LOCALS",1)  
+    ApplySpellRES("M_rnpcA3",Myself)  
+    Continue()
+END
+
+IF
+  CheckStat(Protagonist,16,CHR)
+  !Global("M_RCHR16","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR16","LOCALS",1)  
+    ApplySpellRES("M_rnpcA4",Myself)  
+    Continue()
+END
+
+IF
+  CheckStat(Protagonist,17,CHR)
+  !Global("M_RCHR17","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR17","LOCALS",1)  
+    ApplySpellRES("M_rnpcA4",Myself)  
+    Continue()
+END
+
+IF
+  CheckStat(Protagonist,18,CHR)
+  !Global("M_RCHR18","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR18","LOCALS",1)  
+    ApplySpellRES("M_rnpcA5",Myself)  
+    Continue()
+END
+
+IF
+  CheckStat(Protagonist,19,CHR)
+  !Global("M_RCHR19","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR19","LOCALS",1)  
+    ApplySpellRES("M_rnpcA8",Myself)  
+    Continue()
+END
+
+IF
+  CheckStat(Protagonist,20,CHR)
+  !Global("M_RCHR20","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR20","LOCALS",1)  
+    ApplySpellRES("M_rnpcA9",Myself)  
+    Continue()
+END
+
+IF
+  CheckStat(Protagonist,21,CHR)
+  !Global("M_RCHR21","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR21","LOCALS",1)  
+    ApplySpellRES("M_rnpcAA",Myself)  
+    Continue()
+END
+
+IF
+  CheckStat(Protagonist,22,CHR)
+  !Global("M_RCHR22","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR22","LOCALS",1)  
+    ApplySpellRES("M_rnpcAB",Myself)  
+    Continue()
+END
+
+IF
+  CheckStat(Protagonist,23,CHR)
+  !Global("M_RCHR23","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR23","LOCALS",1)  
+    ApplySpellRES("M_rnpcAC",Myself)  
+    Continue()
+END
+
+IF
+  CheckStat(Protagonist,24,CHR)
+  !Global("M_RCHR24","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR24","LOCALS",1)  
+    ApplySpellRES("M_rnpcAD",Myself)  
+    Continue()
+END
+
+IF
+  CheckStat(Protagonist,25,CHR)
+  !Global("M_RCHR25","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RCHR25","LOCALS",1)  
+    ApplySpellRES("M_rnpcAE",Myself)  
+    Continue()
+END
+////
+IF
+  OR(2)
+    !Alignment(Protagonist,MASK_LAWFUL)
+    !Alignment(Myself,MASK_LAWFUL)
+  Global("M_RALLL","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALLL","LOCALS",0)
+    ApplySpellRES("M_rnpcR3",Myself)  
+END
+
+IF
+  OR(2)
+    !Alignment(Protagonist,MASK_LAWFUL)
+    !Alignment(Myself,MASK_LCNEUTRAL)
+  Global("M_RALLN","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALLN","LOCALS",0)
+END
+
+IF
+  OR(2)
+    !Alignment(Protagonist,MASK_LAWFUL)
+    !Alignment(Myself,MASK_CHAOTIC)
+  Global("M_RALLC","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALLC","LOCALS",0)
+    ApplySpellRES("M_rnpcA3",Myself)  
+END
+
+IF
+  OR(2)
+    !Alignment(Protagonist,MASK_LCNEUTRAL)
+    !Alignment(Myself,MASK_LAWFUL)
+  Global("M_RALNL","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALNL","LOCALS",0)
+END
+
+IF
+  OR(2)
+    !Alignment(Protagonist,MASK_LCNEUTRAL)
+    !Alignment(Myself,MASK_LCNEUTRAL)
+  Global("M_RALNN","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALNN","LOCALS",0)
+    ApplySpellRES("M_rnpcR2",Myself)  
+END
+
+IF
+  OR(2)
+    !Alignment(Protagonist,MASK_LCNEUTRAL)
+    !Alignment(Myself,MASK_CHAOTIC)
+  Global("M_RALNC","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALNC","LOCALS",0)
+END
+
+IF
+  OR(2)
+    !Alignment(Protagonist,MASK_CHAOTIC)
+    !Alignment(Myself,MASK_LAWFUL)
+  Global("M_RALCL","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALCL","LOCALS",0)
+    ApplySpellRES("M_rnpcA3",Myself)  
+END
+
+IF
+  OR(2)
+    !Alignment(Protagonist,MASK_CHAOTIC)
+    !Alignment(Myself,MASK_LCNEUTRAL)
+  Global("M_RALCN","LOCALS",1)
+THEN
+  RESPONSE #100
+   SETGlobal("M_RALCN","LOCALS",0)
+END
+
+IF
+  OR(2)
+    !Alignment(Protagonist,MASK_CHAOTIC)
+    !Alignment(Myself,MASK_CHAOTIC)
+  Global("M_RALCC","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALCC","LOCALS",0)
+    ApplySpellRES("M_rnpcR1",Myself)  
+END
+
+IF
+  OR(2)
+    !Alignment(Protagonist,MASK_GOOD)
+    !Alignment(Myself,MASK_GOOD)
+  Global("M_RALKK","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALKK","LOCALS",0)
+    ApplySpellRES("M_rnpcR3",Myself)  
+END
+
+IF
+  OR(2)
+    !Alignment(Protagonist,MASK_GOOD)
+    !Alignment(Myself,MASK_GENEUTRAL)
+  Global("M_RALKG","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALKG","LOCALS",0)
+END
+
+IF
+  OR(2)
+    !Alignment(Protagonist,MASK_GOOD)
+    !Alignment(Myself,MASK_EVIL)
+  Global("M_RALKE","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALKE","LOCALS",0)
+    ApplySpellRES("M_rnpcA3",Myself)  
+END
+
+IF
+  OR(2)
+    !Alignment(Protagonist,MASK_GENEUTRAL)
+    !Alignment(Myself,MASK_GOOD)
+  Global("M_RALGK","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALGK","LOCALS",0)
+END
+
+IF
+  OR(2)
+    !Alignment(Protagonist,MASK_GENEUTRAL)
+    !Alignment(Myself,MASK_GENEUTRAL)
+  Global("M_RALGG","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALGG","LOCALS",0)
+    ApplySpellRES("M_rnpcR2",Myself)  
+END
+
+IF
+  OR(2)
+    !Alignment(Protagonist,MASK_GENEUTRAL)
+    !Alignment(Myself,MASK_EVIL)
+  Global("M_RALGE","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALGE","LOCALS",0)
+END
+
+IF
+  OR(2)
+    !Alignment(Protagonist,MASK_EVIL)
+    !Alignment(Myself,MASK_GOOD)
+  Global("M_RALEK","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALEK","LOCALS",0)
+    ApplySpellRES("M_rnpcA3",Myself)  
+END
+
+IF
+  OR(2)
+    !Alignment(Protagonist,MASK_EVIL)
+    !Alignment(Myself,MASK_GENEUTRAL)
+  Global("M_RALEG","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALEG","LOCALS",0)
+END
+
+IF
+  OR(2)
+    !Alignment(Protagonist,MASK_EVIL)
+    !Alignment(Myself,MASK_EVIL)
+  Global("M_RALEE","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALEE","LOCALS",0)
+    ApplySpellRES("M_rnpcR1",Myself)  
+END
+
+IF
+  Alignment(Protagonist,MASK_LAWFUL)
+  Alignment(Myself,MASK_LAWFUL)
+  !Global("M_RALLL","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALLL","LOCALS",1)
+    ApplySpellRES("M_rnpcA3",Myself)  
+    Continue()
+END
+
+IF
+  Alignment(Protagonist,MASK_LAWFUL)
+  Alignment(Myself,MASK_LCNEUTRAL)
+  !Global("M_RALLN","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALLN","LOCALS",1)
+    Continue()
+END
+
+IF
+  Alignment(Protagonist,MASK_LAWFUL)
+  Alignment(Myself,MASK_CHAOTIC)
+  !Global("M_RALLC","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALLC","LOCALS",1)
+    ApplySpellRES("M_rnpcR3",Myself)  
+    Continue()
+END
+
+IF
+  Alignment(Protagonist,MASK_LCNEUTRAL)
+  Alignment(Myself,MASK_LAWFUL)
+  !Global("M_RALNL","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALNL","LOCALS",1)
+    Continue()
+END
+
+IF
+  Alignment(Protagonist,MASK_LCNEUTRAL)
+  Alignment(Myself,MASK_LCNEUTRAL)
+  !Global("M_RALNN","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALNN","LOCALS",1)
+    ApplySpellRES("M_rnpcA2",Myself)  
+    Continue()
+END
+
+IF
+  Alignment(Protagonist,MASK_LCNEUTRAL)
+  Alignment(Myself,MASK_CHAOTIC)
+  !Global("M_RALNC","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALNC","LOCALS",1)
+    Continue()
+END
+
+IF
+  Alignment(Protagonist,MASK_CHAOTIC)
+  Alignment(Myself,MASK_LAWFUL)
+  !Global("M_RALCL","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALCL","LOCALS",1)
+    ApplySpellRES("M_rnpcR3",Myself)  
+    Continue()
+END
+
+IF
+  Alignment(Protagonist,MASK_CHAOTIC)
+  Alignment(Myself,MASK_LCNEUTRAL)
+  !Global("M_RALCN","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALCN","LOCALS",1)
+    Continue()
+END
+
+IF
+  Alignment(Protagonist,MASK_CHAOTIC)
+  Alignment(Myself,MASK_CHAOTIC)
+  !Global("M_RALCC","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALCC","LOCALS",1)
+    ApplySpellRES("M_rnpcA1",Myself)  
+    Continue()
+END
+
+IF
+  Alignment(Protagonist,MASK_GOOD)
+  Alignment(Myself,MASK_GOOD)
+  !Global("M_RALKK","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALKK","LOCALS",1)
+    ApplySpellRES("M_rnpcA3",Myself)  
+    Continue()
+END
+
+IF
+  Alignment(Protagonist,MASK_GOOD)
+  Alignment(Myself,MASK_GENEUTRAL)
+  !Global("M_RALKG","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALKG","LOCALS",1)
+    Continue()
+END
+
+IF
+  Alignment(Protagonist,MASK_GOOD)
+  Alignment(Myself,MASK_EVIL)
+  !Global("M_RALKE","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALKE","LOCALS",1)
+    ApplySpellRES("M_rnpcR3",Myself)  
+    Continue()
+END
+
+IF
+  Alignment(Protagonist,MASK_GENEUTRAL)
+  Alignment(Myself,MASK_GOOD)
+  !Global("M_RALGK","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALGK","LOCALS",1)
+    Continue()
+END
+
+IF
+  Alignment(Protagonist,MASK_GENEUTRAL)
+  Alignment(Myself,MASK_GENEUTRAL)
+  !Global("M_RALGG","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALGG","LOCALS",1)
+    ApplySpellRES("M_rnpcA2",Myself)  
+    Continue()
+END
+
+IF
+  Alignment(Protagonist,MASK_GENEUTRAL)
+  Alignment(Myself,MASK_EVIL)
+  !Global("M_RALGE","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALGE","LOCALS",1)
+    Continue()
+END
+
+IF
+  Alignment(Protagonist,MASK_EVIL)
+  Alignment(Myself,MASK_GOOD)
+  !Global("M_RALEK","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALEK","LOCALS",1)
+    ApplySpellRES("M_rnpcR3",Myself)  
+    Continue()
+END
+
+IF
+  Alignment(Protagonist,MASK_EVIL)
+  Alignment(Myself,MASK_GENEUTRAL)
+  !Global("M_RALEG","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALEG","LOCALS",1)
+    Continue()
+END
+
+IF
+  Alignment(Protagonist,MASK_EVIL)
+  Alignment(Myself,MASK_EVIL)
+  !Global("M_RALEE","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RALEE","LOCALS",1)
+    ApplySpellRES("M_rnpcA1",Myself)  
+    Continue()
+END
+////
+IF
+  GlobalLT("M_RNPC","LOCALS",1)
+  !StateCheck(Myself,STATE_CHARMED)
+  Allegiance(Myself,NEUTRAL)
+  Global("M_RNPCG","LOCALS",1)
+THEN
+  RESPONSE #100
+    DisplayStringHead(Myself,@80000) 
+    Enemy()
+END
+
+IF
+  GlobalGT("M_RNPC","LOCALS",0)
+  GlobalLT("M_RNPC","LOCALS",16)
+  !StateCheck(Myself,STATE_CHARMED)
+  Allegiance(Myself,NEUTRAL)
+  See(Protagonist)
+  ActuallyInCombat()
+  Global("M_RNPCG","LOCALS",1)
+THEN
+  RESPONSE #100
+    SetGlobal("M_RNPC","LOCALS",0)
+    Enemy()
+    DisplayStringHead(Myself,@80001)  // ~Hello.  My name is Accalia.  I'm an initiate here at the temple of Tempus.  I help Everard maintain the temple armoury and perform rituals.~
+END
+
+IF
+  GlobalGT("M_RNPC","LOCALS",69)
+  Global("M_RNPCH","LOCALS",2)
+  Allegiance(Myself,NEUTRAL)
+  !InParty(Myself)
+  Global("M_RNPCG","LOCALS",1)
+THEN
+  RESPONSE #100
+    Ally()
+    SETGlobal("M_RNPCH","LOCALS",1)  
+    ApplySpellRES("M_RNPCR1",Myself)  
+    SetGlobalTimer("m_rNPCHT","locals",EIGHT_HOURS)
+    DisplayStringHead(Myself,@80101)  // ~Set your test, Phineas, I will then decide whether I am here to take them or not.~
+END
+
+IF
+  Global("M_RNPCH","LOCALS",2)
+  OR(3)
+    !GlobalGT("M_RNPC","LOCALS",69)
+    !Allegiance(Myself,NEUTRAL)
+    InParty(Myself)
+  Global("M_RNPCG","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCH","LOCALS",0)  
+    DisplayStringHead(Myself,@80102)  
+END
+
+IF
+  GlobalGT("M_RNPC","LOCALS",69)
+  Global("M_RNPCH","LOCALS",0)
+  Allegiance(Myself,NEUTRAL)
+  !InParty(Myself)
+  See(Protagonist)
+  ActuallyInCombat()
+  Global("M_RNPCG","LOCALS",1)
+THEN
+  RESPONSE #100
+    Ally()
+    SETGlobal("M_RNPCH","LOCALS",1)  
+    DisplayStringHead(Myself,@80002)  
+END
+
+IF
+  Global("M_RNPCH","LOCALS",1)
+  Allegiance(Myself,ALLY)
+  !InParty(Myself)
+  See(Protagonist)
+  !ActuallyInCombat()
+  !GlobalTimerNotExpired("m_rNPCHT","locals")
+  Global("M_RNPCG","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCH","LOCALS",0)  
+    ChangeEnemyAlly(Myself,NEUTRAL)
+    DisplayStringHead(Myself,@80003)  
+END
+
+IF
+  GlobalLT("M_RNPC","LOCALS",1)
+  Global("M_RNPCE2","LOCALS",1)
+  Global("M_RNPCG","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCE2","LOCALS",0) 
+    DisplayStringHead(Myself,@90000)  // ~Poison Ivy~
+END
+
+IF
+  GlobalGT("M_RNPC","LOCALS",0)
+  GlobalLT("M_RNPC","LOCALS",16)
+  Global("M_RNPCE2","LOCALS",1)
+  Global("M_RNPCG","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCE2","LOCALS",0) 
+    DisplayStringHead(Myself,@90001)  
+END
+
+IF
+  GlobalGT("M_RNPC","LOCALS",15)
+  GlobalLT("M_RNPC","LOCALS",31)
+  Global("M_RNPCE2","LOCALS",1)
+  Global("M_RNPCG","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCE2","LOCALS",0) 
+    DisplayStringHead(Myself,@90002)  
+END
+
+IF
+  GlobalGT("M_RNPC","LOCALS",30)
+  GlobalLT("M_RNPC","LOCALS",50)
+  Global("M_RNPCE2","LOCALS",1)
+  Global("M_RNPCG","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCE2","LOCALS",0) 
+    DisplayStringHead(Myself,@90003)  
+END
+
+IF
+  Global("M_RNPC","LOCALS",50)
+  Global("M_RNPCE2","LOCALS",1)
+  Global("M_RNPCG","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCE2","LOCALS",0) 
+    DisplayStringHead(Myself,@90004)  
+END
+
+IF
+  GlobalGT("M_RNPC","LOCALS",50)
+  GlobalLT("M_RNPC","LOCALS",70)
+  Global("M_RNPCE2","LOCALS",1)
+  Global("M_RNPCG","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCE2","LOCALS",0) 
+    DisplayStringHead(Myself,@90005)  
+END
+
+IF
+  GlobalGT("M_RNPC","LOCALS",69)
+  GlobalLT("M_RNPC","LOCALS",85)
+  Global("M_RNPCE2","LOCALS",1)
+  Global("M_RNPCG","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCE2","LOCALS",0) 
+    DisplayStringHead(Myself,@90006)  
+END
+
+IF
+  GlobalGT("M_RNPC","LOCALS",84)
+  GlobalLT("M_RNPC","LOCALS",100)
+  Global("M_RNPCE2","LOCALS",1)
+  Global("M_RNPCG","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCE2","LOCALS",0) 
+    DisplayStringHead(Myself,@90007)
+END
+
+IF
+  GlobalGT("M_RNPC","LOCALS",99)
+  Global("M_RNPCE2","LOCALS",1)
+  Global("M_RNPCG","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCE2","LOCALS",0) 
+    DisplayStringHead(Myself,@90008)
+END
+
+IF
+  GlobalGT("M_RNPC","LOCALS",69)
+  !InParty(Myself)
+  See(Protagonist)
+  Global("m_rnpcj","locals",1)
+  Global("M_RNPCG","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCJ","LOCALS",0) 
+    JoinParty()
+    DisplayStringHead(Myself,@90100)
+END
+
+IF
+  Global("m_rnpcj","locals",1)
+  Global("M_RNPCG","LOCALS",1)
+  OR(3)
+    !GlobalGT("M_RNPC","LOCALS",69)
+    InParty(Myself)
+    !See(Protagonist)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCJ","LOCALS",0) 
+END
+
+IF
+  Global("M_Rnpcen","LOCALS",1)
+THEN
+  RESPONSE #100
+    DisplayStringHead(Myself,@90150)
+    SETGlobal("M_RNPCEN","LOCALS",0) 
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  !GlobalLT("M_RNPC","LOCALS",70)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90200)  
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelLT(Myself,5)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("ring11")  // ~Silver Ring~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("ring11",1)
+    DestroyItem("ring11")  // ~Silver Ring~
+    ApplySpellRES("M_rnpcA1",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelLT(Myself,5)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("amul09")  // ~Silver Necklace~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("amul09",1)
+    DestroyItem("amul09")  // ~Silver Necklace~
+    ApplySpellRES("M_rnpcA1",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelLT(Myself,5)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("ring14")  // ~Greenstone Ring~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("ring14",1)
+    DestroyItem("ring14")  // ~Greenstone Ring~
+    ApplySpellRES("M_rnpcA2",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelLT(Myself,5)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("amul05")  // ~Bluestone Necklace~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("amul05",1)
+    DestroyItem("amul05")  // ~Bluestone Necklace~
+    ApplySpellRES("M_rnpcA3",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelLT(Myself,5)
+  !PartyHasItem("amul05")  // ~Bluestone Necklace~
+  !PartyHasItem("ring14")  // ~Greenstone Ring~
+  !PartyHasItem("ring11")  // ~Silver Ring~
+  !PartyHasItem("amul09")  // ~Silver Necklace~
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90400)  // ~Sniper~
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelLT(Myself,10)
+  LevelGT(Myself,4)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("ring10")  // ~Gold Ring~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("ring10",1)
+    DestroyItem("ring10")  // ~Gold Ring~
+    ApplySpellRES("M_rnpcA1",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelLT(Myself,10)
+  LevelGT(Myself,4)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("amul06")  // ~Agni Mani Necklace~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("amul06",1)
+    DestroyItem("amul06")  // ~Agni Mani Necklace~
+    ApplySpellRES("M_rnpcA1",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelLT(Myself,10)
+  LevelGT(Myself,4)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("ring12")  // ~Onyx Ring~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("ring12",1)
+    DestroyItem("ring12")  // ~Onyx Ring~
+    ApplySpellRES("M_rnpcA2",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelLT(Myself,10)
+  LevelGT(Myself,4)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("amul07")  // ~Rainbow Obsidian Necklace~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("amul07",1)
+    DestroyItem("amul07")  // ~Rainbow Obsidian Necklace~
+    ApplySpellRES("M_rnpcA3",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelLT(Myself,10)
+  LevelGT(Myself,4)
+  !PartyHasItem("amul07")  // ~Rainbow Obsidian Necklace~
+  !PartyHasItem("ring10")  // ~Gold Ring~
+  !PartyHasItem("ring12")  // ~Onyx Ring~
+  !PartyHasItem("amul06")  // ~Agni Mani Necklace~
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90400)  // ~Sniper~
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelLT(Myself,20)
+  LevelGT(Myself,9)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("ring15")  // ~Bloodstone Ring~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("ring15",1)
+    DestroyItem("ring15")  // ~Bloodstone Ring~
+    ApplySpellRES("M_rnpcA1",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelLT(Myself,20)
+  LevelGT(Myself,9)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("amul08")  // ~Tiger Cowrie Shell Necklace~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("amul08",1)
+    DestroyItem("amul08")  // ~Tiger Cowrie Shell Necklace~
+    ApplySpellRES("M_rnpcA1",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelLT(Myself,20)
+  LevelGT(Myself,9)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("ring13")  // ~Jade Ring~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("ring13",1)
+    DestroyItem("ring13")  // ~Jade Ring~
+    ApplySpellRES("M_rnpcA2",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelLT(Myself,20)
+  LevelGT(Myself,9)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("amul10")  // ~Gold Necklace~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("amul10",1)
+    DestroyItem("amul10")  // ~Gold Necklace~
+    ApplySpellRES("M_rnpcA3",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelLT(Myself,20)
+  LevelGT(Myself,9)
+  !PartyHasItem("amul10")  // ~Gold Necklace~
+  !PartyHasItem("ring13")  // ~Jade Ring~
+  !PartyHasItem("ring15")  // ~Bloodstone Ring~
+  !PartyHasItem("amul08")  // ~Tiger Cowrie Shell Necklace~
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90400)  // ~Sniper~
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelLT(Myself,25)
+  LevelGT(Myself,19)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("ring16")  // ~Angel Skin Ring~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("ring16",1)
+    DestroyItem("ring16")  // ~Angel Skin Ring~
+    ApplySpellRES("M_rnpcA1",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelLT(Myself,25)
+  LevelGT(Myself,19)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("amul04")  // ~Zios Gem Studded Necklace ~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("amul04",1)
+    DestroyItem("amul04")  // ~Zios Gem Studded Necklace ~
+    ApplySpellRES("M_rnpcA1",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelLT(Myself,25)
+  LevelGT(Myself,19)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("ring17")  // ~Flamedance Ring~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("ring17",1)
+    DestroyItem("ring17")  // ~Flamedance Ring~
+    ApplySpellRES("M_rnpcA2",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelLT(Myself,25)
+  LevelGT(Myself,19)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("amul13")  // ~Bloodstone Amulet~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("amul13",1)
+    DestroyItem("amul13")  // ~Bloodstone Amulet~
+    ApplySpellRES("M_rnpcA3",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelLT(Myself,25)
+  LevelGT(Myself,19)
+  !PartyHasItem("amul04")  // ~Zios Gem Studded Necklace ~
+  !PartyHasItem("ring16")  // ~Angel Skin Ring~
+  !PartyHasItem("ring17")  // ~Flamedance Ring~
+  !PartyHasItem("amul13")  // ~Bloodstone Amulet~
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90400)  // ~Sniper~
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelGT(Myself,24)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("ring18")  // ~Fire Opal Ring~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("ring18",1)
+    DestroyItem("ring18")  // ~Fire Opal Ring~
+    ApplySpellRES("M_rnpcA1",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelGT(Myself,24)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("amul11")  // ~Pearl Necklace~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("amul11",1)
+    DestroyItem("amul11")  // ~Pearl Necklace~
+    ApplySpellRES("M_rnpcA1",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelGT(Myself,24)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("ring19")  // ~Ruby Ring~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("ring19",1)
+    DestroyItem("ring19")  // ~Ruby Ring~
+    ApplySpellRES("M_rnpcA2",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelGT(Myself,24)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("amul12")  // ~Laeral's Tear Necklace~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("amul12",1)
+    DestroyItem("amul12")  // ~Laeral's Tear Necklace~
+    ApplySpellRES("M_rnpcA3",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrhum","LOCALS",1)
+  LevelGT(Myself,24)
+  !PartyHasItem("amul11")  // ~Pearl Necklace~
+  !PartyHasItem("ring18")  // ~Fire Opal Ring~
+  !PartyHasItem("ring19")  // ~Ruby Ring~
+  !PartyHasItem("amul12")  // ~Laeral's Tear Necklace~
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90400)  // ~Sniper~
+END
+
+IF
+  Global("M_Rfrani","LOCALS",1)
+  !GlobalTimerNotExpired("M_rfran1","LOCALS")
+  GlobalLT("M_RNPC","LOCALS",70)
+  LevelLT(Myself,5)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rnpcA2",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    SetGlobalTimer("M_rfran1","LOCALS",ONE_TURN)
+    DisplayStringHead(Myself,@90500)
+END
+
+IF
+  Global("M_Rfrani","LOCALS",1)
+  LevelLT(Myself,5)
+  OR(2)
+    GlobalTimerNotExpired("M_rfran1","LOCALS")
+    !GlobalLT("M_RNPC","LOCALS",70)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90600)
+END
+
+IF
+  Global("M_Rfrani","LOCALS",1)
+  !GlobalTimerNotExpired("M_rfran2","LOCALS")
+  GlobalLT("M_RNPC","LOCALS",70)
+  LevelLT(Myself,10)
+  LevelGT(Myself,4)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rnpcA2",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    SetGlobalTimer("M_rfran2","LOCALS",TWO_TURNS)
+    DisplayStringHead(Myself,@90500)
+END
+
+IF
+  Global("M_Rfrani","LOCALS",1)
+  LevelLT(Myself,10)
+  LevelGT(Myself,4)
+  OR(2)
+    GlobalTimerNotExpired("M_rfran2","LOCALS")
+    !GlobalLT("M_RNPC","LOCALS",70)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90600)
+END
+
+IF
+  Global("M_Rfrani","LOCALS",1)
+  !GlobalTimerNotExpired("M_rfran3","LOCALS")
+  GlobalLT("M_RNPC","LOCALS",70)
+  LevelLT(Myself,20)
+  LevelGT(Myself,9)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rnpcA2",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    SetGlobalTimer("M_rfran3","LOCALS",THREE_TURNS)
+    DisplayStringHead(Myself,@90500)
+END
+
+IF
+  Global("M_Rfrani","LOCALS",1)
+  LevelLT(Myself,20)
+  LevelGT(Myself,9)
+  OR(2)
+    GlobalTimerNotExpired("M_rfran3","LOCALS")
+    !GlobalLT("M_RNPC","LOCALS",70)
+THEN
+  RESPONSE #100
+    ForceSpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90600)
+END
+
+IF
+  Global("M_Rfrani","LOCALS",1)
+  !GlobalTimerNotExpired("M_rfran4","LOCALS")
+  GlobalLT("M_RNPC","LOCALS",70)
+  LevelLT(Myself,25)
+  LevelGT(Myself,19)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rnpcA2",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    SetGlobalTimer("M_rfran4","LOCALS",FOUR_TURNS)
+    DisplayStringHead(Myself,@90500)
+END
+
+IF
+  Global("M_Rfrani","LOCALS",1)
+  LevelLT(Myself,20)
+  LevelGT(Myself,9)
+  OR(2)
+    GlobalTimerNotExpired("M_rfran4","LOCALS")
+    !GlobalLT("M_RNPC","LOCALS",70)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90600)
+END
+
+IF
+  Global("M_Rfrani","LOCALS",1)
+  !GlobalTimerNotExpired("M_rfran5","LOCALS")
+  GlobalLT("M_RNPC","LOCALS",70)
+  LevelGT(Myself,24)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rnpcA2",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    SetGlobalTimer("M_rfran5","LOCALS",FIVE_TURNS)
+    DisplayStringHead(Myself,@90500)
+END
+
+IF
+  Global("M_Rfrani","LOCALS",1)
+  LevelGT(Myself,24)
+  OR(2)
+    GlobalTimerNotExpired("M_rfran5","LOCALS")
+    !GlobalLT("M_RNPC","LOCALS",70)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90600)
+END
+
+IF
+  Global("M_Rfrund","LOCALS",1)
+  LevelLT(Myself,5)
+  OR(2)
+    !GlobalLT("M_RNPC","LOCALS",70)
+    !XPGT(Protagonist,100)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90800)  // ~What this?  It's just a helmet I've had for years.~
+END
+
+IF
+  Global("M_Rfrund","LOCALS",1)
+  GlobalLT("M_RNPC","LOCALS",70)
+  LevelLT(Myself,5)
+  XPGT(Protagonist,100)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrun1",Protagonist)  // ~Energy Drain~
+    ApplySpellRES("M_rnpcA3",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90700)  // ~It purees turnips!~
+END
+
+IF
+  Global("M_Rfrund","LOCALS",1)
+  LevelLT(Myself,10)
+  LevelGT(Myself,4)
+  OR(2)
+    !GlobalLT("M_RNPC","LOCALS",70)
+    !XPGT(Protagonist,500)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90800)  // ~What this?  It's just a helmet I've had for years.~
+END
+
+IF
+  Global("M_Rfrund","LOCALS",1)
+  GlobalLT("M_RNPC","LOCALS",70)
+  LevelLT(Myself,10)
+  LevelGT(Myself,4)
+  XPGT(Protagonist,500)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrun2",Protagonist)  // ~Energy Drain~
+    ApplySpellRES("M_rnpcA3",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90700)  // ~It purees turnips!~
+END
+
+IF
+  Global("M_Rfrund","LOCALS",1)
+  LevelLT(Myself,20)
+  LevelGT(Myself,9)
+  OR(2)
+    !GlobalLT("M_RNPC","LOCALS",70)
+    !XPGT(Protagonist,1000)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90800)  // ~What this?  It's just a helmet I've had for years.~
+END
+
+IF
+  Global("M_Rfrund","LOCALS",1)
+  GlobalLT("M_RNPC","LOCALS",70)
+  LevelLT(Myself,20)
+  LevelGT(Myself,9)
+  XPGT(Protagonist,1000)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrun3",Protagonist)  // ~Energy Drain~
+    ApplySpellRES("M_rnpcA3",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90700)  // ~It purees turnips!~
+END
+
+IF
+  Global("M_Rfrund","LOCALS",1)
+  LevelLT(Myself,25)
+  LevelGT(Myself,19)
+  OR(2)
+    !GlobalLT("M_RNPC","LOCALS",70)
+    !XPGT(Protagonist,5000)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90800)  // ~What this?  It's just a helmet I've had for years.~
+END
+
+IF
+  Global("M_Rfrund","LOCALS",1)
+  GlobalLT("M_RNPC","LOCALS",70)
+  LevelLT(Myself,25)
+  LevelGT(Myself,19)
+  XPGT(Protagonist,5000)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrun4",Protagonist)  // ~Energy Drain~
+    ApplySpellRES("M_rnpcA3",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90700)  // ~It purees turnips!~
+END
+
+IF
+  Global("M_Rfrund","LOCALS",1)
+  LevelGT(Myself,24)
+  OR(2)
+    !GlobalLT("M_RNPC","LOCALS",70)
+    !XPGT(Protagonist,10000)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90800)  // ~What this?  It's just a helmet I've had for years.~
+END
+
+IF
+  Global("M_Rfrund","LOCALS",1)
+  GlobalLT("M_RNPC","LOCALS",70)
+  LevelGT(Myself,24)
+  XPGT(Protagonist,10000)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrun5",Protagonist)  // ~Energy Drain~
+    ApplySpellRES("M_rnpcA3",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90700)  // ~It purees turnips!~
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  !GlobalLT("M_RNPC","LOCALS",70)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90200)  
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelLT(Myself,5)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("misc20")  // ~Bloodstone Gem~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("misc20",1)
+    DestroyItem("misc20")  // ~Bloodstone Gem~
+    ApplySpellRES("M_rnpcA1",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelLT(Myself,5)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("misc27")  // ~Moonstone Gem~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("misc27",1)
+    DestroyItem("misc27")  // ~Moonstone Gem~
+    ApplySpellRES("M_rnpcA1",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelLT(Myself,5)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("misc29")  // ~Ziose Gem~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("misc29",1)
+    DestroyItem("misc29")  // ~Ziose Gem~
+    ApplySpellRES("M_rnpcA2",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelLT(Myself,5)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("misc30")  // ~Chrysoberyl Gem~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("misc30",1)
+    DestroyItem("misc30")  // ~Chrysoberyl Gem~
+    ApplySpellRES("M_rnpcA3",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelLT(Myself,5)
+  !PartyHasItem("misc30")  // ~Chrysoberyl Gem~
+  !PartyHasItem("misc27")  // ~Moonstone Gem~
+  !PartyHasItem("misc20")  // ~Bloodstone Gem~
+  !PartyHasItem("misc29")  // ~Ziose Gem~
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90400)  // ~Sniper~
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelLT(Myself,10)
+  LevelGT(Myself,4)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("misc28")  // ~Waterstar Gem~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("misc28",1)
+    DestroyItem("misc28")  // ~Waterstar Gem~
+    ApplySpellRES("M_rnpcA1",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelLT(Myself,10)
+  LevelGT(Myself,4)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("misc32")  // ~Shandon Gem~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("misc32",1)
+    DestroyItem("misc32")  // ~Shandon Gem~
+    ApplySpellRES("M_rnpcA1",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelLT(Myself,10)
+  LevelGT(Myself,4)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("misc31")  // ~Star Diopside Gem~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("misc31",1)
+    DestroyItem("misc31")  // ~Star Diopside Gem~
+    ApplySpellRES("M_rnpcA2",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelLT(Myself,10)
+  LevelGT(Myself,4)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("misc35")  // ~Horn Coral Gem~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("misc35",1)
+    DestroyItem("misc35")  // ~Horn Coral Gem~
+    ApplySpellRES("M_rnpcA3",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelLT(Myself,10)
+  LevelGT(Myself,4)
+  !PartyHasItem("misc31")  // ~Star Diopside Gem~
+  !PartyHasItem("misc35")  // ~Horn Coral Gem~
+  !PartyHasItem("misc32")  // ~Shandon Gem~
+  !PartyHasItem("misc28")  // ~Waterstar Gem~
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90400)  // ~Sniper~
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelLT(Myself,20)
+  LevelGT(Myself,9)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("misc33")  // ~Aquamarine Gem~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("misc33",1)
+    DestroyItem("misc33")  // ~Aquamarine Gem~
+    ApplySpellRES("M_rnpcA1",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelLT(Myself,20)
+  LevelGT(Myself,9)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("misc34")  // ~Garnet Gem~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("misc34",1)
+    DestroyItem("misc34")  // ~Garnet Gem~
+    ApplySpellRES("M_rnpcA1",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelLT(Myself,20)
+  LevelGT(Myself,9)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("misc36")  // ~Pearl~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("misc36",1)
+    DestroyItem("misc36")  // ~Pearl~
+    ApplySpellRES("M_rnpcA2",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelLT(Myself,20)
+  LevelGT(Myself,9)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("misc37")  // ~Sphene Gem~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("misc37",1)
+    DestroyItem("misc37")  // ~Sphene Gem~
+    ApplySpellRES("M_rnpcA3",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelLT(Myself,20)
+  LevelGT(Myself,9)
+  !PartyHasItem("misc36")  // ~Pearl~
+  !PartyHasItem("misc34")  // ~Garnet Gem~
+  !PartyHasItem("misc37")  // ~Sphene Gem~
+  !PartyHasItem("misc33")  // ~Aquamarine Gem~
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90400)  // ~Sniper~
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelLT(Myself,25)
+  LevelGT(Myself,19)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("misc38")  // ~Black Opal~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("misc38",1)
+    DestroyItem("misc38")  // ~Black Opal~
+    ApplySpellRES("M_rnpcA1",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelLT(Myself,25)
+  LevelGT(Myself,19)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("misc39")  // ~Water Opal~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("misc39",1)
+    DestroyItem("misc39")  // ~Water Opal~
+    ApplySpellRES("M_rnpcA1",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelLT(Myself,25)
+  LevelGT(Myself,19)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("misc40")  // ~Moonbar Gem~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("misc40",1)
+    DestroyItem("misc40")  // ~Moonbar Gem~
+    ApplySpellRES("M_rnpcA2",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelLT(Myself,25)
+  LevelGT(Myself,19)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("misc42")  // ~Diamond~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("misc42",1)
+    DestroyItem("misc42")  // ~Diamond~
+    ApplySpellRES("M_rnpcA3",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelLT(Myself,25)
+  LevelGT(Myself,19)
+  !PartyHasItem("misc38")  // ~Black Opal~
+  !PartyHasItem("misc42")  // ~Diamond~
+  !PartyHasItem("misc39")  // ~Water Opal~
+  !PartyHasItem("misc40")  // ~Moonbar Gem~
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90400)  // ~Sniper~
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelGT(Myself,24)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("misc43")  // ~Emerald~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("misc43",1)
+    DestroyItem("misc43")  // ~Emerald~
+    ApplySpellRES("M_rnpcA1",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelGT(Myself,24)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("misc41")  // ~Star Sapphire~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("misc41",1)
+    DestroyItem("misc41")  // ~Star Sapphire~
+    ApplySpellRES("M_rnpcA1",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelGT(Myself,24)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("misc44")  // ~King's Tears~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("misc44",1)
+    DestroyItem("misc44")  // ~King's Tears~
+    ApplySpellRES("M_rnpcA2",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelGT(Myself,24)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyHasItem("misc45")  // ~Rogue Stone~
+THEN
+  RESPONSE #100
+    TakePartyItemNum("misc45",1)
+    DestroyItem("misc45")  // ~Rogue Stone~
+    ApplySpellRES("M_rnpcA3",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90300)  
+END
+
+IF
+  Global("M_Rfrgia","LOCALS",1)
+  LevelGT(Myself,24)
+  !PartyHasItem("misc43")  // ~Emerald~
+  !PartyHasItem("misc45")  // ~Rogue Stone~
+  !PartyHasItem("misc41")  // ~Star Sapphire~
+  !PartyHasItem("misc44")  // ~King's Tears~
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90400)  // ~Sniper~
+END
+
+IF
+  Global("M_Rfrmon","LOCALS",1)
+  LevelLT(Myself,5)
+  OR(2)
+    !GlobalLT("M_RNPC","LOCALS",70)
+    !PartyGoldGT(100)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90200)  
+END
+
+IF
+  Global("M_Rfrmon","LOCALS",1)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyGoldGT(100)
+  LevelLT(Myself,5)
+THEN
+  RESPONSE #100
+    TakePartyGold(100)
+    DestroyGold(100)
+    ApplySpellRES("M_rnpcA3",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@91000)  
+END
+
+IF
+  Global("M_Rfrmon","LOCALS",1)
+  LevelGT(Myself,4)
+  LevelLT(Myself,10)
+  OR(2)
+    !GlobalLT("M_RNPC","LOCALS",70)
+    !PartyGoldGT(500)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90200)  
+END
+
+IF
+  Global("M_Rfrmon","LOCALS",1)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyGoldGT(500)
+  LevelGT(Myself,4)
+  LevelLT(Myself,10)
+THEN
+  RESPONSE #100
+    TakePartyGold(500)
+    DestroyGold(500)
+    ApplySpellRES("M_rnpcA3",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@91000)  
+END
+
+IF
+  Global("M_Rfrmon","LOCALS",1)
+  LevelGT(Myself,9)
+  LevelLT(Myself,20)
+  OR(2)
+    !GlobalLT("M_RNPC","LOCALS",70)
+    !PartyGoldGT(1000)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90200)  
+END
+
+IF
+  Global("M_Rfrmon","LOCALS",1)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyGoldGT(1000)
+  LevelGT(Myself,9)
+  LevelLT(Myself,20)
+THEN
+  RESPONSE #100
+    TakePartyGold(1000)
+    DestroyGold(1000)
+    ApplySpellRES("M_rnpcA3",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@91000)  
+END
+
+IF
+  Global("M_Rfrmon","LOCALS",1)
+  LevelGT(Myself,19)
+  LevelLT(Myself,25)
+  OR(2)
+    !GlobalLT("M_RNPC","LOCALS",70)
+    !PartyGoldGT(5000)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90200)  
+END
+
+IF
+  Global("M_Rfrmon","LOCALS",1)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyGoldGT(5000)
+  LevelGT(Myself,19)
+  LevelLT(Myself,25)
+THEN
+  RESPONSE #100
+    TakePartyGold(5000)
+    DestroyGold(5000)
+    ApplySpellRES("M_rnpcA3",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@91000)  
+END
+
+IF
+  Global("M_Rfrmon","LOCALS",1)
+  LevelGT(Myself,24)
+  OR(2)
+    !GlobalLT("M_RNPC","LOCALS",70)
+    !PartyGoldGT(10000)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@90200)  
+END
+
+IF
+  Global("M_Rfrmon","LOCALS",1)
+  GlobalLT("M_RNPC","LOCALS",70)
+  PartyGoldGT(10000)
+  LevelGT(Myself,24)
+THEN
+  RESPONSE #100
+    TakePartyGold(10000)
+    DestroyGold(10000)
+    ApplySpellRES("M_rnpcA3",Myself)  
+    ApplySpellRES("M_rfrout",Myself)  
+    DisplayStringHead(Myself,@91000)  
+END
+////
+IF
+  Global("M_RIAFOD","LOCALS",1)
+  !GlobalTimerNotExpired("M_riaate","LOCALS")
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_rnpcA5",Myself)  
+    ApplySpellRES("M_riaate",Myself)  
+    SetGlobalTimer("M_riaate","LOCALS",EIGHT_HOURS)
+    DisplayStringHead(Myself,@91100)  // ~Why do you all practice here constantly?  Wouldn't it be better if you fought against the bandits instead of complaining?~
+END
+
+IF
+  Global("M_RIAFOD","LOCALS",1)
+  GlobalTimerNotExpired("M_riaate","LOCALS")
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_riaate",Myself)  
+    DisplayStringHead(Myself,@91200)  // ~I think the men did real well on the formation marching.  As well as doing an excellent job at the weapon training.~
+END
+////
+IF
+  Global("M_RNPCG","LOCALS",1)
+  InParty(Myself)
+  GlobalLT("EndOfBG1","GLOBAL",2)
+  Global("Chapter","GLOBAL",2)
+  Global("m_rnpcc","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",0)
+    ApplySpellRES("M_rnpca1",Myself)  
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  InParty(Myself)
+  GlobalLT("EndOfBG1","GLOBAL",2)
+  Global("Chapter","GLOBAL",3)
+  Global("m_rnpcc","LOCALS",2)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",0)
+    ApplySpellRES("M_rnpca1",Myself)  
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  InParty(Myself)
+  GlobalLT("EndOfBG1","GLOBAL",2)
+  Global("Chapter","GLOBAL",4)
+  Global("m_rnpcc","LOCALS",3)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",0)
+    ApplySpellRES("M_rnpca1",Myself)  
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  InParty(Myself)
+  GlobalLT("EndOfBG1","GLOBAL",2)
+  Global("Chapter","GLOBAL",5)
+  Global("m_rnpcc","LOCALS",4)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",0)
+    ApplySpellRES("M_rnpca1",Myself)  
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  InParty(Myself)
+  GlobalLT("EndOfBG1","GLOBAL",2)
+  Global("Chapter","GLOBAL",6)
+  Global("m_rnpcc","LOCALS",5)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",0)
+    ApplySpellRES("M_rnpca1",Myself)  
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  InParty(Myself)
+  GlobalLT("EndOfBG1","GLOBAL",2)
+  Global("Chapter","GLOBAL",7)
+  Global("m_rnpcc","LOCALS",6)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",0)
+    ApplySpellRES("M_rnpca1",Myself)  
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  InParty(Myself)
+  Global("EndOfBG1","GLOBAL",2)
+  Global("Chapter","GLOBAL",1)
+  Global("m_rnpcc","LOCALS",7)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",0)
+    ApplySpellRES("M_rnpca3",Myself)  
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  InParty(Myself)
+  Global("EndOfBG1","GLOBAL",2)
+  Global("Chapter","GLOBAL",2)
+  Global("m_rnpcc","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",0)
+    ApplySpellRES("M_rnpca3",Myself)  
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  InParty(Myself)
+  Global("EndOfBG1","GLOBAL",2)
+  Global("Chapter","GLOBAL",3)
+  Global("m_rnpcc","LOCALS",2)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",0)
+    ApplySpellRES("M_rnpca1",Myself)  
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  InParty(Myself)
+  Global("EndOfBG1","GLOBAL",2)
+  Global("Chapter","GLOBAL",4)
+  Global("m_rnpcc","LOCALS",3)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",0)
+    ApplySpellRES("M_rnpca1",Myself)  
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  InParty(Myself)
+  Global("EndOfBG1","GLOBAL",2)
+  Global("Chapter","GLOBAL",5)
+  Global("m_rnpcc","LOCALS",4)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",0)
+    ApplySpellRES("M_rnpca1",Myself)  
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  InParty(Myself)
+  Global("EndOfBG1","GLOBAL",2)
+  Global("Chapter","GLOBAL",6)
+  Global("m_rnpcc","LOCALS",5)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",0)
+    ApplySpellRES("M_rnpca3",Myself)  
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  InParty(Myself)
+  Global("EndOfBG1","GLOBAL",2)
+  Global("Chapter","GLOBAL",7)
+  Global("m_rnpcc","LOCALS",6)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",0)
+    ApplySpellRES("M_rnpca1",Myself)  
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  InParty(Myself)
+  Global("EndOfBG1","GLOBAL",2)
+  Global("Chapter","GLOBAL",8)
+  Global("m_rnpcc","LOCALS",7)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",0)
+    ApplySpellRES("M_rnpca3",Myself)  
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  InParty(Myself)
+  Global("EndOfBG1","GLOBAL",2)
+  Global("Chapter","GLOBAL",9)
+  Global("m_rnpcc","LOCALS",8)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",0)
+    ApplySpellRES("M_rnpca1",Myself)  
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  InParty(Myself)
+  Global("EndOfBG1","GLOBAL",2)
+  Global("Chapter","GLOBAL",10)
+  Global("m_rnpcc","LOCALS",9)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",0)
+    ApplySpellRES("M_rnpca1",Myself)  
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  InParty(Myself)
+  Global("EndOfBG1","GLOBAL",2)
+  Global("Chapter","GLOBAL",11)
+  Global("m_rnpcc","LOCALS",10)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",0)
+    ApplySpellRES("M_rnpca5",Myself)  
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  Global("Chapter","GLOBAL",1)
+  !Global("m_rnpcc","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",1)
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  Global("Chapter","GLOBAL",2)
+  !Global("m_rnpcc","LOCALS",2)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",2)
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  Global("Chapter","GLOBAL",3)
+  !Global("m_rnpcc","LOCALS",3)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",3)
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  Global("Chapter","GLOBAL",4)
+  !Global("m_rnpcc","LOCALS",4)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",4)
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  Global("Chapter","GLOBAL",5)
+  !Global("m_rnpcc","LOCALS",5)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",5)
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  Global("Chapter","GLOBAL",6)
+  !Global("m_rnpcc","LOCALS",6)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",6)
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  Global("Chapter","GLOBAL",7)
+  !Global("m_rnpcc","LOCALS",7)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",7)
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  Global("Chapter","GLOBAL",8)
+  !Global("m_rnpcc","LOCALS",8)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",8)
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  Global("Chapter","GLOBAL",9)
+  !Global("m_rnpcc","LOCALS",9)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",9)
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  Global("Chapter","GLOBAL",10)
+  !Global("m_rnpcc","LOCALS",10)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",10)
+END
+
+IF
+  Global("M_RNPCG","LOCALS",1)
+  Global("Chapter","GLOBAL",11)
+  !Global("m_rnpcc","LOCALS",11)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCC","LOCALS",11) 
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Global("M_RFBCD","LOCALS",1)
+THEN
+  RESPONSE #100
+    ChangeAIScript("M_RFBCD",CLASS)
+    SetGlobal("M_RFLAIG","LOCALS",0)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Global("M_RFCBCD","LOCALS",1)
+THEN
+  RESPONSE #100
+    ChangeAIScript("M_RFCBCD",CLASS)
+    SetGlobal("M_RFLAIG","LOCALS",0)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Global("M_RFBRD","LOCALS",1)
+THEN
+  RESPONSE #100
+    ChangeAIScript("M_RFBRD",CLASS)
+    SetGlobal("M_RFLAIG","LOCALS",0)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Global("M_RFGD","LOCALS",1)
+THEN
+  RESPONSE #100
+    ChangeAIScript("M_RFGD",CLASS)
+    SetGlobal("M_RFLAIG","LOCALS",0)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Global("M_RFPD","LOCALS",1)
+THEN
+  RESPONSE #100
+    ChangeAIScript("M_RFPD",CLASS)
+    SetGlobal("M_RFLAIG","LOCALS",0)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Global("M_RFRD","LOCALS",1)
+THEN
+  RESPONSE #100
+    ChangeAIScript("M_RFRD",CLASS)
+    SetGlobal("M_RFLAIG","LOCALS",0)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Global("M_RFYD","LOCALS",1)
+THEN
+  RESPONSE #100
+    ChangeAIScript("M_RFYD",CLASS)
+    SetGlobal("M_RFLAIG","LOCALS",0)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Global("M_RFSD","LOCALS",1)
+THEN
+  RESPONSE #100
+    ChangeAIScript("M_RFSD",CLASS)
+    SetGlobal("M_RFLAIG","LOCALS",0)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Global("M_RFSID","LOCALS",1)
+THEN
+  RESPONSE #100
+    ChangeAIScript("M_RFSID",CLASS)
+    SetGlobal("M_RFLAIG","LOCALS",0)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Global("M_RFRD2","LOCALS",1)
+THEN
+  RESPONSE #100
+    ChangeAIScript("M_RFRD2",CLASS)
+    SetGlobal("M_RFLAIG","LOCALS",0)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Global("M_RFCRD","LOCALS",1)
+THEN
+  RESPONSE #100
+    ChangeAIScript("M_RFCRD",CLASS)
+    SetGlobal("M_RFLAIG","LOCALS",0)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Global("M_RFCSID","LOCALS",1)
+THEN
+  RESPONSE #100
+    ChangeAIScript("M_RFCSID",CLASS)
+    SetGlobal("M_RFLAIG","LOCALS",0)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Race(Myself,BEHOLDER)
+  GlobalGT("m_rfPCBH","LOCALS",0)
+THEN
+  RESPONSE #100
+    ChangeAIScript("M_RFBH",CLASS)
+    SetGlobal("M_RFLAIG","LOCALS",0)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Class(Myself,MAGE)
+THEN
+  RESPONSE #100
+    SetGlobal("M_RFLAIG","LOCALS",0)
+    ChangeAIScript("M_RFLM",CLASS)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Class(Myself,FIGHTER)
+THEN
+  RESPONSE #100
+    SetGlobal("M_RFLAIG","LOCALS",0)
+    ChangeAIScript("M_RFLF",CLASS)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Class(Myself,CLERIC)
+THEN
+  RESPONSE #100
+    SetGlobal("M_RFLAIG","LOCALS",0)
+    ChangeAIScript("M_RFLC",CLASS)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Class(Myself,THIEF)
+THEN
+  RESPONSE #100
+    SetGlobal("M_RFLAIG","LOCALS",0)
+    ChangeAIScript("M_RFLT",CLASS)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Class(Myself,BARD)
+THEN
+  RESPONSE #100
+    SetGlobal("M_RFLAIG","LOCALS",0)
+    ChangeAIScript("M_RFLB",CLASS)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Class(Myself,PALADIN)
+THEN
+  RESPONSE #100
+    SetGlobal("M_RFLAIG","LOCALS",0)
+    ChangeAIScript("M_RFLP",CLASS)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Class(Myself,FIGHTER_MAGE)
+THEN
+  RESPONSE #100
+    SetGlobal("M_RFLAIG","LOCALS",0)
+    ChangeAIScript("M_RFLFM",CLASS)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Class(Myself,FIGHTER_CLERIC)
+THEN
+  RESPONSE #100
+    SetGlobal("M_RFLAIG","LOCALS",0)
+    ChangeAIScript("M_RFLFC",CLASS)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Class(Myself,FIGHTER_THIEF)
+THEN
+  RESPONSE #100
+    SetGlobal("M_RFLAIG","LOCALS",0)
+    ChangeAIScript("M_RFLFT",CLASS)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Class(Myself,FIGHTER_MAGE_THIEF)
+THEN
+  RESPONSE #100
+    SetGlobal("M_RFLAIG","LOCALS",0)
+    ChangeAIScript("M_RFLFMT",CLASS)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Class(Myself,DRUID)
+THEN
+  RESPONSE #100
+    SetGlobal("M_RFLAIG","LOCALS",0)
+    ChangeAIScript("M_RFLD",CLASS)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Class(Myself,RANGER)
+THEN
+  RESPONSE #100
+    SetGlobal("M_RFLAIG","LOCALS",0)
+    ChangeAIScript("M_RFLR",CLASS)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Class(Myself,MAGE_THIEF)
+THEN
+  RESPONSE #100
+    SetGlobal("M_RFLAIG","LOCALS",0)
+    ChangeAIScript("M_RFLMT",CLASS)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Class(Myself,CLERIC_MAGE)
+THEN
+  RESPONSE #100
+    SetGlobal("M_RFLAIG","LOCALS",0)
+    ChangeAIScript("M_RFLMC",CLASS)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Class(Myself,CLERIC_THIEF)
+THEN
+  RESPONSE #100
+    SetGlobal("M_RFLAIG","LOCALS",0)
+    ChangeAIScript("M_RFLCT",CLASS)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Class(Myself,FIGHTER_DRUID)
+THEN
+  RESPONSE #100
+    SetGlobal("M_RFLAIG","LOCALS",0)
+    ChangeAIScript("M_RFLFD",CLASS)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Class(Myself,FIGHTER_MAGE_CLERIC)
+THEN
+  RESPONSE #100
+    SetGlobal("M_RFLAIG","LOCALS",0)
+    ChangeAIScript("M_RFLFMC",CLASS)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Class(Myself,CLERIC_RANGER)
+THEN
+  RESPONSE #100
+    SetGlobal("M_RFLAIG","LOCALS",0)
+    ChangeAIScript("M_RFLRC",CLASS)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Class(Myself,SORCERER)
+THEN
+  RESPONSE #100
+    SetGlobal("M_RFLAIG","LOCALS",0)
+    ChangeAIScript("M_RFLS",CLASS)
+END
+
+IF
+  Global("M_RFLAIG","LOCALS",1)
+  !InParty(Myself)
+  Class(Myself,MONK)
+THEN
+  RESPONSE #100
+    SetGlobal("M_RFLAIG","LOCALS",0)
+    ChangeAIScript("M_RFLMO",CLASS)
+END
+
+IF
+  ActionListEmpty()
+  !See(NearestEnemyOf(Myself))
+  !InParty(Myself)
+  Global("M_RCREST","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rCNPCREST","locals",EIGHT_HOURS)
+    SETGlobal("M_RCREST","LOCALS",1)
+END
+
+IF
+  ActionListEmpty()
+  !See(NearestEnemyOf(Myself))
+  !InParty(Myself)
+  GlobalTimerExpired("m_rCNPCREST","locals")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rCNPCREST","locals",EIGHT_HOURS)
+    ApplySpellRES("M_rCnpcR",Myself)  
+END
+
+IF
+  ActionListEmpty()
+  See(NearestEnemyOf(Myself))
+  !InParty(Myself)
+  Global("M_RCREST","LOCALS",1)
+THEN
+  RESPONSE #100
+    SetGlobal("M_RCREST","LOCALS",0)
+END
+
+IF
+  Global("M_RNPCG","LOCALS",0)
+THEN
+  RESPONSE #100
+  SETGlobal("M_RNPCG","LOCALS",1) 
+END
+

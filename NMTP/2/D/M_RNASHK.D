@@ -1,0 +1,5 @@
+IF ~GlobalLT("Chapter","GLOBAL",7)
+~ THEN BEGIN TP1
+  SAY @10020
+  IF ~~ THEN JOURNAL @10021
+END

@@ -1,0 +1,9 @@
+IF
+Global("M_TPPVNP","LOCALS",2)
+Global("M_TPPNPL","GLOBAL",1)
+GlobalGT("M_TPPS17","GLOBAL",0)
+Global("M_TPPS17","LOCALS",1)
+THEN
+  RESPONSE #100
+SETGlobal("M_TPPVNP","LOCALS",3)
+END

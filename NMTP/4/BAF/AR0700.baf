@@ -1,0 +1,7 @@
+IF
+	Global("M_TPCN07G","AR0700",0)
+THEN
+	RESPONSE #100
+		SetGlobal("M_TPCN07G","AR0700",1)
+		CreateCreature("M_TPCN07",[2150.1400],0)
+END

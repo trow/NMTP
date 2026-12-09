@@ -1,0 +1,104 @@
+IF
+  GlobalLT("M_RNPC","LOCALS",1)
+  !StateCheck(Myself,STATE_CHARMED)
+  !Allegiance(Myself,ENEMY)
+  Global("M_RNPCG","LOCALS",1)
+THEN
+  RESPONSE #100
+    DisplayStringHead(Myself,@80000)  // ~你是谁啊？嗯？来瞧瞧老哈巴瑟的货吗？那快进来吧。不过提醒你一下，听到我的价钱的时候不要吓到了。你知道我这边卖的可都是有魔法的；一分钱一分货，一百分货就要一百分钱罗。~
+    Enemy()
+END
+
+IF
+  GlobalGT("M_RNPC","LOCALS",0)
+  GlobalLT("M_RNPC","LOCALS",16)
+  !StateCheck(Myself,STATE_CHARMED)
+  !Allegiance(Myself,ENEMY)
+  See(Protagonist)
+  ActuallyInCombat()
+  Global("M_RNPCG","LOCALS",1)
+THEN
+  RESPONSE #100
+    SetGlobal("M_RNPC","LOCALS",0)
+    Enemy()
+    DisplayStringHead(Myself,@80001)  // ~那就让我们看看你有些什么吧。~
+END
+
+IF
+  GlobalGT("M_RNPC","LOCALS",69)
+  Global("M_RNPCH","LOCALS",2)
+  Allegiance(Myself,NEUTRAL)
+  !InParty(Myself)
+  Global("M_RNPCG","LOCALS",1)
+THEN
+  RESPONSE #100
+    Ally()
+    SETGlobal("M_RNPCH","LOCALS",1)  // <Invalid Strref -1>
+    ApplySpellRES("M_RNPCR1",Myself)  // <Invalid Strref -1>
+    SetGlobalTimer("m_rNPCHT","locals",EIGHT_HOURS)
+    DisplayStringHead(Myself,@80101)  // ~火酒桥原本是一个精灵的商业城镇，但在两百个冬天前，毁于一场愚蠢的对战。如果你想要知道赢的人是谁，你可以去问问那些瓦砾。~
+END
+
+IF
+  Global("M_RNPCH","LOCALS",2)
+  OR(2)
+    !GlobalGT("M_RNPC","LOCALS",69)
+    !Allegiance(Myself,NEUTRAL)
+  Global("M_RNPCG","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCH","LOCALS",0)  // <Invalid Strref -1>
+    DisplayStringHead(Myself,@80102)  // ~那是你的脖子，如果你想要把它伸进地下城，那它就会断在那里。~
+END
+
+IF
+  GlobalGT("M_RNPC","LOCALS",69)
+  Global("M_RNPCH","LOCALS",0)
+  Allegiance(Myself,NEUTRAL)
+  !InParty(Myself)
+  See(Protagonist)
+  ActuallyInCombat()
+  Global("M_RNPCG","LOCALS",1)
+THEN
+  RESPONSE #100
+    Ally()
+    SETGlobal("M_RNPCH","LOCALS",1)  // <Invalid Strref -1>
+    DisplayStringHead(Myself,@80002)  // ~好，好！如果我没弄错，那是一束水妖精头发，只有非常幸运的人，才能取到这个东西。你愿意分一点给我吗？我可以出……·500金币如何？~
+END
+
+IF
+  Global("M_RNPCH","LOCALS",1)
+  Allegiance(Myself,ALLY)
+  !InParty(Myself)
+  See(Protagonist)
+  !ActuallyInCombat()
+  !GlobalTimerNotExpired("m_rNPCHT","locals")
+  Global("M_RNPCG","LOCALS",1)
+THEN
+  RESPONSE #100
+    SETGlobal("M_RNPCH","LOCALS",0)  // <Invalid Strref -1>
+    ChangeEnemyAlly(Myself,NEUTRAL)
+    DisplayStringHead(Myself,@80003)  // ~真是个令人心动的提议，我接受。~
+END
+
+IF
+  Allegiance(Myself,NEUTRAL)
+  !AttackedBy([ANYONE],DEFAULT)
+  !HitBy([ANYONE],CRUSHING)
+  !GlobalTimerNotExpired("m_rNPCCt","locals")
+  InMyArea(Protagonist)
+THEN
+  RESPONSE #100
+    ChangeAIScript("M_RNPC",SPECIFICS)
+    SetGlobalTimer("m_rNPCCt","locals",ONE_ROUND)
+END
+
+IF
+  !ActuallyInCombat()
+  !See(NearestEnemyOf(Myself))
+  InMyArea(Protagonist)
+THEN
+  RESPONSE #100
+    ChangeAIScript("M_RNPC",SPECIFICS)
+END
+

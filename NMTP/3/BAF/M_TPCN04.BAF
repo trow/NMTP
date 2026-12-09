@@ -1,0 +1,113 @@
+//////死亡监测
+IF
+Die()
+THEN
+RESPONSE #100
+  Shout(HELPME)
+   Enemy()
+DisplayStringHead(Myself,@4)
+SetGlobal("M_TPCN04R","GLOBAL",2)
+SETGlobal("M_TPPNPB","GLOBAL",0)
+SETGlobal("M_TPPNPL","GLOBAL",0)
+SETGlobal("M_TPSF10","GLOBAL",0)
+SETGlobal("M_TPPS13","GLOBAL",0)
+END
+//////最终任务监测
+//////特殊保护
+IF
+  AttackedBy([PC],DEFAULT)
+  Allegiance(Myself,NEUTRAL)
+THEN
+  RESPONSE #100
+    Shout(HELPME)
+   Enemy()
+    DisplayStringHead(Myself,@2)
+    EscapeAreaDestroy(1)
+SetGlobal("M_TPCN04R","GLOBAL",1)
+SETGlobal("M_TPPNPB","GLOBAL",0)
+SETGlobal("M_TPPNPL","GLOBAL",0)
+SETGlobal("M_TPSF10","GLOBAL",0)
+SETGlobal("M_TPPS13","GLOBAL",0)
+END
+IF
+  AttackedBy([ANYONE],DEFAULT)
+  Allegiance(Myself,NEUTRAL)
+  !AttackedBy([PC],DEFAULT)
+THEN
+  RESPONSE #100
+    DisplayStringHead(Myself,@3)  
+END
+IF
+  InParty(Myself)
+THEN
+  RESPONSE #100
+    LeaveParty()
+    ChangeAIScript("M_RFLB",CLASS)
+    ChangeAIScript("",DEFAULT)
+    SetDialogue("M_TPCN04")
+    DisplayStringHead(Myself,@1) 
+END
+IF
+  Global("m_rnpcj","locals",1)
+THEN
+  RESPONSE #100
+    ApplySpellRES("M_RESF02",Myself)
+    DisplayStringHead(Myself,@1) 
+END
+//////变量互动监测
+//////一般任务监测
+IF
+Global("M_TPMC02","GLOBAL",0)
+THEN
+RESPONSE #100
+SETGlobal("M_TPMC02","GLOBAL",1)
+END
+//////技能效果监测
+//S16 1
+IF
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS16","GLOBAL",1)
+Global("M_TPP2V3","GLOBAL",4)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPS16","GLOBAL",0)
+SETGlobal("M_TPP2V3","GLOBAL",0)
+SETGlobal("M_TPPNPB","GLOBAL",0)
+SETGlobal("M_TPDL10","LOCALS",2)
+ActionOverride(LastTalkedToBy(Myself),ForceSpellRES("M_TPPS16",Myself))
+DisplayStringHead(LastTalkedToBy(Myself),@10)
+SETGlobal("M_TPPVNP","LOCALS",0)
+SETGlobal("M_TPPNPL","GLOBAL",0)
+END
+IF
+Global("M_TPPVNP","LOCALS",3)
+Global("M_TPPNPL","GLOBAL",1)
+Global("M_TPPS16","GLOBAL",1)
+Global("M_TPP2V3","GLOBAL",2)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPS16","GLOBAL",0)
+SETGlobal("M_TPP2V3","GLOBAL",0)
+SETGlobal("M_TPPNPB","GLOBAL",0)
+DisplayStringHead(LastTalkedToBy(Myself),@11)
+SETGlobal("M_TPPVNP","LOCALS",0)
+SETGlobal("M_TPPNPL","GLOBAL",0)
+END
+//////对话自动激活前的监测
+//脚本完成技能计算
+//////对话自动激活脚本
+IF
+ActionListEmpty()
+!ActuallyInCombat()
+!See(NearestEnemyOf(Myself))
+Global("M_TPPNPB","GLOBAL",0)
+Global("M_TPDL10","LOCALS",3)
+Global("M_TPSF10","GLOBAL",0)
+Global("M_TPPS13","GLOBAL",6)
+SEE(LastTalkedToBy(Myself))
+THEN
+RESPONSE #100
+WAIT(1)
+StartDialogueNoSet(LastTalkedToBy(Myself))
+END

@@ -1,0 +1,18 @@
+IF
+Global("M_TPPVNP","LOCALS",2)
+  Global("M_TPCW","LOCALS",1)
+  Global("M_TPPNPL","GLOBAL",2)
+THEN
+  RESPONSE #100
+    ChangeAIScript("M_TPCW",SPECIFICS)
+SETGlobal("M_TPPVNP","LOCALS",3)
+END
+IF
+Global("M_TPPVNP","LOCALS",2)
+  Global("M_TPIB1","LOCALS",1)
+  Global("M_TPPNPL","GLOBAL",2)
+THEN
+  RESPONSE #100
+    ChangeAIScript("M_TPIB1",SPECIFICS)
+SETGlobal("M_TPPVNP","LOCALS",3)
+END

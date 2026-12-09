@@ -1,0 +1,734 @@
+
+//INT
+IF
+Global("M_TPP1B","GLOBAL",1)
+CheckStatGT(Myself,17,INT)
+!Global("M_TPPI","GLOBAL",5)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPI","GLOBAL",5)
+Continue()
+END
+IF
+Global("M_TPP1B","GLOBAL",1)
+CheckStat(Myself,17,INT)
+!Global("M_TPPI","GLOBAL",4)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPI","GLOBAL",4)
+Continue()
+END
+IF
+Global("M_TPP1B","GLOBAL",1)
+CheckStat(Myself,16,INT)
+!Global("M_TPPI","GLOBAL",3)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPI","GLOBAL",3)
+Continue()
+END
+IF
+Global("M_TPP1B","GLOBAL",1)
+CheckStat(Myself,15,INT)
+!Global("M_TPPI","GLOBAL",2)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPI","GLOBAL",2)
+Continue()
+END
+IF
+Global("M_TPP1B","GLOBAL",1)
+CheckStat(Myself,14,INT)
+!Global("M_TPPI","GLOBAL",1)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPI","GLOBAL",1)
+Continue()
+END
+IF
+Global("M_TPP1B","GLOBAL",1)
+CheckStatLT(Myself,14,INT)
+CheckStatGT(Myself,7,INT)
+!Global("M_TPPI","GLOBAL",0)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPI","GLOBAL",0)
+Continue()
+END
+IF
+Global("M_TPP1B","GLOBAL",1)
+CheckStat(Myself,7,INT)
+!Global("M_TPPI","GLOBAL",-1)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPI","GLOBAL",-1)
+Continue()
+END
+IF
+Global("M_TPP1B","GLOBAL",1)
+CheckStat(Myself,6,INT)
+!Global("M_TPPI","GLOBAL",-2)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPI","GLOBAL",-2)
+Continue()
+END
+IF
+Global("M_TPP1B","GLOBAL",1)
+CheckStat(Myself,5,INT)
+!Global("M_TPPI","GLOBAL",-3)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPI","GLOBAL",-3)
+Continue()
+END
+IF
+Global("M_TPP1B","GLOBAL",1)
+CheckStat(Myself,4,INT)
+!Global("M_TPPI","GLOBAL",-4)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPI","GLOBAL",-4)
+Continue()
+END
+IF
+Global("M_TPP1B","GLOBAL",1)
+CheckStatLT(Myself,4,INT)
+!Global("M_TPPI","GLOBAL",-5)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPI","GLOBAL",-5)
+Continue()
+END
+//WIS
+IF
+Global("M_TPP2B","GLOBAL",1)
+CheckStatGT(Myself,17,WIS)
+!Global("M_TPPW","GLOBAL",5)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPW","GLOBAL",5)
+Continue()
+END
+IF
+Global("M_TPP2B","GLOBAL",1)
+CheckStat(Myself,17,WIS)
+!Global("M_TPPW","GLOBAL",4)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPW","GLOBAL",4)
+Continue()
+END
+IF
+Global("M_TPP2B","GLOBAL",1)
+CheckStat(Myself,16,WIS)
+!Global("M_TPPW","GLOBAL",3)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPW","GLOBAL",3)
+Continue()
+END
+IF
+Global("M_TPP2B","GLOBAL",1)
+CheckStat(Myself,15,WIS)
+!Global("M_TPPW","GLOBAL",2)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPW","GLOBAL",2)
+Continue()
+END
+IF
+Global("M_TPP2B","GLOBAL",1)
+CheckStat(Myself,14,WIS)
+!Global("M_TPPW","GLOBAL",1)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPW","GLOBAL",1)
+Continue()
+END
+IF
+Global("M_TPP2B","GLOBAL",1)
+CheckStatLT(Myself,14,WIS)
+CheckStatGT(Myself,7,WIS)
+!Global("M_TPPW","GLOBAL",0)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPW","GLOBAL",0)
+Continue()
+END
+IF
+Global("M_TPP2B","GLOBAL",1)
+CheckStat(Myself,7,WIS)
+!Global("M_TPPW","GLOBAL",-1)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPW","GLOBAL",-1)
+Continue()
+END
+IF
+Global("M_TPP2B","GLOBAL",1)
+CheckStat(Myself,6,WIS)
+!Global("M_TPPW","GLOBAL",-2)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPW","GLOBAL",-2)
+Continue()
+END
+IF
+Global("M_TPP2B","GLOBAL",1)
+CheckStat(Myself,5,WIS)
+!Global("M_TPPW","GLOBAL",-3)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPW","GLOBAL",-3)
+Continue()
+END
+IF
+Global("M_TPP2B","GLOBAL",1)
+CheckStat(Myself,4,WIS)
+!Global("M_TPPW","GLOBAL",-4)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPW","GLOBAL",-4)
+Continue()
+END
+IF
+Global("M_TPP2B","GLOBAL",1)
+CheckStatLT(Myself,4,WIS)
+!Global("M_TPPW","GLOBAL",-5)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPW","GLOBAL",-5)
+Continue()
+END
+//P CHR
+IF
+Global("M_TPP3B","GLOBAL",1)
+CheckStatGT(Myself,17,CHR)
+!Global("M_TPPC","GLOBAL",5)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPC","GLOBAL",5)
+Continue()
+END
+IF
+Global("M_TPP3B","GLOBAL",1)
+CheckStat(Myself,17,CHR)
+!Global("M_TPPC","GLOBAL",4)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPC","GLOBAL",4)
+Continue()
+END
+IF
+Global("M_TPP3B","GLOBAL",1)
+CheckStat(Myself,16,CHR)
+!Global("M_TPPC","GLOBAL",3)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPC","GLOBAL",3)
+Continue()
+END
+IF
+Global("M_TPP3B","GLOBAL",1)
+CheckStat(Myself,15,CHR)
+!Global("M_TPPC","GLOBAL",2)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPC","GLOBAL",2)
+Continue()
+END
+IF
+Global("M_TPP3B","GLOBAL",1)
+CheckStat(Myself,14,CHR)
+!Global("M_TPPC","GLOBAL",1)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPC","GLOBAL",1)
+Continue()
+END
+IF
+Global("M_TPP3B","GLOBAL",1)
+CheckStatLT(Myself,14,CHR)
+CheckStatGT(Myself,7,CHR)
+!Global("M_TPPC","GLOBAL",0)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPC","GLOBAL",0)
+Continue()
+END
+IF
+Global("M_TPP3B","GLOBAL",1)
+CheckStat(Myself,7,CHR)
+!Global("M_TPPC","GLOBAL",-1)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPC","GLOBAL",-1)
+Continue()
+END
+IF
+Global("M_TPP3B","GLOBAL",1)
+CheckStat(Myself,6,CHR)
+!Global("M_TPPC","GLOBAL",-2)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPC","GLOBAL",-2)
+Continue()
+END
+IF
+Global("M_TPP3B","GLOBAL",1)
+CheckStat(Myself,5,CHR)
+!Global("M_TPPC","GLOBAL",-3)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPC","GLOBAL",-3)
+Continue()
+END
+IF
+Global("M_TPP3B","GLOBAL",1)
+CheckStat(Myself,4,CHR)
+!Global("M_TPPC","GLOBAL",-4)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPC","GLOBAL",-4)
+Continue()
+END
+IF
+Global("M_TPP3B","GLOBAL",1)
+CheckStatLT(Myself,4,CHR)
+!Global("M_TPPC","GLOBAL",-5)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPC","GLOBAL",-5)
+Continue()
+END
+//PL
+IF
+CheckStat(Myself,0,LUCK)
+!Global("M_TPPL","GLOBAL",0)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPL","GLOBAL",0)
+Continue()
+END
+IF
+CheckStat(Myself,1,LUCK)
+!Global("M_TPPL","GLOBAL",1)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPL","GLOBAL",1)
+Continue()
+END
+IF
+CheckStat(Myself,2,LUCK)
+!Global("M_TPPL","GLOBAL",2)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPL","GLOBAL",2)
+Continue()
+END
+IF
+CheckStat(Myself,3,LUCK)
+!Global("M_TPPL","GLOBAL",3)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPL","GLOBAL",3)
+Continue()
+END
+IF
+CheckStat(Myself,4,LUCK)
+!Global("M_TPPL","GLOBAL",4)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPL","GLOBAL",4)
+Continue()
+END
+IF
+CheckStat(Myself,5,LUCK)
+!Global("M_TPPL","GLOBAL",5)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPL","GLOBAL",5)
+Continue()
+END
+IF
+CheckStat(Myself,6,LUCK)
+!Global("M_TPPL","GLOBAL",6)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPL","GLOBAL",6)
+Continue()
+END
+IF
+CheckStat(Myself,7,LUCK)
+!Global("M_TPPL","GLOBAL",7)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPL","GLOBAL",7)
+Continue()
+END
+IF
+CheckStat(Myself,8,LUCK)
+!Global("M_TPPL","GLOBAL",8)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPL","GLOBAL",8)
+Continue()
+END
+IF
+CheckStat(Myself,9,LUCK)
+!Global("M_TPPL","GLOBAL",9)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPL","GLOBAL",9)
+Continue()
+END
+IF
+CheckStat(Myself,10,LUCK)
+!Global("M_TPPL","GLOBAL",10)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPL","GLOBAL",10)
+Continue()
+END
+IF
+CheckStat(Myself,11,LUCK)
+!Global("M_TPPL","GLOBAL",11)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPL","GLOBAL",11)
+Continue()
+END
+IF
+CheckStat(Myself,12,LUCK)
+!Global("M_TPPL","GLOBAL",12)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPL","GLOBAL",12)
+Continue()
+END
+IF
+CheckStat(Myself,13,LUCK)
+!Global("M_TPPL","GLOBAL",13)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPL","GLOBAL",13)
+Continue()
+END
+IF
+CheckStat(Myself,14,LUCK)
+!Global("M_TPPL","GLOBAL",14)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPL","GLOBAL",14)
+Continue()
+END
+IF
+CheckStat(Myself,15,LUCK)
+!Global("M_TPPL","GLOBAL",15)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPL","GLOBAL",15)
+Continue()
+END
+IF
+CheckStat(Myself,16,LUCK)
+!Global("M_TPPL","GLOBAL",16)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPL","GLOBAL",16)
+Continue()
+END
+IF
+CheckStat(Myself,17,LUCK)
+!Global("M_TPPL","GLOBAL",17)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPL","GLOBAL",17)
+Continue()
+END
+IF
+CheckStat(Myself,18,LUCK)
+!Global("M_TPPL","GLOBAL",18)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPL","GLOBAL",18)
+Continue()
+END
+IF
+CheckStatGT([PC],18,LUCK)
+!Global("M_TPPL","GLOBAL",19)
+THEN
+RESPONSE #100
+SETGlobal("M_TPPL","GLOBAL",19)
+Continue()
+END
+//LORE
+IF
+GlobalGT("M_TPPS11","GLOBAL",2)
+THEN
+RESPONSE #100
+IncrementGlobal("M_TPPA","GLOBAL",6)
+IncrementGlobal("M_TPPS11","GLOBAL",-3)
+END
+IF
+GlobalGT("M_TPPS11","GLOBAL",1)
+THEN
+RESPONSE #100
+IncrementGlobal("M_TPPA","GLOBAL",4)
+IncrementGlobal("M_TPPS11","GLOBAL",-2)
+END
+IF
+GlobalGT("M_TPPS11","GLOBAL",0)
+THEN
+RESPONSE #100
+IncrementGlobal("M_TPPA","GLOBAL",2)
+IncrementGlobal("M_TPPS11","GLOBAL",-1)
+END
+//TOUZI
+IF
+Global("M_TPD14B","GLOBAL",1)
+THEN
+RESPONSE #100
+SETGlobal("M_TPD14","GLOBAL",20)
+SETGlobal("M_TPD14B","GLOBAL",0)
+SetTokenGlobal("M_TPD14","GLOBAL","DICE")
+DisplayStringHead(Myself,@2000)
+RESPONSE #100
+SETGlobal("M_TPD14","GLOBAL",19)
+SETGlobal("M_TPD14B","GLOBAL",0)
+SetTokenGlobal("M_TPD14","GLOBAL","DICE")
+DisplayStringHead(Myself,@2000)
+RESPONSE #100
+SETGlobal("M_TPD14","GLOBAL",18)
+SETGlobal("M_TPD14B","GLOBAL",0)
+SetTokenGlobal("M_TPD14","GLOBAL","DICE")
+DisplayStringHead(Myself,@2000)
+RESPONSE #100
+SETGlobal("M_TPD14","GLOBAL",17)
+SETGlobal("M_TPD14B","GLOBAL",0)
+SetTokenGlobal("M_TPD14","GLOBAL","DICE")
+DisplayStringHead(Myself,@2000)
+RESPONSE #100
+SETGlobal("M_TPD14","GLOBAL",16)
+SETGlobal("M_TPD14B","GLOBAL",0)
+SetTokenGlobal("M_TPD14","GLOBAL","DICE")
+DisplayStringHead(Myself,@2000)
+RESPONSE #100
+SETGlobal("M_TPD14","GLOBAL",15)
+SETGlobal("M_TPD14B","GLOBAL",0)
+SetTokenGlobal("M_TPD14","GLOBAL","DICE")
+DisplayStringHead(Myself,@2000)
+RESPONSE #100
+SETGlobal("M_TPD14","GLOBAL",14)
+SETGlobal("M_TPD14B","GLOBAL",0)
+SetTokenGlobal("M_TPD14","GLOBAL","DICE")
+DisplayStringHead(Myself,@2000)
+RESPONSE #100
+SETGlobal("M_TPD14","GLOBAL",13)
+SETGlobal("M_TPD14B","GLOBAL",0)
+SetTokenGlobal("M_TPD14","GLOBAL","DICE")
+DisplayStringHead(Myself,@2000)
+RESPONSE #100
+SETGlobal("M_TPD14","GLOBAL",12)
+SETGlobal("M_TPD14B","GLOBAL",0)
+SetTokenGlobal("M_TPD14","GLOBAL","DICE")
+DisplayStringHead(Myself,@2000)
+RESPONSE #100
+SETGlobal("M_TPD14","GLOBAL",11)
+SETGlobal("M_TPD14B","GLOBAL",0)
+SetTokenGlobal("M_TPD14","GLOBAL","DICE")
+DisplayStringHead(Myself,@2000)
+RESPONSE #100
+SETGlobal("M_TPD14","GLOBAL",10)
+SETGlobal("M_TPD14B","GLOBAL",0)
+SetTokenGlobal("M_TPD14","GLOBAL","DICE")
+DisplayStringHead(Myself,@2000)
+RESPONSE #100
+SETGlobal("M_TPD14","GLOBAL",9)
+SETGlobal("M_TPD14B","GLOBAL",0)
+SetTokenGlobal("M_TPD14","GLOBAL","DICE")
+DisplayStringHead(Myself,@2000)
+RESPONSE #100
+SETGlobal("M_TPD14","GLOBAL",8)
+SETGlobal("M_TPD14B","GLOBAL",0)
+SetTokenGlobal("M_TPD14","GLOBAL","DICE")
+DisplayStringHead(Myself,@2000)
+RESPONSE #100
+SETGlobal("M_TPD14","GLOBAL",7)
+SETGlobal("M_TPD14B","GLOBAL",0)
+SetTokenGlobal("M_TPD14","GLOBAL","DICE")
+DisplayStringHead(Myself,@2000)
+RESPONSE #100
+SETGlobal("M_TPD14","GLOBAL",6)
+SETGlobal("M_TPD14B","GLOBAL",0)
+SetTokenGlobal("M_TPD14","GLOBAL","DICE")
+DisplayStringHead(Myself,@2000)
+RESPONSE #100
+SETGlobal("M_TPD14","GLOBAL",5)
+SETGlobal("M_TPD14B","GLOBAL",0)
+SetTokenGlobal("M_TPD14","GLOBAL","DICE")
+DisplayStringHead(Myself,@2000)
+RESPONSE #100
+SETGlobal("M_TPD14","GLOBAL",4)
+SETGlobal("M_TPD14B","GLOBAL",0)
+SetTokenGlobal("M_TPD14","GLOBAL","DICE")
+DisplayStringHead(Myself,@2000)
+RESPONSE #100
+SETGlobal("M_TPD14","GLOBAL",3)
+SETGlobal("M_TPD14B","GLOBAL",0)
+SetTokenGlobal("M_TPD14","GLOBAL","DICE")
+DisplayStringHead(Myself,@2000)
+RESPONSE #100
+SETGlobal("M_TPD14","GLOBAL",2)
+SETGlobal("M_TPD14B","GLOBAL",0)
+SetTokenGlobal("M_TPD14","GLOBAL","DICE")
+DisplayStringHead(Myself,@2000)
+RESPONSE #100
+SETGlobal("M_TPD14","GLOBAL",1)
+SETGlobal("M_TPD14B","GLOBAL",0)
+SetTokenGlobal("M_TPD14","GLOBAL","DICE")
+DisplayStringHead(Myself,@2000)
+END
+//NO DIE
+IF
+Global("M_TPD14B","GLOBAL",2)
+THEN
+RESPONSE #100
+SETGlobal("M_TPD14","GLOBAL",0)
+SETGlobal("M_TPD14B","GLOBAL",0)
+END
+//ACTION END
+//PC 1V
+IF
+Global("M_TPP1B","GLOBAL",1)
+Global("M_TPP1V1","GLOBAL",1)
+THEN
+RESPONSE #100
+AddGlobals("M_TPP1","M_TPD14")
+AddGlobals("M_TPP1","M_TPPL")
+AddGlobals("M_TPP1","M_TPPI")
+AddGlobals("M_TPP1","M_TPPA")
+AddGlobals("M_TPP1","M_TPSS0")
+SETGlobal("M_TPP1B","GLOBAL",0)
+SETGlobal("M_TPP1V1","GLOBAL",3)
+END
+IF
+Global("M_TPP1B","GLOBAL",1)
+Global("M_TPP1V2","GLOBAL",1)
+THEN
+RESPONSE #100
+AddGlobals("M_TPP1","M_TPD14")
+AddGlobals("M_TPP1","M_TPPL")
+AddGlobals("M_TPP1","M_TPPI")
+AddGlobals("M_TPP1","M_TPPA")
+AddGlobals("M_TPP1","M_TPSS0")
+SETGlobal("M_TPP1B","GLOBAL",0)
+SETGlobal("M_TPP1V2","GLOBAL",3)
+END
+IF
+Global("M_TPP1B","GLOBAL",1)
+Global("M_TPP1V3","GLOBAL",1)
+THEN
+RESPONSE #100
+AddGlobals("M_TPP1","M_TPD14")
+AddGlobals("M_TPP1","M_TPPL")
+AddGlobals("M_TPP1","M_TPPI")
+AddGlobals("M_TPP1","M_TPPA")
+AddGlobals("M_TPP1","M_TPSS0")
+SETGlobal("M_TPP1B","GLOBAL",0)
+SETGlobal("M_TPP1V3","GLOBAL",3)
+END
+//PC 2V
+IF
+Global("M_TPP2B","GLOBAL",1)
+Global("M_TPP2V1","GLOBAL",1)
+THEN
+RESPONSE #100
+AddGlobals("M_TPP2","M_TPD14")
+AddGlobals("M_TPP2","M_TPPL")
+AddGlobals("M_TPP2","M_TPPW")
+AddGlobals("M_TPP2","M_TPPA")
+AddGlobals("M_TPP2","M_TPSS0")
+SETGlobal("M_TPP2B","GLOBAL",0)
+SETGlobal("M_TPP2V1","GLOBAL",3)
+END
+IF
+Global("M_TPP2B","GLOBAL",1)
+Global("M_TPP2V2","GLOBAL",1)
+THEN
+RESPONSE #100
+AddGlobals("M_TPP2","M_TPD14")
+AddGlobals("M_TPP2","M_TPPL")
+AddGlobals("M_TPP2","M_TPPW")
+AddGlobals("M_TPP2","M_TPPA")
+AddGlobals("M_TPP2","M_TPSS0")
+SETGlobal("M_TPP2B","GLOBAL",0)
+SETGlobal("M_TPP2V2","GLOBAL",3)
+END
+IF
+Global("M_TPP2B","GLOBAL",1)
+Global("M_TPP2V3","GLOBAL",1)
+THEN
+RESPONSE #100
+AddGlobals("M_TPP2","M_TPD14")
+AddGlobals("M_TPP2","M_TPPL")
+AddGlobals("M_TPP2","M_TPPW")
+AddGlobals("M_TPP2","M_TPPA")
+AddGlobals("M_TPP2","M_TPSS0")
+SETGlobal("M_TPP2B","GLOBAL",0)
+SETGlobal("M_TPP2V3","GLOBAL",3)
+END
+//PC 3V
+IF
+Global("M_TPP3B","GLOBAL",1)
+Global("M_TPP3V1","GLOBAL",1)
+THEN
+RESPONSE #100
+AddGlobals("M_TPP3","M_TPD14")
+AddGlobals("M_TPP3","M_TPPL")
+AddGlobals("M_TPP3","M_TPPC")
+AddGlobals("M_TPP3","M_TPPA")
+AddGlobals("M_TPP3","M_TPSS0")
+SETGlobal("M_TPP3B","GLOBAL",0)
+SETGlobal("M_TPP3V1","GLOBAL",3)
+END
+IF
+Global("M_TPP3B","GLOBAL",1)
+Global("M_TPP3V2","GLOBAL",1)
+THEN
+RESPONSE #100
+AddGlobals("M_TPP3","M_TPD14")
+AddGlobals("M_TPP3","M_TPPL")
+AddGlobals("M_TPP3","M_TPPC")
+AddGlobals("M_TPP3","M_TPPA")
+AddGlobals("M_TPP3","M_TPSS0")
+SETGlobal("M_TPP3B","GLOBAL",0)
+SETGlobal("M_TPP3V2","GLOBAL",3)
+END
+IF
+Global("M_TPP3B","GLOBAL",1)
+Global("M_TPP3V3","GLOBAL",1)
+THEN
+RESPONSE #100
+AddGlobals("M_TPP3","M_TPD14")
+AddGlobals("M_TPP3","M_TPPL")
+AddGlobals("M_TPP3","M_TPPC")
+AddGlobals("M_TPP3","M_TPPA")
+AddGlobals("M_TPP3","M_TPSS0")
+SETGlobal("M_TPP3B","GLOBAL",0)
+SETGlobal("M_TPP3V3","GLOBAL",3)
+END
+//EXIT
+IF
+Global("M_RNPCG","LOCALS",1)
+THEN
+  RESPONSE #100
+ChangeAIScript("M_RNPC",SPECIFICS)
+END
+IF
+Global("M_RNPCG","LOCALS",0)
+THEN
+  RESPONSE #100
+ChangeAIScript("",SPECIFICS)
+END

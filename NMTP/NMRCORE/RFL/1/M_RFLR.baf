@@ -1,0 +1,1142 @@
+IF
+  ActionListEmpty()
+  See(NearestEnemyOf(Myself))
+  HPPercentLT(Myself,10)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    Help()
+    RunAwayFrom(NearestEnemyOf(Myself),90)
+END
+
+IF
+  ActionListEmpty()
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  GlobalGT("M_RNPC","LOCALS",69)
+  HaveSpell(CLERIC_SLOW_POISON)
+See([PC])
+!CheckStat(LastSeenBy(Myself),7,162)
+  !StateCheck(LastSeenBy(Myself),STATE_IMPROVEDINVISIBILITY)
+  StateCheck(LastSeenBy(Myself),STATE_POISONED)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    Spell(LastSeenBy(Myself),CLERIC_SLOW_POISON)
+END
+
+IF
+  ActionListEmpty()
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  GlobalGT("M_RNPC","LOCALS",69)
+  HaveSpell(CLERIC_CURE_DISEASE)
+  See([PC])
+!CheckStat(LastSeenBy(Myself),1,162)
+  !StateCheck(LastSeenBy(Myself),STATE_IMPROVEDINVISIBILITY)
+  StateCheck(LastSeenBy(Myself),STATE_DISEASED)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    Spell(LastSeenBy(Myself),CLERIC_CURE_DISEASE)
+END
+
+IF
+  ActionListEmpty()
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_CURE_DISEASE)
+!CheckStat(Myself,1,162)
+  StateCheck(Myself,STATE_DISEASED)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    Spell(Myself,CLERIC_CURE_DISEASE)
+END
+
+IF
+  ActionListEmpty()
+  Detect(NearestEnemyOf(Myself))
+  !See(LastSeenBy(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_INVISIBILITY_PURGE)
+  CheckStatGT(Myself,17,WIS)
+  CheckStat(Myself,0,118)
+  !AttackedBy(LastSeenBy(Myself),DEFAULT)
+  !HitBy(LastSeenBy(Myself),CRUSHING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    Spell(Myself,CLERIC_INVISIBILITY_PURGE)
+END
+
+IF
+  ActionListEmpty()
+  Detect(NearestEnemyOf(Myself))
+  !See(LastSeenBy(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_INVISIBILITY_PURGE)
+  CheckStat(Myself,0,118)
+  OR(2)
+    AttackedBy(LastSeenBy(Myself),DEFAULT)
+    HitBy(LastSeenBy(Myself),CRUSHING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    Spell(Myself,CLERIC_INVISIBILITY_PURGE)
+END
+
+IF
+  ActionListEmpty()
+  !GlobalTimerNotExpired("m_rfcde","locals")
+  !See(NearestEnemyOf(Myself))
+  Detect([NOTGOOD.0.0.0.0.0.MASK_EVIL])
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_DETECT_EVIL)
+!CheckStat(Myself,3,162)
+  CheckStatGT(Myself,17,WIS)
+  !HitBy(NearestEnemyOf(Myself),CRUSHING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    Spell(Myself,CLERIC_DETECT_EVIL)
+    SetGlobalTimer("m_rfcde","locals",ONE_TURN)
+END
+
+IF
+  ActionListEmpty()
+  Detect(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpellRES("spcl311")
+  !StateCheck(LastSeenBy(Myself),STATE_IMPROVEDINVISIBILITY)
+  CheckStatGT(Myself,9,INT)
+  See([NOTGOOD.ANIMAL])
+  !HasBounceEffects(LastSeenBy(Myself))
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_PANIC)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_BLIND)
+  !StateCheck(LastSeenBy(Myself),STATE_CONFUSED)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SpellRES("spcl311",LastSeenBy(Myself))  // ~魅惑动物~
+END
+
+IF
+  GlobalGT("M_RNPC","LOCALS",69)
+  ActionListEmpty()
+  OR(2)
+    !See(NearestEnemyOf(Myself))
+    LevelLT(Myself,8)
+  See(MostDamagedOf(Myself))
+  !StateCheck(LastSeenBy(Myself),STATE_IMPROVEDINVISIBILITY)
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_CURE_MEDIUM_WOUNDS)
+HPPercentLT(LastSeenBy(Myself),70)
+!CheckStat(LastSeenBy(Myself),7,162)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    Spell(LastSeenBy(Myself),CLERIC_CURE_MEDIUM_WOUNDS)
+END
+
+IF
+  ActionListEmpty()
+  OR(2)
+    !See(NearestEnemyOf(Myself))
+    LevelLT(Myself,8)
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_CURE_MEDIUM_WOUNDS)
+  HPPercentLT(Myself,70)
+!CheckStat(Myself,7,162)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    Spell(Myself,CLERIC_CURE_MEDIUM_WOUNDS)
+END
+
+IF
+  GlobalGT("M_RNPC","LOCALS",69)
+  ActionListEmpty()
+  OR(2)
+    !See(NearestEnemyOf(Myself))
+    LevelLT(Myself,8)
+  See(MostDamagedOf(Myself))
+  !StateCheck(LastSeenBy(Myself),STATE_IMPROVEDINVISIBILITY)
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_CURE_LIGHT_WOUNDS)
+  HPPercentLT(LastSeenBy(Myself),80)
+!CheckStat(LastSeenBy(Myself),7,162)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    Spell(LastSeenBy(Myself),CLERIC_CURE_LIGHT_WOUNDS)
+END
+
+IF
+  ActionListEmpty()
+  OR(2)
+    !See(NearestEnemyOf(Myself))
+    LevelLT(Myself,8)
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_CURE_LIGHT_WOUNDS)
+  HPPercentLT(Myself,80)
+!CheckStat(Myself,7,162)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    Spell(Myself,CLERIC_CURE_LIGHT_WOUNDS)
+END
+
+IF
+  ActionListEmpty()
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_GOOD_BERRIES)
+!CheckStat(Myself,8,162)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    Spell(Myself,CLERIC_GOOD_BERRIES)
+END
+////M_RFLPC7
+IF
+  ActionListEmpty()
+  ActuallyInCombat()
+    OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  StateCheck(Myself,STATE_POISONED)
+  HasItem("POTN20",Myself)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    UseItem("POTN20",Myself)
+END
+//
+IF
+  ActionListEmpty()
+ActuallyInCombat()
+    OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HPPercentLT(Myself,60)
+  HasItem("POTN55",Myself)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    UseItem("POTN55",Myself)
+END
+IF
+  ActionListEmpty()
+ActuallyInCombat()
+    OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HPPercentLT(Myself,60)
+  HasItem("POTN52",Myself)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    UseItem("POTN52",Myself)
+END
+IF
+  ActionListEmpty()
+ActuallyInCombat()
+    OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HPPercentLT(Myself,60)
+  HasItem("POTN20",Myself)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    UseItem("POTN20",Myself)
+END
+////M_RFLPCE7
+IF
+  ActionListEmpty()
+  Global("m_rfs1","locals",0)
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_PROTECTION_FROM_LIGHTNING)
+!CheckStat(Myself,1,162)
+  HitBy(NearestEnemyOf(Myself),ELECTRICITY)
+  CheckStatLT(Myself,100,RESISTELECTRICITY)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SetGlobal("m_rfs1","locals",1)
+    Spell(Myself,CLERIC_PROTECTION_FROM_LIGHTNING)
+END
+
+IF
+  ActionListEmpty()
+  Global("m_rfs1","locals",0)
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_PROTECTION_FROM_FIRE)
+!CheckStat(Myself,1,162)
+  OR(2)
+    HitBy(NearestEnemyOf(Myself),FIRE)
+    HitBy(NearestEnemyOf(Myself),MAGICFIRE)
+  OR(2)
+    CheckStatLT(Myself,100,RESISTFIRE)
+    CheckStatLT(Myself,50,RESISTMAGICFIRE)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SetGlobal("m_rfs1","locals",1)
+    Spell(Myself,CLERIC_PROTECTION_FROM_FIRE)
+END
+
+IF
+  ActionListEmpty()
+  Global("m_rfs1","locals",0)
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_RESIST_FIRE)
+!CheckStat(Myself,8,162)
+  OR(4)
+    HitBy(NearestEnemyOf(Myself),FIRE)
+    HitBy(NearestEnemyOf(Myself),MAGICFIRE)
+    HitBy(NearestEnemyOf(Myself),COLD)
+    HitBy(NearestEnemyOf(Myself),MAGICCOLD)
+  OR(4)
+    CheckStatLT(Myself,50,RESISTFIRE)
+    CheckStatLT(Myself,50,RESISTMAGICFIRE)
+    CheckStatLT(Myself,50,RESISTCOLD)
+    CheckStatLT(Myself,50,RESISTMAGICCOLD)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SetGlobal("m_rfs1","locals",1)
+    Spell(Myself,CLERIC_RESIST_FIRE)
+END
+
+IF
+  ActionListEmpty()
+  Global("m_rfs1","locals",0)
+  See(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_DEATH_WARD)
+See([PC])
+!CheckStat(LastSeenBy(Myself),7,162)
+  !StateCheck(LastSeenBy(Myself),STATE_IMPROVEDINVISIBILITY)
+  !CheckStat(LastSeenBy(Myself),1,SCRIPTINGSTATE2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SetGlobal("m_rfs1","locals",1)
+    Spell(LastSeenBy(Myself),CLERIC_DEATH_WARD)
+END
+
+IF
+  ActionListEmpty()
+  Global("m_rfs1","locals",0)
+  See(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_DEATH_WARD)
+!CheckStat(Myself,7,162)
+  !CheckStat(Myself,1,SCRIPTINGSTATE2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SetGlobal("m_rfs1","locals",1)
+    Spell(Myself,CLERIC_DEATH_WARD)
+END
+
+IF
+  ActionListEmpty()
+  Global("m_rfs1","locals",0)
+  OR(5)
+    See(NearestEnemyOf([0.0.0.MAGE_ALL]))
+    See(NearestEnemyOf([0.0.0.SORCERER]))
+    See(NearestEnemyOf([0.0.0.CLERIC_ALL]))
+    See(NearestEnemyOf([0.0.0.BARD_ALL]))
+    See(NearestEnemyOf([0.0.0.DRUID_ALL]))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpellRES("spra302")
+  CheckStat(Myself,0,116)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SetGlobal("m_rfs1","locals",1)
+    SpellRES("spra302",Myself)  // ~小型法术偏转~
+END
+
+IF
+  ActionListEmpty()
+  Global("m_rfs1","locals",0)
+  See(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_DOOM)
+!CheckStat(LastSeenBy(Myself),4,162)
+  !StateCheck(LastSeenBy(Myself),STATE_IMPROVEDINVISIBILITY)
+  !HasBounceEffects(LastSeenBy(Myself))
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SetGlobal("m_rfs1","locals",1)
+    Spell(LastSeenBy(Myself),CLERIC_DOOM)
+END
+
+IF
+  ActionListEmpty()
+  Global("m_rfs2","locals",0)
+  See(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+ HaveSpell(CLERIC_DEFENSIVE_HARMONY)
+!CheckStat(Myself,4,162)
+CheckStat(Myself,0,133)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SetGlobal("m_rfs2","locals",1)
+    Spell(Myself,CLERIC_DEFENSIVE_HARMONY)
+END
+IF
+  ActionListEmpty()
+  Global("m_rfs2","locals",0)
+  See(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+ HaveSpell(CLERIC_ARMOR_OF_FAITH)
+!CheckStat(Myself,1,162)
+CheckStat(Myself,0,110)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SetGlobal("m_rfs2","locals",1)
+    Spell(Myself,CLERIC_ARMOR_OF_FAITH)
+END
+
+IF
+  ActionListEmpty()
+  Global("m_rfs2","locals",0)
+  See(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpellRES("spra303")
+  CheckStat(Myself,0,179)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SetGlobal("m_rfs2","locals",1)
+    SpellRES("spra303",Myself)  // ~防护远程武器~
+END
+
+IF
+  ActionListEmpty()
+  Global("m_rfs3","locals",0)
+  OR(6)
+    See(NearestEnemyOf([0.0.0.PALADIN_ALL]))
+    See(NearestEnemyOf([0.0.0.DRUID_ALL]))
+    See(NearestEnemyOf([0.0.0.CLERIC_ALL]))
+    See(NearestEnemyOf([0.0.0.BARD_ALL]))
+    See(NearestEnemyOf([0.0.0.MAGE_ALL]))
+    See(NearestEnemyOf([0.0.0.SORCERER]))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_MISCAST_MAGIC)
+!CheckStat(LastSeenBy(Myself),4,162)
+  CheckStat(LastSeenBy(Myself),0,120)
+  !StateCheck(LastSeenBy(Myself),STATE_IMPROVEDINVISIBILITY)
+  !HasBounceEffects(LastSeenBy(Myself))
+  !HitBy(NearestEnemyOf(Myself),CRUSHING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SetGlobal("m_rfs3","locals",1)
+    Spell(LastSeenBy(Myself),CLERIC_MISCAST_MAGIC)
+END
+
+IF
+  ActionListEmpty()
+  Global("m_rfs3","locals",0)
+  OR(7)
+    See(NearestEnemyOf(Myself))
+    See(NearestEnemyOf([0.0.0.PALADIN_ALL]))
+    See(NearestEnemyOf([0.0.0.CLERIC_ALL]))
+    See(NearestEnemyOf([0.0.0.THIEF_ALL]))
+    See(NearestEnemyOf([0.0.0.RANGER_ALL]))
+    See(NearestEnemyOf([0.0.0.DRUID_ALL]))
+    See(NearestEnemyOf([0.0.0.FIGHTER_ALL]))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_RIGID_THINKING)
+!CheckStat(LastSeenBy(Myself),7,162)
+  !StateCheck(LastSeenBy(Myself),STATE_IMPROVEDINVISIBILITY)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_PANIC)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_BLIND)
+  !StateCheck(LastSeenBy(Myself),STATE_CONFUSED)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_CHARMED)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SetGlobal("m_rfs3","locals",1)
+    Spell(LastSeenBy(Myself),CLERIC_RIGID_THINKING)
+END
+
+IF
+  ActionListEmpty()
+  Global("m_rfs3","locals",0)
+  OR(7)
+    See(NearestEnemyOf(Myself))
+    See(NearestEnemyOf([0.0.0.PALADIN_ALL]))
+    See(NearestEnemyOf([0.0.0.DRUID_ALL]))
+    See(NearestEnemyOf([0.0.0.CLERIC_ALL]))
+    See(NearestEnemyOf([0.0.0.BARD_ALL]))
+    See(NearestEnemyOf([0.0.0.MAGE_ALL]))
+    See(NearestEnemyOf([0.0.0.SORCERER]))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_SUMMON_INSECTS)
+!CheckStat(LastSeenBy(Myself),2,162)
+  !StateCheck(LastSeenBy(Myself),STATE_IMPROVEDINVISIBILITY)
+  CheckStat(LastSeenBy(Myself),0,120)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SetGlobal("m_rfs3","locals",1)
+    Spell(LastSeenBy(Myself),CLERIC_SUMMON_INSECTS)
+END
+
+IF
+  ActionListEmpty()
+  See(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_HOLD_ANIMAL)
+!CheckStat(LastSeenBy(Myself),4,162)
+  !StateCheck(LastSeenBy(Myself),STATE_IMPROVEDINVISIBILITY)
+  !HasBounceEffects(LastSeenBy(Myself))
+  General(LastSeenBy(Myself),ANIMAL)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_PANIC)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_BLIND)
+  !StateCheck(LastSeenBy(Myself),STATE_CONFUSED)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SetGlobal("m_rfs3","locals",1)
+    Spell(LastSeenBy(Myself),CLERIC_HOLD_ANIMAL)
+END
+
+IF
+  ActionListEmpty()
+  Global("m_rfs3","locals",0)
+OR(7)
+    See(TenthNearestEnemyOf(myself))
+    See(TenthNearestEnemyOf([0.0.0.PALADIN_ALL]))
+    See(TenthNearestEnemyOf([0.0.0.CLERIC_ALL]))
+    See(TenthNearestEnemyOf([0.0.0.THIEF_ALL]))
+    See(TenthNearestEnemyOf([0.0.0.RANGER_ALL]))
+    See(TenthNearestEnemyOf([0.0.0.DRUID_ALL]))
+    See(TenthNearestEnemyOf([0.0.0.FIGHTER_ALL]))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_CHARM_PERSON)
+!CheckStat(LastSeenBy(Myself),4,162)
+  !StateCheck(LastSeenBy(Myself),STATE_IMPROVEDINVISIBILITY)
+  !HasBounceEffects(LastSeenBy(Myself))
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_PANIC)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_BLIND)
+  !StateCheck(LastSeenBy(Myself),STATE_CONFUSED)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  OR(2)
+    General(LastSeenBy(Myself),HUMANOID)
+    General(LastSeenBy(Myself),ANIMAL)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SetGlobal("m_rfs3","locals",1)
+    Spell(LastSeenBy(Myself),CLERIC_CHARM_PERSON)
+END
+
+IF
+  ActionListEmpty()
+  Global("m_rfs3","locals",0)
+  See(NearestEnemyOf([0.ANIMAL]))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpellRES("spcl311")
+  !StateCheck(LastSeenBy(Myself),STATE_IMPROVEDINVISIBILITY)
+  !HasBounceEffects(LastSeenBy(Myself))
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_PANIC)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_BLIND)
+  !StateCheck(LastSeenBy(Myself),STATE_CONFUSED)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SetGlobal("m_rfs3","locals",1)
+    SpellRES("spcl311",LastSeenBy(Myself))  // ~魅惑动物~
+END
+
+IF
+  ActionListEmpty()
+  Global("m_rfs5","locals",0)
+  Detect(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpellRES("spra306")
+  NumCreatureLT(NearestMyGroupOfType([0.0.0.0.0.SUMMONED]),5)
+  !HitBy(NearestEnemyOf(Myself),CRUSHING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SetGlobal("m_rfs5","locals",1)
+    SpellRES("spra306",Myself)  // ~三级召唤动物术~
+END
+
+IF
+  ActionListEmpty()
+  Global("m_rfs5","locals",0)
+  Detect(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpellRES("spra305")
+  NumCreatureLT(NearestMyGroupOfType([0.0.0.0.0.SUMMONED]),5)
+  !HitBy(NearestEnemyOf(Myself),CRUSHING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SetGlobal("m_rfs5","locals",1)
+    SpellRES("spra305",Myself)  // ~二级召唤动物术~
+END
+
+IF
+  ActionListEmpty()
+  See(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpellRES("spra304")
+  NumCreatureLT(NearestMyGroupOfType([0.0.0.0.0.SUMMONED]),5)
+  !HitBy(NearestEnemyOf(Myself),CRUSHING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SetGlobal("m_rfs5","locals",1)
+    SpellRES("spra304",Myself)  // ~一级召唤动物术~
+END
+
+IF
+  ActionListEmpty()
+  Global("m_rfs5","locals",0)
+  Detect(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_ANIMAL_SUMMONING_2)
+!CheckStat(Myself,2,162)
+  NumCreatureLT(NearestMyGroupOfType([0.0.0.0.0.SUMMONED]),5)
+  !HitBy(NearestEnemyOf(Myself),CRUSHING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SetGlobal("m_rfs5","locals",1)
+    Spell(Myself,CLERIC_ANIMAL_SUMMONING_2)
+END
+
+IF
+  ActionListEmpty()
+  Global("m_rfs5","locals",0)
+  Detect(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_ANIMAL_SUMMONING_1)
+!CheckStat(Myself,2,162)
+  NumCreatureLT(NearestMyGroupOfType([0.0.0.0.0.SUMMONED]),5)
+  !HitBy(NearestEnemyOf(Myself),CRUSHING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SetGlobal("m_rfs5","locals",1)
+    Spell(Myself,CLERIC_ANIMAL_SUMMONING_1)
+END
+
+IF
+  ActionListEmpty()
+  Global("m_rfs4","locals",0)
+  See(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_CALL_LIGHTNING)
+  !HasBounceEffects(LastSeenBy(Myself))
+  !StateCheck(LastSeenBy(Myself),STATE_IMPROVEDINVISIBILITY)
+  AreaCheck("OUTDOOR")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SetGlobal("m_rfs4","locals",1)
+    Spell(LastSeenBy(Myself),CLERIC_CALL_LIGHTNING)
+END
+
+IF
+  ActionListEmpty()
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  OR(2)
+    !GlobalTimerNotExpired("m_rftre","locals")
+    !CheckStat(Myself,0,165)
+  OR(2)
+    ActuallyInCombat()
+    See(NearestEnemyOf(Myself))
+  !Global("m_rfs2","LOCALS",0)
+  !CheckStat(Myself,0,125)
+THEN
+  RESPONSE #100
+    SetGlobal("m_rfs2","LOCALS",0)
+    Continue()
+END
+
+IF
+  ActionListEmpty()
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  OR(2)
+    !GlobalTimerNotExpired("m_rftre","locals")
+    !CheckStat(Myself,0,165)
+  OR(2)
+    ActuallyInCombat()
+    See(NearestEnemyOf(Myself))
+  !Global("m_rfs3","LOCALS",0)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_PANIC)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_BLIND)
+  !StateCheck(LastSeenBy(Myself),STATE_CONFUSED)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  CheckStat(LastSeenBy(Myself),0,120)
+THEN
+  RESPONSE #100
+    SetGlobal("m_rfs3","LOCALS",0)
+    Continue()
+END
+
+IF
+  ActionListEmpty()
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  OR(2)
+    !GlobalTimerNotExpired("m_rftre","locals")
+    !CheckStat(Myself,0,165)
+  OR(2)
+    ActuallyInCombat()
+    See(NearestEnemyOf(Myself))
+  !Global("m_rfs5","LOCALS",0)
+  OR(2)
+    NumCreatureVsPartyGT(NearestEnemyOf(Myself),3)
+    NumCreatureLT(NearestMyGroupOfType([0.0.0.0.0.SUMMONED]),3)
+THEN
+  RESPONSE #100
+    SetGlobal("m_rfs5","LOCALS",0)
+    Continue()
+END
+
+IF
+  ActionListEmpty()
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  OR(2)
+    !GlobalTimerNotExpired("m_rftre","locals")
+    !CheckStat(Myself,0,165)
+  OR(2)
+    ActuallyInCombat()
+    See(NearestEnemyOf(Myself))
+  OR(2)
+    !Global("m_rfs1","LOCALS",0)
+    !Global("m_rfs4","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("m_rfs1","LOCALS",0)
+    SetGlobal("m_rfs4","LOCALS",0)
+    Continue()
+END
+
+IF
+  ActionListEmpty()
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  OR(2)
+    !GlobalTimerNotExpired("m_rftre","locals")
+    !CheckStat(Myself,0,165)
+  OR(2)
+    ActuallyInCombat()
+    See(NearestEnemyOf(Myself))
+  OR(5)
+    !Global("m_rfs1","LOCALS",0)
+    !Global("m_rfs2","LOCALS",0)
+    !Global("m_rfs3","LOCALS",0)
+    !Global("m_rfs4","LOCALS",0)
+    !Global("m_rfs5","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftre","locals",ONE_ROUND)
+END
+
+IF
+  ActionListEmpty()
+  See(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_STRENGTH_OF_ONE)
+!CheckStat(Myself,8,162)
+  CheckStatLT(Myself,18,STR)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    Spell(Myself,CLERIC_STRENGTH_OF_ONE)
+END
+
+IF
+  ActionListEmpty()
+  See(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_FLAME_BLADE)
+!CheckStat(Myself,6,162)
+  !StateCheck(Myself,STATE_HASTED)
+  !HasItem("FBLADE",Myself)  // ~火焰刀~
+  !HasItem("SHILLE",Myself)  // ~神棍术~
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    Spell(Myself,CLERIC_FLAME_BLADE)
+END
+
+IF
+  ActionListEmpty()
+  See(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpellRES("spra301")
+  CheckStat(Myself,0,IMPROVEDHASTE)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    SpellRES("spra301",Myself)  // ~加速术~
+END
+
+IF
+  ActionListEmpty()
+  See(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_BLESS)
+!CheckStat(Myself,4,162)
+
+  !StateCheck(Myself,STATE_BLESS)
+  !HitBy(NearestEnemyOf(Myself),CRUSHING)
+  !AttackedBy(NearestEnemyOf(Myself),DEFAULT)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    Spell(Myself,CLERIC_BLESS)
+END
+
+IF
+  ActionListEmpty()
+  See(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(CLERIC_SHILLELAGH)
+!CheckStat(Myself,8,162)
+  !StateCheck(Myself,STATE_HASTED)
+  !HasItem("FBLADE",Myself)  // ~火焰刀~
+  !HasItem("SHILLE",Myself)  // ~神棍术~
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    Spell(Myself,CLERIC_SHILLELAGH)
+END
+
+IF
+  ActionListEmpty()
+  OR(5)
+    See(NearestEnemyOf([0.0.0.MAGE_ALL]))
+    See(NearestEnemyOf([0.0.0.SORCERER]))
+    See(NearestEnemyOf([0.0.0.CLERIC_ALL]))
+    See(NearestEnemyOf([0.0.0.BARD_ALL]))
+    See(NearestEnemyOf([0.0.0.DRUID_ALL]))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(WARRIOR_RESIST_MAGIC)
+  CheckStatLT(Myself,49,RESISTMAGIC)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    Spell(Myself,WARRIOR_RESIST_MAGIC)
+END
+
+IF
+  ActionListEmpty()
+  See(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(WARRIOR_HARDINESS)
+  OR(4)
+    CheckStatLT(Myself,40,RESISTSLASHING)
+    CheckStatLT(Myself,40,RESISTCRUSHING)
+    CheckStatLT(Myself,40,RESISTPIERCING)
+    CheckStatLT(Myself,40,RESISTMISSILE)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    Spell(Myself,WARRIOR_HARDINESS)
+END
+
+IF
+  ActionListEmpty()
+  OR(7)
+    See(NearestEnemyOf(Myself))
+    See(NearestEnemyOf([0.0.0.PALADIN_ALL]))
+    See(NearestEnemyOf([0.0.0.CLERIC_ALL]))
+    See(NearestEnemyOf([0.0.0.THIEF_ALL]))
+    See(NearestEnemyOf([0.0.0.RANGER_ALL]))
+    See(NearestEnemyOf([0.0.0.DRUID_ALL]))
+    See(NearestEnemyOf([0.0.0.FIGHTER_ALL]))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(WARRIOR_WAR_CRY)
+  Range(NearestEnemyOf(Myself),10)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_PANIC)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_BLIND)
+  !StateCheck(LastSeenBy(Myself),STATE_CONFUSED)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_CHARMED)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    Spell(Myself,WARRIOR_WAR_CRY)
+END
+
+IF
+  ActionListEmpty()
+  See(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(WARRIOR_WHIRLWIND)
+  !CheckStat(Myself,4,SCRIPTINGSTATE4)
+  !CheckStat(Myself,5,SCRIPTINGSTATE4)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    Spell(Myself,WARRIOR_WHIRLWIND)
+END
+
+IF
+  ActionListEmpty()
+  See(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(WARRIOR_GREATER_WHIRLWIND)
+  !CheckStat(Myself,4,SCRIPTINGSTATE4)
+  !CheckStat(Myself,5,SCRIPTINGSTATE4)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    Spell(Myself,WARRIOR_GREATER_WHIRLWIND)
+END
+
+IF
+  ActionListEmpty()
+  See(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(WARRIOR_CRITICAL_STRIKE)
+  !CheckStat(Myself,20,CRITICALHITBONUS)
+  !CheckStat(Myself,4,SCRIPTINGSTATE4)
+  !CheckStat(Myself,5,SCRIPTINGSTATE4)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    Spell(Myself,WARRIOR_CRITICAL_STRIKE)
+END
+
+IF
+  ActionListEmpty()
+  See(NearestEnemyOf(Myself))
+  OR(2)
+    !GlobalTimerNotExpired("m_rftW","locals")
+    !CheckStat(Myself,0,165)
+  HaveSpell(WARRIOR_POWER_ATTACK)
+  !CheckStat(Myself,20,CRITICALHITBONUS)
+  !CheckStat(Myself,4,SCRIPTINGSTATE4)
+  !CheckStat(Myself,5,SCRIPTINGSTATE4)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("m_rftW","locals",ONE_ROUND)
+    Spell(Myself,WARRIOR_POWER_ATTACK)
+END
+
+IF
+  ActionListEmpty()
+  GlobalGT("M_RNPC","LOCALS",69)
+  See(NearestEnemyOf(Myself))
+  OR(2)
+    See([PC.0.0.MAGE_ALL])
+    See([PC.0.0.CLERIC_ALL])
+  HPPercentLT(LastSeenBy(Myself),50)
+  HPGT(LastAttackerOf(LastSeenBy(Myself)),0)
+  Exists(LastAttackerOf(LastSeenBy(Myself)))
+THEN
+  RESPONSE #100
+    AttackOneRound(LastAttackerOf(LastSeenBy(Myself)))
+END
+
+IF
+  GlobalGT("M_RNPC","LOCALS",69)
+  ActionListEmpty()
+  Help([PC])
+THEN
+  RESPONSE #100
+    AttackOneRound(LastAttackerOf(LastHelp(Myself)))
+END
+
+IF
+  ActionListEmpty()
+  See(NearestEnemyOf(Myself))
+  !Range(NearestEnemyOf(Myself),10)
+THEN
+  RESPONSE #100
+    EquipRanged()
+    AttackOneRound(NearestEnemyOf(Myself))
+END
+
+IF
+  ActionListEmpty()
+  See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(NearestEnemyOf(Myself))
+END
+
+
+
+IF
+  ActionListEmpty()
+  AttackedBy(NearestEnemyOf(Myself),DEFAULT)
+THEN
+  RESPONSE #100
+    AttackOneRound(LastAttackerOf(Myself))
+END
+
+IF
+  !ActuallyInCombat()
+  OR(5)
+    !Global("m_rfs1","LOCALS",0)
+    !Global("m_rfs2","LOCALS",0)
+    !Global("m_rfs3","LOCALS",0)
+    !Global("m_rfs4","LOCALS",0)
+    !Global("m_rfs5","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("m_rfs1","LOCALS",0)
+    SetGlobal("m_rfs2","LOCALS",0)
+    SetGlobal("m_rfs3","LOCALS",0)
+    SetGlobal("m_rfs4","LOCALS",0)
+    SetGlobal("m_rfs5","LOCALS",0)
+END
+IF
+  Global("M_RFLAIP","LOCALS",0)
+  Allegiance(Myself,ENEMY)
+THEN
+  RESPONSE #100
+ChangeAIScript("",DEFAULT)
+SETGlobal("M_RFLAIP","LOCALS",1)
+END
+IF
+  Global("M_RFLAIP","LOCALS",1)
+OR(2)
+  Allegiance(Myself,128)
+	Allegiance(Myself,4)
+THEN
+  RESPONSE #100
+ChangeAIScript("WTASIGHT",DEFAULT)
+SETGlobal("M_RFLAIP","LOCALS",0)
+END

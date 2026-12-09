@@ -1,0 +1,29 @@
+//SPECIFIC
+IF
+OR(2)
+Global("M_TPLSB","GLOBAL",0)
+GlobalGT("M_TPCWF","GLOBAL",0)
+THEN
+RESPONSE #100
+DestroySelf()
+END
+//±çÂÛ
+IF
+ActionListEmpty()
+Global("M_TPDBCW","GLOBAL",1)
+Global("M_TPLSB","GLOBAL",4)
+THEN
+RESPONSE #100
+StartDialogueNoSet("M_TPCAJ")
+SETGlobal("M_TPDBCW","GLOBAL",0)
+END
+IF
+ActionListEmpty()
+!ActuallyInCombat()
+!See(NearestEnemyOf(Myself))
+Global("M_TPDBCW","GLOBAL",1)
+THEN
+RESPONSE #100
+StartDialogueNoSet([PC])
+SETGlobal("M_TPDBCW","GLOBAL",0)
+END
